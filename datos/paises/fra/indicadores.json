@@ -1,0 +1,543 @@
+[
+ {
+  "id": "ev6_mat",
+  "nombre": "Evaluación de 6e: matemáticas",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "puntos (escala de 2017: media 250, DE 50)",
+  "decimales": 0,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: evaluaciones nacionales de 6e por département",
+  "descripcion": "Puntaje medio en la evaluación nacional exhaustiva de matemáticas al inicio de 6e (septiembre; todos los alumnos de 6e de establecimientos públicos y privados bajo contrato). Año = rentrée.",
+  "anios": [
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "ev6_fra",
+  "nombre": "Evaluación de 6e: francés",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "puntos (escala de 2017: media 250, DE 50)",
+  "decimales": 0,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: evaluaciones nacionales de 6e por département",
+  "descripcion": "Puntaje medio en la evaluación nacional exhaustiva de francés al inicio de 6e. Año = rentrée.",
+  "anios": [
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "ev4_mat",
+  "nombre": "Evaluación de 4e: matemáticas",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "puntos (escala de 2023: media 250, DE 50)",
+  "decimales": 0,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: evaluaciones nacionales de 4e por département",
+  "descripcion": "Puntaje medio en la evaluación nacional exhaustiva de matemáticas al inicio de 4e (septiembre).",
+  "anios": [
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "ev4_fra",
+  "nombre": "Evaluación de 4e: francés",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "puntos (escala de 2023: media 250, DE 50)",
+  "decimales": 0,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: evaluaciones nacionales de 4e por département",
+  "descripcion": "Puntaje medio en la evaluación nacional exhaustiva de francés al inicio de 4e (septiembre).",
+  "anios": [
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "ev2gt_mat",
+  "nombre": "Test de 2de GT: matemáticas",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "puntos (media 250, DE 50 en el año de referencia)",
+  "decimales": 0,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: tests de posicionamiento de 2de general y tecnológica por département",
+  "descripcion": "Puntaje medio en el test de posicionamiento de matemáticas al inicio de la 2de general y tecnológica (15 años). Solo alumnos de la vía GT (≈ 60 % de la cohorte): población seleccionada.",
+  "anios": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "ev2gt_fra",
+  "nombre": "Test de 2de GT: francés",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "puntos (media 250, DE 50 en el año de referencia)",
+  "decimales": 0,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: tests de posicionamiento de 2de general y tecnológica por département",
+  "descripcion": "Puntaje medio en el test de posicionamiento de francés al inicio de la 2de GT. Solo vía GT.",
+  "anios": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "dnb_exito",
+  "nombre": "Brevet (DNB): tasa de éxito",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: candidatos al DNB por département, serie y sexo",
+  "descripcion": "Admitidos / presentes en el diploma nacional del brevet (fin del collège, 3e), series general y profesional, todos los candidatos del département. Año = sesión de junio.",
+  "anios": [
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "dnb_nota",
+  "nombre": "Brevet: nota media en las pruebas escritas",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "puntos (sobre 20)",
+  "decimales": 1,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: indicadores de valor agregado de los collèges (IVAC)",
+  "descripcion": "Nota media de las pruebas escritas terminales del brevet, serie general, en los collèges del département (media de los collèges ponderada por candidatos). Solo collèges con ≥ 20 candidatos.",
+  "anios": [
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "dnb_va",
+  "nombre": "Brevet: valor agregado de la nota escrita",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "puntos (sobre 20)",
+  "decimales": 2,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: indicadores de valor agregado de los collèges (IVAC)",
+  "descripcion": "Media ponderada (por candidatos) del valor agregado de la nota escrita que calcula la DEPP para cada collège: nota observada menos la esperada dada la composición del alumnado (evaluación de 6e, origen social, edad, sexo). 0 = lo esperado. Solo collèges con ≥ 40 candidatos.",
+  "anios": [
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "bac_exito",
+  "nombre": "Bac: tasa de éxito (todas las vías)",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: éxito en el bac por département",
+  "descripcion": "Admitidos / presentes en el baccalauréat (vías general, tecnológica y profesional; sesiones de junio y septiembre; todos los candidatos, incluidos los individuales y los de agricultura).",
+  "anios": [
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "bac_pro_exito",
+  "nombre": "Bac profesional: tasa de éxito",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: éxito en el bac por département",
+  "descripcion": "Admitidos / presentes en el bac profesional, todos los candidatos del département.",
+  "anios": [
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "bac_gt_lyc",
+  "nombre": "Bac GT: éxito de los alumnos de los lycées",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: indicadores de valor agregado de los lycées GT (IVAL)",
+  "descripcion": "Tasa de éxito en el bac general y tecnológico de los alumnos de los lycées GT públicos y privados bajo contrato del département (media de lycées ponderada por presentes). Serie larga desde 2012; excluye candidatos individuales y lycées agrícolas.",
+  "anios": [
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "bac_gt_va",
+  "nombre": "Bac GT: valor agregado del éxito",
+  "tema": "Resultados de aprendizaje",
+  "unidad": "puntos porcentuales",
+  "decimales": 1,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: indicadores de valor agregado de los lycées GT (IVAL)",
+  "descripcion": "Media ponderada del valor agregado de la tasa de éxito que calcula la DEPP para cada lycée GT (observado − esperado según la composición del alumnado). 0 = lo esperado.",
+  "anios": [
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "acceso_2nde_bac",
+  "nombre": "Lycées GT: tasa de acceso de 2de al bac",
+  "tema": "Acceso y trayectorias",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: indicadores de valor agregado de los lycées GT (IVAL)",
+  "descripcion": "Probabilidad de que un alumno de 2de obtenga el bac en el mismo lycée (indicador IVAL), media ponderada por los alumnos de 2de.",
+  "anios": [
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "acceso_6e3e",
+  "nombre": "Collèges: tasa de acceso de 6e a 3e",
+  "tema": "Acceso y trayectorias",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": "alto",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: indicadores de valor agregado de los collèges (IVAC)",
+  "descripcion": "Probabilidad de que un alumno de 6e llegue a 3e en el mismo collège (indicador IVAC), media ponderada por candidatos al brevet.",
+  "anios": [
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "ips_colleges",
+  "nombre": "IPS medio de los collèges",
+  "tema": "Condiciones socioeconómicas",
+  "unidad": "IPS (media nacional ≈ 105)",
+  "decimales": 1,
+  "mejor": null,
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: índices de posición social (IPS) por establecimiento y efectivos por establecimiento",
+  "descripcion": "Índice de posición social medio de los alumnos de collège (público y privado bajo contrato): media de los IPS de los collèges ponderada por sus alumnos. El IPS resume la profesión de los responsables del alumno (≈ 45 a 185). Año = rentrée.",
+  "anios": [
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "ips_ecoles",
+  "nombre": "IPS medio de las écoles",
+  "tema": "Condiciones socioeconómicas",
+  "unidad": "IPS (media nacional ≈ 105)",
+  "decimales": 1,
+  "mejor": null,
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: índices de posición social (IPS) por establecimiento y efectivos por establecimiento",
+  "descripcion": "IPS medio de las escuelas primarias (público y privado bajo contrato), ponderado por los alumnos de primaria elemental (CP a CM2). Año = rentrée.",
+  "anios": [
+   2022,
+   2023,
+   2024
+  ]
+ },
+ {
+  "id": "ips_lycees",
+  "nombre": "IPS medio de los lycées",
+  "tema": "Condiciones socioeconómicas",
+  "unidad": "IPS (media nacional ≈ 105)",
+  "decimales": 1,
+  "mejor": null,
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: índices de posición social (IPS) por establecimiento y efectivos por establecimiento",
+  "descripcion": "IPS medio de los alumnos de lycée: media de los IPS de las vías GT y profesional de cada lycée ponderada por sus alumnos. Año = rentrée.",
+  "anios": [
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "ips_brecha_priv_pub",
+  "nombre": "Collèges: IPS del privado menos IPS del público",
+  "tema": "Condiciones socioeconómicas",
+  "unidad": "puntos de IPS",
+  "decimales": 1,
+  "mejor": null,
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: índices de posición social (IPS) por establecimiento y efectivos por establecimiento",
+  "descripcion": "Diferencia entre el IPS medio de los collèges privados bajo contrato y el de los públicos (ambos ponderados por alumnos). Mide la separación social entre sectores.",
+  "anios": [
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "pct_desfavorecidos",
+  "nombre": "% de alumnos de collège de origen social desfavorecido",
+  "tema": "Condiciones socioeconómicas",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": null,
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: indicadores de segregación social entre collèges",
+  "descripcion": "Porcentaje de alumnos de collège cuyo responsable pertenece a las PCS «desfavorecidas» (obreros, inactivos). Dato individual agregado, no por establecimiento.",
+  "anios": [
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "segregacion_colleges",
+  "nombre": "Segregación social entre collèges (índice de entropía)",
+  "tema": "Condiciones socioeconómicas",
+  "unidad": "índice (0 a 1)",
+  "decimales": 3,
+  "mejor": "bajo",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: indicadores de segregación social entre collèges",
+  "descripcion": "Índice de entropía de la composición social (4 grupos de PCS) entre los collèges del département: 0 = todos los collèges tienen la misma composición; 1 = separación total.",
+  "anios": [
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "pobreza",
+  "nombre": "Tasa de pobreza monetaria",
+  "tema": "Condiciones socioeconómicas",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": "bajo",
+  "fuente": "INSEE, Filosofi 2023 (API Melodi, DS_FILOSOFI_CC)",
+  "descripcion": "Personas con nivel de vida inferior al 60 % de la mediana de Francia metropolitana. Filosofi cubre la metrópoli y La Reunión (sin Guadalupe, Martinica, Guayana ni Mayotte).",
+  "anios": [
+   2023
+  ]
+ },
+ {
+  "id": "nivel_vida_mediano",
+  "nombre": "Nivel de vida mediano",
+  "tema": "Condiciones socioeconómicas",
+  "unidad": "euros por año y unidad de consumo",
+  "decimales": 0,
+  "mejor": "alto",
+  "fuente": "INSEE, Filosofi 2023 (API Melodi, DS_FILOSOFI_CC)",
+  "descripcion": "Mediana del ingreso disponible por unidad de consumo. Metrópoli y La Reunión.",
+  "anios": [
+   2023
+  ]
+ },
+ {
+  "id": "alumnos",
+  "nombre": "Alumnos (primaria y secundaria)",
+  "tema": "Escuelas y docentes",
+  "unidad": "alumnos",
+  "decimales": 0,
+  "mejor": null,
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: efectivos de alumnos por école, collège y lycée",
+  "descripcion": "Alumnos en écoles (preescolar y primaria), collèges y lycées GT y profesionales, públicos y privados bajo contrato, al inicio de octubre. Sin posbachillerato. Año = rentrée.",
+  "anios": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "pct_privado",
+  "nombre": "% de alumnos en el sector privado bajo contrato",
+  "tema": "Escuelas y docentes",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": null,
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: efectivos de alumnos por école, collège y lycée",
+  "descripcion": "Porcentaje de alumnos de écoles, collèges y lycées matriculados en establecimientos privados bajo contrato con el Estado (el privado sin contrato, ≈ 1 %, no está en los datos).",
+  "anios": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "pct_privado_college",
+  "nombre": "% de alumnos de collège en el privado bajo contrato",
+  "tema": "Escuelas y docentes",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": null,
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: efectivos de alumnos por école, collège y lycée",
+  "descripcion": "Porcentaje de alumnos de collège (6e a 3e) en collèges privados bajo contrato.",
+  "anios": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "pct_ep_college",
+  "nombre": "% de alumnos de collège en educación prioritaria (REP y REP+)",
+  "tema": "Escuelas y docentes",
+  "unidad": "%",
+  "decimales": 1,
+  "mejor": null,
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: efectivos de alumnos por école, collège y lycée",
+  "descripcion": "Porcentaje de alumnos de collège (todos los sectores) en collèges de las redes de educación prioritaria REP o REP+.",
+  "anios": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "alumnos_por_clase",
+  "nombre": "Alumnos por clase en primaria",
+  "tema": "Escuelas y docentes",
+  "unidad": "alumnos por clase",
+  "decimales": 1,
+  "mejor": "bajo",
+  "fuente": "DEPP-MENJ, data.education.gouv.fr: efectivos de alumnos por école",
+  "descripcion": "Alumnos de las écoles (preescolar y primaria, público y privado bajo contrato) divididos por el número de clases.",
+  "anios": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "poblacion",
+  "nombre": "Población",
+  "tema": "Población y territorio",
+  "unidad": "habitantes",
+  "decimales": 0,
+  "mejor": null,
+  "fuente": "INSEE, estimaciones de población al 1 de enero (API Melodi, DS_ESTIMATION_POPULATION)",
+  "descripcion": "Población estimada al 1 de enero (las de los dos últimos años son provisionales).",
+  "anios": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ]
+ }
+]

@@ -1,0 +1,248 @@
+{
+ "iso3": "FRA",
+ "nombre": "Francia",
+ "ocde": true,
+ "unidad": "département",
+ "unidad_plural": "départements",
+ "padre": "región",
+ "resumen": "Resultados de las evaluaciones nacionales exhaustivas (6e, 4e, 2de), del brevet y del bac por département, con el índice de posición social (IPS) de cada escuela, collège y lycée y la pobreza de INSEE. Permite ver el gradiente social entre establecimientos, la brecha público-privado y la geografía de los resultados en los 101 départements.",
+ "nacional": [
+  {
+   "etiqueta": "Alumnos 2025",
+   "valor": "11,8 M",
+   "nota": "écoles, collèges y lycées públicos y privados bajo contrato (sin posbachillerato)"
+  },
+  {
+   "etiqueta": "% en privado bajo contrato 2025",
+   "valor": "17,2 %",
+   "nota": "mismos alumnos"
+  },
+  {
+   "etiqueta": "Éxito en el brevet 2025",
+   "valor": "85,5 %",
+   "nota": "849.275 presentes (fin del collège)"
+  },
+  {
+   "etiqueta": "Éxito en el bac 2025",
+   "valor": "91,6 %",
+   "nota": "744.412 presentes, todas las vías"
+  },
+  {
+   "etiqueta": "Evaluación de 6e 2025: matemáticas",
+   "valor": "254",
+   "nota": "escala de 2017 (media 250, DE 50); 800.835 alumnos"
+  },
+  {
+   "etiqueta": "IPS medio de los collèges 2025-2026",
+   "valor": "106,2",
+   "nota": "público 100,8, privado bajo contrato 125,5"
+  },
+  {
+   "etiqueta": "Collégiens de origen social desfavorecido 2025",
+   "valor": "35,1 %",
+   "nota": "25,3 % de origen muy favorecido; segregación entre collèges (entropía) 0,098"
+  },
+  {
+   "etiqueta": "Tasa de pobreza 2023",
+   "valor": "15,9 %",
+   "nota": "Francia metropolitana (INSEE Filosofi)"
+  }
+ ],
+ "fuentes": [
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-ips-ecoles-ap2022",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-ips-ecoles-ap2022/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-ips-colleges-ap2022",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-ips-colleges-ap2022/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-ips-colleges-ap2023",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-ips-colleges-ap2023/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-ips-lycees-ap2022",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-ips-lycees-ap2022/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-ips-lycees-ap2023",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-ips-lycees-ap2023/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-indicateurs-valeur-ajoutee-colleges",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-indicateurs-valeur-ajoutee-colleges/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-indicateurs-de-resultat-des-lycees-gt_v2",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-indicateurs-de-resultat-des-lycees-pro_v2",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-indicateurs-de-resultat-des-lycees-pro_v2/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-dnb-par-departement",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-dnb-par-departement/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-dnb-par-etablissement",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-dnb-par-etablissement/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-college-effectifs-niveau-sexe-lv",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-college-effectifs-niveau-sexe-lv/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-lycee_gt-effectifs-niveau-sexe-lv",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-lycee_gt-effectifs-niveau-sexe-lv/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-lycee_pro-effectifs-niveau-sexe-lv",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-lycee_pro-effectifs-niveau-sexe-lv/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-ecoles-effectifs-nb_classes",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-ecoles-effectifs-nb_classes/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-indicateur_segregation_sociale_colleges",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-indicateur_segregation_sociale_colleges/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-ips_colleges",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-ips_colleges/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-evaluations_nationales_6eme_departement",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-evaluations_nationales_6eme_departement/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-evaluations_nationales_6eme_par_etablissement",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-evaluations_nationales_6eme_par_etablissement/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-evaluations_nationales_4eme_departement",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-evaluations_nationales_4eme_departement/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-evaluations_nationales_2degt_departement",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-evaluations_nationales_2degt_departement/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-baccalaureat-par-departement",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-baccalaureat-par-departement/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "DEPP-MENJ, data.education.gouv.fr: fr-en-reussite-au-baccalaureat-origine-sociale",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-reussite-au-baccalaureat-origine-sociale/",
+   "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "INSEE, Filosofi 2023: niveau de vie, taux de pauvreté (DS_FILOSOFI_CC)",
+   "url": "https://api.insee.fr/melodi/file/DS_FILOSOFI_CC/DS_FILOSOFI_CC_2023_CSV_FR",
+   "licencia": "Licence Ouverte 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "INSEE, estimations localisées de population (DS_ESTIMATION_POPULATION)",
+   "url": "https://api.insee.fr/melodi/file/DS_ESTIMATION_POPULATION/DS_ESTIMATION_POPULATION_CSV_FR",
+   "licencia": "Licence Ouverte 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "france-geojson (G. David), départements avec outre-mer = IGN Admin Express COG 2018 simplificado",
+   "url": "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements-avec-outre-mer.geojson",
+   "licencia": "Licence Ouverte (IGN Admin Express)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "API Découpage administratif (geo.api.gouv.fr): départements y régions del COG vigente",
+   "url": "https://geo.api.gouv.fr/departements",
+   "licencia": "Licence Ouverte 2.0 (Etalab)",
+   "descargado": "2026-11-29"
+  }
+ ],
+ "advertencias": [
+  "Los resultados por establecimiento de exámenes (brevet, bac) son tasas y notas medias por collège o lycée; no hay microdatos individuales públicos. Las cifras por département son agregados oficiales o medias de establecimientos ponderadas por candidatos.",
+  "El IPS se publica por establecimiento (no por alumno): los cuantiles de IPS de los análisis agrupan alumnos según el IPS medio de su collège o lycée, lo que mezcla alumnos de distinto origen dentro de cada establecimiento.",
+  "Años: para datos de curso (IPS, efectivos, evaluaciones de septiembre) el año es el de la rentrée (2025 = curso 2025-2026); para el brevet y el bac es la sesión de junio. Los cruces establecimiento × examen emparejan la sesión S con el IPS de la rentrée S-1 (mismo curso).",
+  "Las escalas de las evaluaciones de 6e (2017), 4e (2023) y 2de (año de referencia propio) tienen media 250 y DE 50 en su año base; no son comparables entre niveles ni con Saber 11, PISA o el brevet.",
+  "El test de 2de GT solo cubre a los alumnos de la vía general y tecnológica (≈ 60 % de la cohorte): sus medias departamentales dependen de la orientación hacia la vía profesional.",
+  "Las tasas del IVAL (bac) y del IVAC (brevet) cubren solo alumnos de establecimientos del Ministerio de Educación (público y privado bajo contrato) y vienen redondeadas a enteros por establecimiento; las tasas oficiales por département (dnb_exito, bac_exito) incluyen a todos los candidatos.",
+  "Filosofi (pobreza, nivel de vida) no cubre Guadalupe, Martinica, Guayana ni Mayotte; el umbral de pobreza es el 60 % de la mediana metropolitana, lo que eleva mucho la tasa de La Reunión.",
+  "Mapa: los cinco DROM (Guadalupe, Martinica, Guayana, La Reunión, Mayotte) se reubicaron como recuadros en una columna al oeste de Bretaña y se reescalaron para que tengan un tamaño parecido: no están a escala ni en su posición real.",
+  "Los efectivos por establecimiento suprimen los valores menores de 5 (secreto estadístico): los totales pueden quedar ligeramente por debajo de las cifras nacionales publicadas."
+ ],
+ "comparable_con_colombia": [
+  "Comparable: la forma de la relación entre el nivel social del establecimiento (IPS en Francia, ISE en Colombia) y los resultados, expresada en desviaciones estándar o en puntos porcentuales de éxito.",
+  "Comparable con cautela: la correlación entre pobreza y puntaje medio entre unidades territoriales (département frente a departamento o municipio), y la diferencia privado − público antes y después de ajustar por nivel social (en el brevet 2025: 2,34 puntos sobre 20 en bruto, 0,70 a igual IPS del collège y 0,53 en valor agregado).",
+  "No comparable: los niveles de puntaje (escalas propias de cada prueba), las tasas de éxito del brevet y del bac (exámenes de certificación con contrôle continu, no pruebas estandarizadas como Saber 11) ni el IPS con el INSE del ICFES (construcciones distintas).",
+  "La brecha socioeconómica francesa se mide en la evaluación de 6e (11 años) y con quintiles de collèges, no de alumnos; la de Colombia, en Saber 11 con el nivel socioeconómico individual. En el brevet 2025, la diferencia de éxito entre el decil de IPS más bajo y el más alto es de 22,7 puntos porcentuales."
+ ],
+ "proyeccion": "mercator",
+ "metricas_comparables": [
+  {
+   "id": "brecha_ses_de",
+   "valor": 0.97,
+   "anio": 2025,
+   "nota": "Evaluación nacional exhaustiva de inicio de 6e (septiembre de 2025), promedio de francés (0,98) y matemáticas (0,96). Quintiles de alumnos según el IPS de su collège (el IPS individual no es público), no según su nivel socioeconómico propio. DE individual reconstruida con las medias y DE de cada collège (49,9 y 53,5 puntos). n = 799.485 alumnos en 6.948 collèges con IPS (99,8 % de los evaluados). No es la prueba de fin de secundaria: el brevet y el bac no publican puntajes individuales ni su dispersión.",
+   "nivel": "colegio"
+  },
+  {
+   "id": "r_pobreza_puntaje",
+   "valor": -0.54,
+   "anio": 2025,
+   "nota": "Pearson entre départements: tasa de pobreza monetaria (60 % de la mediana metropolitana, INSEE Filosofi 2023) y puntaje medio de la evaluación de 6e de 2025 (promedio de francés y matemáticas). n = 97 départements (96 metropolitanos y La Réunion; Filosofi no cubre los otros cuatro DROM)."
+  },
+  {
+   "id": "pct_varianza_entre_unidades",
+   "valor": 4.8,
+   "anio": 2025,
+   "nota": "Evaluación de 6e de 2025: % de la varianza individual del puntaje que está entre départements (francés 4,9 %, matemáticas 4,8 %), reconstruida con medias, DE y efectivos de 800.835 alumnos de todos los collèges. Entre collèges: 16,0 %."
+  }
+ ]
+}

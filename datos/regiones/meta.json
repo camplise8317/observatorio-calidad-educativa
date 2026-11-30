@@ -1,0 +1,5589 @@
+{
+ "titulo": "Regiones subnacionales del mundo",
+ "unidad": "región",
+ "unidad_plural": "regiones",
+ "resumen": "Mapa mundial de regiones subnacionales (las de Global Data Lab: estados, provincias, departamentos o agrupaciones de encuestas) con el IDH subnacional y sus componentes educativos 2000–2023, y los indicadores TL2 de la OCDE (escolaridad de adultos, ninis, abandono, matrícula) donde la región TL2 coincide con la región GDL. Permite ubicar cada departamento de Colombia frente a regiones de otros países.",
+ "proyeccion": "mercator",
+ "fuentes": [
+  {
+   "nombre": "Global Data Lab, Subnational HDI Database v10.2 (13-may-2026), doi:10.34973/qbpx-by38 (copia abierta del Radboud Data Repository; en globaldatalab.org la descarga exige cuenta)",
+   "url": "https://doi.org/10.34973/qbpx-by38",
+   "licencia": "CC0 1.0 (depósito en Radboud); términos de uso de GDL: uso no comercial citando la fuente",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "Polígonos de las regiones GDL: capa 'GDI Subnational' publicada por el PNUD en GeoHub (proveedor Global Data Lab)",
+   "url": "https://geohub.data.undp.org/data/2d3256a76a883cfe094a215cb28edbe5",
+   "licencia": "no especificada en GeoHub; términos de uso de GDL (uso no comercial citando la fuente)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "Natural Earth admin-0 y admin-1 10m v5 (relleno de huecos y nombres en español de los países)",
+   "url": "https://www.naturalearthdata.com/",
+   "licencia": "dominio público",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "geoBoundaries, Palestina ADM2 (10 gobernaciones sin polígono en GeoHub)",
+   "url": "https://www.geoboundaries.org/",
+   "licencia": "CC BY 4.0",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "OCDE, Regional Education Database (OECD.CFE.EDS DSD_REG_EDU), regiones TL2: DF_ATTAIN, DF_EXCLU y DF_ENROL vía SDMX",
+   "url": "https://dx.doi.org/10.1787/213e806c-en",
+   "licencia": "CC BY 4.0 (términos de la OCDE)",
+   "descargado": "2026-11-29"
+  },
+  {
+   "nombre": "PNUD, Informe de Desarrollo Humano 2025, series de índices compuestos (validación de totales nacionales)",
+   "url": "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv",
+   "licencia": "CC BY 3.0 IGO",
+   "descargado": "2026-11-29"
+  }
+ ],
+ "advertencias": [
+  "Las regiones GDL no siempre son divisiones administrativas: en muchos países de ingreso bajo y medio son las regiones de muestreo de las encuestas DHS/MICS, que agrupan varias provincias. Comparar regiones de tamaños muy distintos (Bogotá, 8,6 M de habitantes, frente a Vaupés, 48 mil) mezcla escalas.",
+  "El IDH subnacional de GDL reparte el valor nacional del PNUD según gradientes regionales medidos en encuestas y censos; los años entre encuestas se interpolan y los posteriores a la última se extrapolan con la tendencia nacional. Las diferencias pequeñas entre regiones (< 0,01 en el IDH, < 0,3 años de escolaridad) no son significativas.",
+  "El IDH de GDL para Colombia no es el IDH departamental del PNUD Colombia ni el del DNP: usa otra metodología y fuentes; no deben mezclarse.",
+  "Para 2023 los datos subnacionales son en buena parte extrapolaciones: la variación año a año de una región refleja sobre todo la variación nacional.",
+  "El ingreso es el INB per cápita en PPA 2021 (la base del IDH 2025), aunque la etiqueta del archivo GDL diga 2017; la validación contra el PNUD lo confirma.",
+  "Los países sin desagregación subnacional en GDL (p. ej., Israel, Emiratos, Singapur, Islandia, Luxemburgo) aparecen con su valor nacional en el contorno del país (id terminado en 't'). Kiribati, Tonga, Samoa, Santa Lucía, Maldivas, Seychelles y Tuvalu tienen datos subnacionales pero no polígonos: se muestra el valor nacional.",
+  "Indicadores OCDE: solo se publican en el mapa las regiones TL2 que corresponden 1:1 a una región GDL (406 de 575 TL2). Las regiones TL2 agrupadas o divididas respecto a GDL quedan sin dato (ver 'correspondencia_ocde'). Los datos vienen de encuestas de fuerza laboral; en regiones pequeñas el error muestral es alto y la OCDE no publica algunas (en Colombia faltan 8 departamentos de la Amazonia/Orinoquia y San Andrés en escolaridad).",
+  "Los años disponibles de la OCDE varían por país (Brasil hasta 2015, Rusia hasta 2016, Japón y Corea hasta 2020).",
+  "Geometría: polígonos GDL de la capa del PNUD en GeoHub, simplificados con mapshaper (más detalle para Colombia). Esa capa tenía polígonos con el código intercambiado (Bolivia, Grecia, México, Eritrea, Guyana), corregidos con un control por nombre contra Natural Earth (ver 'control_rotulos'); Nepal y Palestina se reemplazaron por geoBoundaries y varias regiones contenidas en otra o faltantes se reconstruyeron con Natural Earth (ver 'rellenos_geometria'), con bordes aproximados. Unas 600 regiones (de encuesta, sin nombre admin-1) no se pudieron verificar así.",
+  "Côte d'Ivoire: GDL v10.2 publica 10 regiones cuya población suma el total nacional, pero la capa tiene 14 distritos; 4 quedan sin dato y la región Montagnes (11,8 M de habitantes) parece incluir otras: usar con cautela.",
+  "Los nombres de región son los de GDL (en inglés o idioma local, sin tildes), salvo los departamentos de Colombia, que usan el nombre DANE."
+ ],
+ "comparable_con_colombia": [
+  "Comparables directamente: IDH, índice de educación, años promedio y esperados de escolaridad, esperanza de vida e ingreso de GDL (misma metodología para los 33 departamentos y para todas las regiones del mundo).",
+  "OCDE: Colombia tiene 24 departamentos con escolaridad de adultos TL2; se comparan con estados de México, Brasil, EE. UU., regiones de Chile y regiones europeas en la misma definición CINE 2011.",
+  "No comparable: los niveles de IDH subnacional de GDL con las cifras departamentales de IDH del PNUD Colombia."
+ ],
+ "colombia": [
+  {
+   "id": "COLr101",
+   "dane": "05",
+   "n": "Antioquia"
+  },
+  {
+   "id": "COLr102",
+   "dane": "08",
+   "n": "Atlántico"
+  },
+  {
+   "id": "COLr103",
+   "dane": "11",
+   "n": "Bogotá, D.C."
+  },
+  {
+   "id": "COLr104",
+   "dane": "13",
+   "n": "Bolívar"
+  },
+  {
+   "id": "COLr105",
+   "dane": "15",
+   "n": "Boyacá"
+  },
+  {
+   "id": "COLr106",
+   "dane": "17",
+   "n": "Caldas"
+  },
+  {
+   "id": "COLr107",
+   "dane": "18",
+   "n": "Caquetá"
+  },
+  {
+   "id": "COLr108",
+   "dane": "19",
+   "n": "Cauca"
+  },
+  {
+   "id": "COLr109",
+   "dane": "20",
+   "n": "Cesar"
+  },
+  {
+   "id": "COLr110",
+   "dane": "23",
+   "n": "Córdoba"
+  },
+  {
+   "id": "COLr111",
+   "dane": "25",
+   "n": "Cundinamarca"
+  },
+  {
+   "id": "COLr112",
+   "dane": "27",
+   "n": "Chocó"
+  },
+  {
+   "id": "COLr113",
+   "dane": "41",
+   "n": "Huila"
+  },
+  {
+   "id": "COLr114",
+   "dane": "44",
+   "n": "La Guajira"
+  },
+  {
+   "id": "COLr115",
+   "dane": "47",
+   "n": "Magdalena"
+  },
+  {
+   "id": "COLr116",
+   "dane": "50",
+   "n": "Meta"
+  },
+  {
+   "id": "COLr117",
+   "dane": "52",
+   "n": "Nariño"
+  },
+  {
+   "id": "COLr118",
+   "dane": "54",
+   "n": "Norte de Santander"
+  },
+  {
+   "id": "COLr119",
+   "dane": "63",
+   "n": "Quindío"
+  },
+  {
+   "id": "COLr120",
+   "dane": "66",
+   "n": "Risaralda"
+  },
+  {
+   "id": "COLr121",
+   "dane": "68",
+   "n": "Santander"
+  },
+  {
+   "id": "COLr122",
+   "dane": "70",
+   "n": "Sucre"
+  },
+  {
+   "id": "COLr123",
+   "dane": "73",
+   "n": "Tolima"
+  },
+  {
+   "id": "COLr124",
+   "dane": "76",
+   "n": "Valle del Cauca"
+  },
+  {
+   "id": "COLr125",
+   "dane": "81",
+   "n": "Arauca"
+  },
+  {
+   "id": "COLr126",
+   "dane": "85",
+   "n": "Casanare"
+  },
+  {
+   "id": "COLr127",
+   "dane": "86",
+   "n": "Putumayo"
+  },
+  {
+   "id": "COLr128",
+   "dane": "88",
+   "n": "San Andrés, Providencia y Santa Catalina"
+  },
+  {
+   "id": "COLr129",
+   "dane": "91",
+   "n": "Amazonas"
+  },
+  {
+   "id": "COLr130",
+   "dane": "94",
+   "n": "Guainía"
+  },
+  {
+   "id": "COLr131",
+   "dane": "95",
+   "n": "Guaviare"
+  },
+  {
+   "id": "COLr132",
+   "dane": "97",
+   "n": "Vaupés"
+  },
+  {
+   "id": "COLr133",
+   "dane": "99",
+   "n": "Vichada"
+  }
+ ],
+ "correspondencia_ocde": {
+  "metodo": "Una región TL2 se une a una región GDL solo si cubren el mismo territorio: (1) Colombia por código DANE (TL2 = 'CO' + código DANE); (2) nombre normalizado idéntico dentro del país; (3) alias explícitos para nombres traducidos; (4) se excluyen las coincidencias de nombre con límites distintos. Los valores TL2 se publican bajo el id GDL.",
+  "por_pais": [
+   {
+    "iso3": "AUS",
+    "pais": "Australia",
+    "tl2": 8,
+    "tl2_con_dato": 8,
+    "regiones_gdl": 8,
+    "unidas": 8,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "AUT",
+    "pais": "Austria",
+    "tl2": 9,
+    "tl2_con_dato": 9,
+    "regiones_gdl": 9,
+    "unidas": 9,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "BEL",
+    "pais": "Bélgica",
+    "tl2": 3,
+    "tl2_con_dato": 3,
+    "regiones_gdl": 11,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "TL2 = 3 regiones; GDL = 11 provincias"
+   },
+   {
+    "iso3": "BGR",
+    "pais": "Bulgaria",
+    "tl2": 6,
+    "tl2_con_dato": 6,
+    "regiones_gdl": 6,
+    "unidas": 6,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "BRA",
+    "pais": "Brasil",
+    "tl2": 27,
+    "tl2_con_dato": 27,
+    "regiones_gdl": 27,
+    "unidas": 27,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "CAN",
+    "pais": "Canadá",
+    "tl2": 13,
+    "tl2_con_dato": 13,
+    "regiones_gdl": 10,
+    "unidas": 9,
+    "tasa_tl2": 0.692,
+    "nota": "GDL agrupa Isla del Príncipe Eduardo con los tres territorios"
+   },
+   {
+    "iso3": "CHE",
+    "pais": "Suiza",
+    "tl2": 7,
+    "tl2_con_dato": 7,
+    "regiones_gdl": 7,
+    "unidas": 7,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "CHL",
+    "pais": "Chile",
+    "tl2": 16,
+    "tl2_con_dato": 16,
+    "regiones_gdl": 13,
+    "unidas": 10,
+    "tasa_tl2": 0.625,
+    "nota": "GDL usa las 13 regiones anteriores a 2007"
+   },
+   {
+    "iso3": "COL",
+    "pais": "Colombia",
+    "tl2": 33,
+    "tl2_con_dato": 33,
+    "regiones_gdl": 33,
+    "unidas": 33,
+    "tasa_tl2": 1.0,
+    "nota": "TL2 = 33 departamentos (código CO + DANE); la escolaridad de adultos solo se publica para 24 (sin Amazonia, Orinoquia ni San Andrés)"
+   },
+   {
+    "iso3": "CRI",
+    "pais": "Costa Rica",
+    "tl2": 6,
+    "tl2_con_dato": 6,
+    "regiones_gdl": 7,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "TL2 = 6 regiones de planificación; GDL = 7 provincias"
+   },
+   {
+    "iso3": "CYP",
+    "pais": "Chipre",
+    "tl2": 1,
+    "tl2_con_dato": 1,
+    "regiones_gdl": 0,
+    "unidas": 1,
+    "tasa_tl2": 1.0,
+    "nota": "TL2 = país = polígono nacional GDL"
+   },
+   {
+    "iso3": "CZE",
+    "pais": "República Checa",
+    "tl2": 8,
+    "tl2_con_dato": 8,
+    "regiones_gdl": 8,
+    "unidas": 8,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "DEU",
+    "pais": "Alemania",
+    "tl2": 16,
+    "tl2_con_dato": 16,
+    "regiones_gdl": 16,
+    "unidas": 16,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "DNK",
+    "pais": "Dinamarca",
+    "tl2": 5,
+    "tl2_con_dato": 5,
+    "regiones_gdl": 5,
+    "unidas": 5,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "ESP",
+    "pais": "España",
+    "tl2": 19,
+    "tl2_con_dato": 19,
+    "regiones_gdl": 19,
+    "unidas": 19,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "EST",
+    "pais": "Estonia",
+    "tl2": 1,
+    "tl2_con_dato": 1,
+    "regiones_gdl": 5,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "TL2 = país; GDL = 5 regiones"
+   },
+   {
+    "iso3": "FIN",
+    "pais": "Finlandia",
+    "tl2": 5,
+    "tl2_con_dato": 5,
+    "regiones_gdl": 5,
+    "unidas": 5,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "FRA",
+    "pais": "Francia",
+    "tl2": 17,
+    "tl2_con_dato": 17,
+    "regiones_gdl": 27,
+    "unidas": 10,
+    "tasa_tl2": 0.588,
+    "nota": "GDL usa las 22 regiones anteriores a 2016: coinciden las que no cambiaron y ultramar (Guadalupe y Martinica sin polígono)"
+   },
+   {
+    "iso3": "GBR",
+    "pais": "Reino Unido",
+    "tl2": 12,
+    "tl2_con_dato": 12,
+    "regiones_gdl": 12,
+    "unidas": 12,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "GRC",
+    "pais": "Grecia",
+    "tl2": 13,
+    "tl2_con_dato": 13,
+    "regiones_gdl": 13,
+    "unidas": 13,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "HRV",
+    "pais": "Croacia",
+    "tl2": 4,
+    "tl2_con_dato": 4,
+    "regiones_gdl": 21,
+    "unidas": 1,
+    "tasa_tl2": 0.25,
+    "nota": "TL2 = 4 regiones NUTS2 (2021); GDL = 21 condados: solo coincide la Ciudad de Zagreb"
+   },
+   {
+    "iso3": "HUN",
+    "pais": "Hungría",
+    "tl2": 8,
+    "tl2_con_dato": 8,
+    "regiones_gdl": 7,
+    "unidas": 6,
+    "tasa_tl2": 0.75,
+    "nota": "GDL une Budapest y Pest"
+   },
+   {
+    "iso3": "IRL",
+    "pais": "Irlanda",
+    "tl2": 3,
+    "tl2_con_dato": 3,
+    "regiones_gdl": 8,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "TL2 = 3 regiones NUTS2 (2016); GDL = 8 regiones NUTS3"
+   },
+   {
+    "iso3": "ISR",
+    "pais": "Israel",
+    "tl2": 6,
+    "tl2_con_dato": 6,
+    "regiones_gdl": 0,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "GDL solo tiene el dato nacional"
+   },
+   {
+    "iso3": "ITA",
+    "pais": "Italia",
+    "tl2": 21,
+    "tl2_con_dato": 21,
+    "regiones_gdl": 21,
+    "unidas": 21,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "JPN",
+    "pais": "Japón",
+    "tl2": 10,
+    "tl2_con_dato": 10,
+    "regiones_gdl": 10,
+    "unidas": 10,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "KOR",
+    "pais": "Corea del Sur",
+    "tl2": 7,
+    "tl2_con_dato": 7,
+    "regiones_gdl": 7,
+    "unidas": 7,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "LIE",
+    "pais": "Liechtenstein",
+    "tl2": 1,
+    "tl2_con_dato": 1,
+    "regiones_gdl": 0,
+    "unidas": 1,
+    "tasa_tl2": 1.0,
+    "nota": "TL2 = país = polígono nacional GDL"
+   },
+   {
+    "iso3": "LTU",
+    "pais": "Lituania",
+    "tl2": 2,
+    "tl2_con_dato": 2,
+    "regiones_gdl": 10,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "TL2 = 2 regiones NUTS2; GDL = 10 condados"
+   },
+   {
+    "iso3": "LUX",
+    "pais": "Luxemburgo",
+    "tl2": 1,
+    "tl2_con_dato": 1,
+    "regiones_gdl": 0,
+    "unidas": 1,
+    "tasa_tl2": 1.0,
+    "nota": "TL2 = país = polígono nacional GDL"
+   },
+   {
+    "iso3": "LVA",
+    "pais": "Letonia",
+    "tl2": 1,
+    "tl2_con_dato": 1,
+    "regiones_gdl": 6,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "TL2 = país; GDL = 6 regiones"
+   },
+   {
+    "iso3": "MEX",
+    "pais": "México",
+    "tl2": 32,
+    "tl2_con_dato": 32,
+    "regiones_gdl": 32,
+    "unidas": 32,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "MKD",
+    "pais": "Macedonia del Norte",
+    "tl2": 1,
+    "tl2_con_dato": 1,
+    "regiones_gdl": 8,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "TL2 = país; GDL = 8 regiones"
+   },
+   {
+    "iso3": "MLT",
+    "pais": "Malta",
+    "tl2": 1,
+    "tl2_con_dato": 1,
+    "regiones_gdl": 0,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "Malta no está en GDL"
+   },
+   {
+    "iso3": "NLD",
+    "pais": "Países Bajos",
+    "tl2": 12,
+    "tl2_con_dato": 12,
+    "regiones_gdl": 12,
+    "unidas": 12,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "NOR",
+    "pais": "Noruega",
+    "tl2": 7,
+    "tl2_con_dato": 7,
+    "regiones_gdl": 7,
+    "unidas": 3,
+    "tasa_tl2": 0.429,
+    "nota": "TL2 2021 frente a regiones GDL de 2013: coinciden Innlandet, Trøndelag y Norte de Noruega"
+   },
+   {
+    "iso3": "NZL",
+    "pais": "Nueva Zelanda",
+    "tl2": 12,
+    "tl2_con_dato": 12,
+    "regiones_gdl": 15,
+    "unidas": 10,
+    "tasa_tl2": 0.833,
+    "nota": "la OCDE agrupa Gisborne con Hawke's Bay y Tasman-Nelson-Marlborough con la Costa Oeste (sin coincidencia 1:1)"
+   },
+   {
+    "iso3": "POL",
+    "pais": "Polonia",
+    "tl2": 17,
+    "tl2_con_dato": 17,
+    "regiones_gdl": 16,
+    "unidas": 15,
+    "tasa_tl2": 0.882,
+    "nota": "GDL mantiene Mazowieckie entera; la OCDE la divide en Varsovia capital y Mazovia regional"
+   },
+   {
+    "iso3": "PRT",
+    "pais": "Portugal",
+    "tl2": 9,
+    "tl2_con_dato": 9,
+    "regiones_gdl": 7,
+    "unidas": 4,
+    "tasa_tl2": 0.444,
+    "nota": "NUTS 2024 dividió Lisboa y cambió Centro y Alentejo; coinciden Norte, Algarve, Azores y Madeira"
+   },
+   {
+    "iso3": "ROU",
+    "pais": "Rumania",
+    "tl2": 8,
+    "tl2_con_dato": 8,
+    "regiones_gdl": 8,
+    "unidas": 8,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "RUS",
+    "pais": "Rusia",
+    "tl2": 83,
+    "tl2_con_dato": 83,
+    "regiones_gdl": 8,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "TL2 = 83 sujetos federales; GDL = 8 distritos federales"
+   },
+   {
+    "iso3": "SRB",
+    "pais": "Serbia",
+    "tl2": 4,
+    "tl2_con_dato": 4,
+    "regiones_gdl": 4,
+    "unidas": 4,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "SVK",
+    "pais": "Eslovaquia",
+    "tl2": 4,
+    "tl2_con_dato": 4,
+    "regiones_gdl": 4,
+    "unidas": 4,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "SVN",
+    "pais": "Eslovenia",
+    "tl2": 2,
+    "tl2_con_dato": 2,
+    "regiones_gdl": 12,
+    "unidas": 0,
+    "tasa_tl2": 0.0,
+    "nota": "TL2 = 2 regiones; GDL = 12 regiones estadísticas"
+   },
+   {
+    "iso3": "SWE",
+    "pais": "Suecia",
+    "tl2": 8,
+    "tl2_con_dato": 8,
+    "regiones_gdl": 8,
+    "unidas": 8,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "TUR",
+    "pais": "Turquía",
+    "tl2": 26,
+    "tl2_con_dato": 26,
+    "regiones_gdl": 12,
+    "unidas": 1,
+    "tasa_tl2": 0.038,
+    "nota": "TL2 = 26 NUTS2; GDL = 12 NUTS1: solo coincide Estambul"
+   },
+   {
+    "iso3": "USA",
+    "pais": "Estados Unidos",
+    "tl2": 51,
+    "tl2_con_dato": 51,
+    "regiones_gdl": 51,
+    "unidas": 51,
+    "tasa_tl2": 1.0,
+    "nota": ""
+   },
+   {
+    "iso3": "ZAF",
+    "pais": "Sudáfrica",
+    "tl2": 9,
+    "tl2_con_dato": 9,
+    "regiones_gdl": 9,
+    "unidas": 9,
+    "tasa_tl2": 1.0,
+    "nota": "Limpopo = 'Northern Province' en GDL"
+   }
+  ],
+  "tabla": [
+   [
+    "AU1",
+    "New South Wales",
+    "AUSr101",
+    "nombre idéntico"
+   ],
+   [
+    "AU2",
+    "Victoria",
+    "AUSr102",
+    "nombre idéntico"
+   ],
+   [
+    "AU3",
+    "Queensland",
+    "AUSr103",
+    "nombre idéntico"
+   ],
+   [
+    "AU4",
+    "South Australia",
+    "AUSr104",
+    "nombre idéntico"
+   ],
+   [
+    "AU5",
+    "Western Australia",
+    "AUSr105",
+    "nombre idéntico"
+   ],
+   [
+    "AU6",
+    "Tasmania",
+    "AUSr106",
+    "nombre idéntico"
+   ],
+   [
+    "AU7",
+    "Northern Territory",
+    "AUSr107",
+    "nombre idéntico"
+   ],
+   [
+    "AU8",
+    "Australian Capital Territory",
+    "AUSr108",
+    "nombre idéntico"
+   ],
+   [
+    "AT11",
+    "Burgenland",
+    "AUTr101",
+    "nombre idéntico"
+   ],
+   [
+    "AT12",
+    "Lower Austria",
+    "AUTr102",
+    "alias explícito"
+   ],
+   [
+    "AT13",
+    "Vienna",
+    "AUTr103",
+    "alias explícito"
+   ],
+   [
+    "AT21",
+    "Carinthia",
+    "AUTr104",
+    "alias explícito"
+   ],
+   [
+    "AT22",
+    "Styria",
+    "AUTr105",
+    "alias explícito"
+   ],
+   [
+    "AT31",
+    "Upper Austria",
+    "AUTr106",
+    "alias explícito"
+   ],
+   [
+    "AT32",
+    "Salzburg",
+    "AUTr107",
+    "nombre idéntico"
+   ],
+   [
+    "AT33",
+    "Tyrol",
+    "AUTr108",
+    "alias explícito"
+   ],
+   [
+    "AT34",
+    "Vorarlberg",
+    "AUTr109",
+    "nombre idéntico"
+   ],
+   [
+    "BG31",
+    "North West",
+    "BGRr101",
+    "alias explícito"
+   ],
+   [
+    "BG32",
+    "North Central",
+    "BGRr102",
+    "alias explícito"
+   ],
+   [
+    "BG33",
+    "North East",
+    "BGRr103",
+    "alias explícito"
+   ],
+   [
+    "BG34",
+    "South East",
+    "BGRr104",
+    "alias explícito"
+   ],
+   [
+    "BG41",
+    "South West",
+    "BGRr105",
+    "alias explícito"
+   ],
+   [
+    "BG42",
+    "South Central",
+    "BGRr106",
+    "alias explícito"
+   ],
+   [
+    "BR01",
+    "Acre",
+    "BRAr102",
+    "nombre idéntico"
+   ],
+   [
+    "BR02",
+    "Amapá",
+    "BRAr106",
+    "nombre idéntico"
+   ],
+   [
+    "BR03",
+    "Amazonas",
+    "BRAr103",
+    "nombre idéntico"
+   ],
+   [
+    "BR04",
+    "Pará",
+    "BRAr105",
+    "nombre idéntico"
+   ],
+   [
+    "BR05",
+    "Rondônia",
+    "BRAr101",
+    "nombre idéntico"
+   ],
+   [
+    "BR06",
+    "Roraima",
+    "BRAr104",
+    "nombre idéntico"
+   ],
+   [
+    "BR07",
+    "Tocantins",
+    "BRAr107",
+    "nombre idéntico"
+   ],
+   [
+    "BR08",
+    "Alagoas",
+    "BRAr114",
+    "nombre idéntico"
+   ],
+   [
+    "BR09",
+    "Bahia",
+    "BRAr116",
+    "nombre idéntico"
+   ],
+   [
+    "BR10",
+    "Ceará",
+    "BRAr110",
+    "nombre idéntico"
+   ],
+   [
+    "BR11",
+    "Maranhão",
+    "BRAr108",
+    "nombre idéntico"
+   ],
+   [
+    "BR12",
+    "Paraíba",
+    "BRAr112",
+    "nombre idéntico"
+   ],
+   [
+    "BR13",
+    "Pernambuco",
+    "BRAr113",
+    "nombre idéntico"
+   ],
+   [
+    "BR14",
+    "Piauí",
+    "BRAr109",
+    "nombre idéntico"
+   ],
+   [
+    "BR15",
+    "Rio Grande do Norte",
+    "BRAr111",
+    "nombre idéntico"
+   ],
+   [
+    "BR16",
+    "Sergipe",
+    "BRAr115",
+    "nombre idéntico"
+   ],
+   [
+    "BR17",
+    "Espírito Santo",
+    "BRAr118",
+    "nombre idéntico"
+   ],
+   [
+    "BR18",
+    "Minas Gerais",
+    "BRAr117",
+    "nombre idéntico"
+   ],
+   [
+    "BR19",
+    "Rio de Janeiro",
+    "BRAr119",
+    "nombre idéntico"
+   ],
+   [
+    "BR20",
+    "São Paulo",
+    "BRAr120",
+    "nombre idéntico"
+   ],
+   [
+    "BR21",
+    "Paraná",
+    "BRAr121",
+    "nombre idéntico"
+   ],
+   [
+    "BR22",
+    "Rio Grande do Sul",
+    "BRAr123",
+    "nombre idéntico"
+   ],
+   [
+    "BR23",
+    "Santa Catarina",
+    "BRAr122",
+    "nombre idéntico"
+   ],
+   [
+    "BR24",
+    "Distrito Federal",
+    "BRAr127",
+    "nombre idéntico"
+   ],
+   [
+    "BR25",
+    "Goiás",
+    "BRAr126",
+    "nombre idéntico"
+   ],
+   [
+    "BR26",
+    "Mato Grosso",
+    "BRAr125",
+    "nombre idéntico"
+   ],
+   [
+    "BR27",
+    "Mato Grosso do Sul",
+    "BRAr124",
+    "nombre idéntico"
+   ],
+   [
+    "CA10",
+    "Newfoundland and Labrador",
+    "CANr101",
+    "nombre idéntico"
+   ],
+   [
+    "CA12",
+    "Nova Scotia",
+    "CANr103",
+    "nombre idéntico"
+   ],
+   [
+    "CA13",
+    "New Brunswick",
+    "CANr104",
+    "nombre idéntico"
+   ],
+   [
+    "CA24",
+    "Quebec",
+    "CANr105",
+    "nombre idéntico"
+   ],
+   [
+    "CA35",
+    "Ontario",
+    "CANr106",
+    "nombre idéntico"
+   ],
+   [
+    "CA46",
+    "Manitoba",
+    "CANr107",
+    "nombre idéntico"
+   ],
+   [
+    "CA47",
+    "Saskatchewan",
+    "CANr108",
+    "nombre idéntico"
+   ],
+   [
+    "CA48",
+    "Alberta",
+    "CANr109",
+    "nombre idéntico"
+   ],
+   [
+    "CA59",
+    "British Columbia",
+    "CANr110",
+    "nombre idéntico"
+   ],
+   [
+    "CH01",
+    "Lake Geneva Region",
+    "CHEr101",
+    "nombre idéntico"
+   ],
+   [
+    "CH02",
+    "Espace Mittelland",
+    "CHEr102",
+    "nombre idéntico"
+   ],
+   [
+    "CH03",
+    "Northwestern Switzerland",
+    "CHEr103",
+    "nombre idéntico"
+   ],
+   [
+    "CH04",
+    "Zurich",
+    "CHEr104",
+    "nombre idéntico"
+   ],
+   [
+    "CH05",
+    "Eastern Switzerland",
+    "CHEr105",
+    "nombre idéntico"
+   ],
+   [
+    "CH06",
+    "Central Switzerland",
+    "CHEr106",
+    "nombre idéntico"
+   ],
+   [
+    "CH07",
+    "Ticino",
+    "CHEr107",
+    "nombre idéntico"
+   ],
+   [
+    "CL02",
+    "Antofagasta",
+    "CHLr102",
+    "nombre idéntico"
+   ],
+   [
+    "CL03",
+    "Atacama",
+    "CHLr103",
+    "nombre idéntico"
+   ],
+   [
+    "CL04",
+    "Coquimbo",
+    "CHLr104",
+    "nombre idéntico"
+   ],
+   [
+    "CL05",
+    "Valparaiso",
+    "CHLr105",
+    "nombre idéntico"
+   ],
+   [
+    "CL06",
+    "O'Higgins",
+    "CHLr106",
+    "alias explícito"
+   ],
+   [
+    "CL07",
+    "Maule",
+    "CHLr107",
+    "nombre idéntico"
+   ],
+   [
+    "CL09",
+    "Araucania",
+    "CHLr109",
+    "alias explícito"
+   ],
+   [
+    "CL11",
+    "Aysen",
+    "CHLr111",
+    "alias explícito"
+   ],
+   [
+    "CL12",
+    "Magallanes",
+    "CHLr112",
+    "alias explícito"
+   ],
+   [
+    "CL13",
+    "Santiago Metropolitan",
+    "CHLr113",
+    "alias explícito"
+   ],
+   [
+    "CO05",
+    "Antioquia",
+    "COLr101",
+    "código DANE"
+   ],
+   [
+    "CO08",
+    "Atlantico",
+    "COLr102",
+    "código DANE"
+   ],
+   [
+    "CO11",
+    "Bogota Capital District",
+    "COLr103",
+    "código DANE"
+   ],
+   [
+    "CO13",
+    "Bolivar",
+    "COLr104",
+    "código DANE"
+   ],
+   [
+    "CO15",
+    "Boyaca",
+    "COLr105",
+    "código DANE"
+   ],
+   [
+    "CO17",
+    "Caldas",
+    "COLr106",
+    "código DANE"
+   ],
+   [
+    "CO18",
+    "Caqueta",
+    "COLr107",
+    "código DANE"
+   ],
+   [
+    "CO19",
+    "Cauca",
+    "COLr108",
+    "código DANE"
+   ],
+   [
+    "CO20",
+    "Cesar",
+    "COLr109",
+    "código DANE"
+   ],
+   [
+    "CO23",
+    "Cordoba",
+    "COLr110",
+    "código DANE"
+   ],
+   [
+    "CO25",
+    "Cundinamarca",
+    "COLr111",
+    "código DANE"
+   ],
+   [
+    "CO27",
+    "Choco",
+    "COLr112",
+    "código DANE"
+   ],
+   [
+    "CO41",
+    "Huila",
+    "COLr113",
+    "código DANE"
+   ],
+   [
+    "CO44",
+    "La Guajira",
+    "COLr114",
+    "código DANE"
+   ],
+   [
+    "CO47",
+    "Magdalena",
+    "COLr115",
+    "código DANE"
+   ],
+   [
+    "CO50",
+    "Meta",
+    "COLr116",
+    "código DANE"
+   ],
+   [
+    "CO52",
+    "Nariño",
+    "COLr117",
+    "código DANE"
+   ],
+   [
+    "CO54",
+    "Norte de Santander",
+    "COLr118",
+    "código DANE"
+   ],
+   [
+    "CO63",
+    "Quindio",
+    "COLr119",
+    "código DANE"
+   ],
+   [
+    "CO66",
+    "Risaralda",
+    "COLr120",
+    "código DANE"
+   ],
+   [
+    "CO68",
+    "Santander",
+    "COLr121",
+    "código DANE"
+   ],
+   [
+    "CO70",
+    "Sucre",
+    "COLr122",
+    "código DANE"
+   ],
+   [
+    "CO73",
+    "Tolima",
+    "COLr123",
+    "código DANE"
+   ],
+   [
+    "CO76",
+    "Cauca Valley",
+    "COLr124",
+    "código DANE"
+   ],
+   [
+    "CO81",
+    "Arauca",
+    "COLr125",
+    "código DANE"
+   ],
+   [
+    "CO85",
+    "Casanare",
+    "COLr126",
+    "código DANE"
+   ],
+   [
+    "CO86",
+    "Putumayo",
+    "COLr127",
+    "código DANE"
+   ],
+   [
+    "CO88",
+    "San Andres",
+    "COLr128",
+    "código DANE"
+   ],
+   [
+    "CO91",
+    "Amazonas",
+    "COLr129",
+    "código DANE"
+   ],
+   [
+    "CO94",
+    "Guainia",
+    "COLr130",
+    "código DANE"
+   ],
+   [
+    "CO95",
+    "Guaviare",
+    "COLr131",
+    "código DANE"
+   ],
+   [
+    "CO97",
+    "Vaupes",
+    "COLr132",
+    "código DANE"
+   ],
+   [
+    "CO99",
+    "Vichada",
+    "COLr133",
+    "código DANE"
+   ],
+   [
+    "CY00",
+    "Cyprus",
+    "CYPt",
+    "TL2 = país (polígono nacional)"
+   ],
+   [
+    "CZ01",
+    "Prague",
+    "CZEr101",
+    "alias explícito"
+   ],
+   [
+    "CZ02",
+    "Central Bohemian Region",
+    "CZEr102",
+    "alias explícito"
+   ],
+   [
+    "CZ03",
+    "Southwest",
+    "CZEr103",
+    "alias explícito"
+   ],
+   [
+    "CZ04",
+    "Northwest",
+    "CZEr104",
+    "alias explícito"
+   ],
+   [
+    "CZ05",
+    "Northeast",
+    "CZEr105",
+    "alias explícito"
+   ],
+   [
+    "CZ06",
+    "Southeast",
+    "CZEr106",
+    "alias explícito"
+   ],
+   [
+    "CZ07",
+    "Central Moravia",
+    "CZEr107",
+    "alias explícito"
+   ],
+   [
+    "CZ08",
+    "Moravian-Silesia",
+    "CZEr108",
+    "alias explícito"
+   ],
+   [
+    "DE1",
+    "Baden-Württemberg",
+    "DEUr101",
+    "nombre idéntico"
+   ],
+   [
+    "DE2",
+    "Bavaria",
+    "DEUr102",
+    "alias explícito"
+   ],
+   [
+    "DE3",
+    "Berlin",
+    "DEUr103",
+    "nombre idéntico"
+   ],
+   [
+    "DE4",
+    "Brandenburg",
+    "DEUr104",
+    "nombre idéntico"
+   ],
+   [
+    "DE5",
+    "Bremen",
+    "DEUr105",
+    "nombre idéntico"
+   ],
+   [
+    "DE6",
+    "Hamburg",
+    "DEUr106",
+    "nombre idéntico"
+   ],
+   [
+    "DE7",
+    "Hesse",
+    "DEUr107",
+    "alias explícito"
+   ],
+   [
+    "DE8",
+    "Mecklenburg-Vorpommern",
+    "DEUr108",
+    "nombre idéntico"
+   ],
+   [
+    "DE9",
+    "Lower Saxony",
+    "DEUr109",
+    "alias explícito"
+   ],
+   [
+    "DEA",
+    "North Rhine-Westphalia",
+    "DEUr110",
+    "alias explícito"
+   ],
+   [
+    "DEB",
+    "Rhineland-Palatinate",
+    "DEUr111",
+    "alias explícito"
+   ],
+   [
+    "DEC",
+    "Saarland",
+    "DEUr112",
+    "nombre idéntico"
+   ],
+   [
+    "DED",
+    "Saxony",
+    "DEUr113",
+    "alias explícito"
+   ],
+   [
+    "DEE",
+    "Saxony-Anhalt",
+    "DEUr114",
+    "alias explícito"
+   ],
+   [
+    "DEF",
+    "Schleswig-Holstein",
+    "DEUr115",
+    "nombre idéntico"
+   ],
+   [
+    "DEG",
+    "Thuringia",
+    "DEUr116",
+    "alias explícito"
+   ],
+   [
+    "DK01",
+    "Capital Region of Denmark",
+    "DNKr101",
+    "alias explícito"
+   ],
+   [
+    "DK02",
+    "Zealand",
+    "DNKr102",
+    "alias explícito"
+   ],
+   [
+    "DK03",
+    "Southern Denmark",
+    "DNKr103",
+    "alias explícito"
+   ],
+   [
+    "DK04",
+    "Central Denmark",
+    "DNKr104",
+    "alias explícito"
+   ],
+   [
+    "DK05",
+    "North Denmark",
+    "DNKr105",
+    "alias explícito"
+   ],
+   [
+    "ES11",
+    "Galicia",
+    "ESPr101",
+    "nombre idéntico"
+   ],
+   [
+    "ES12",
+    "Asturias",
+    "ESPr102",
+    "alias explícito"
+   ],
+   [
+    "ES13",
+    "Cantabria",
+    "ESPr103",
+    "nombre idéntico"
+   ],
+   [
+    "ES21",
+    "Basque Country",
+    "ESPr104",
+    "alias explícito"
+   ],
+   [
+    "ES22",
+    "Navarra",
+    "ESPr105",
+    "alias explícito"
+   ],
+   [
+    "ES23",
+    "La Rioja",
+    "ESPr106",
+    "nombre idéntico"
+   ],
+   [
+    "ES24",
+    "Aragon",
+    "ESPr107",
+    "nombre idéntico"
+   ],
+   [
+    "ES30",
+    "Madrid",
+    "ESPr108",
+    "alias explícito"
+   ],
+   [
+    "ES41",
+    "Castile and Leon",
+    "ESPr109",
+    "alias explícito"
+   ],
+   [
+    "ES42",
+    "Castile-La Mancha",
+    "ESPr110",
+    "alias explícito"
+   ],
+   [
+    "ES43",
+    "Extremadura",
+    "ESPr111",
+    "nombre idéntico"
+   ],
+   [
+    "ES51",
+    "Catalonia",
+    "ESPr112",
+    "alias explícito"
+   ],
+   [
+    "ES52",
+    "Valencia",
+    "ESPr113",
+    "alias explícito"
+   ],
+   [
+    "ES53",
+    "Balearic Islands",
+    "ESPr114",
+    "alias explícito"
+   ],
+   [
+    "ES61",
+    "Andalusia",
+    "ESPr115",
+    "alias explícito"
+   ],
+   [
+    "ES62",
+    "Murcia",
+    "ESPr116",
+    "alias explícito"
+   ],
+   [
+    "ES63",
+    "Ceuta",
+    "ESPr117",
+    "alias explícito"
+   ],
+   [
+    "ES64",
+    "Melilla",
+    "ESPr118",
+    "alias explícito"
+   ],
+   [
+    "ES70",
+    "Canary Islands",
+    "ESPr119",
+    "alias explícito"
+   ],
+   [
+    "FI19",
+    "Western Finland",
+    "FINr101",
+    "alias explícito"
+   ],
+   [
+    "FI1B",
+    "Helsinki-Uusimaa",
+    "FINr102",
+    "nombre idéntico"
+   ],
+   [
+    "FI1C",
+    "Southern Finland",
+    "FINr103",
+    "alias explícito"
+   ],
+   [
+    "FI1D",
+    "Northern and Eastern Finland",
+    "FINr104",
+    "alias explícito"
+   ],
+   [
+    "FI20",
+    "Åland",
+    "FINr105",
+    "nombre idéntico"
+   ],
+   [
+    "FR1",
+    "Île-de-France",
+    "FRAr101",
+    "nombre idéntico"
+   ],
+   [
+    "FRB",
+    "Centre-Val de Loire",
+    "FRAr105",
+    "alias explícito"
+   ],
+   [
+    "FRG",
+    "Pays de la Loire",
+    "FRAr112",
+    "nombre idéntico"
+   ],
+   [
+    "FRH",
+    "Brittany",
+    "FRAr113",
+    "alias explícito"
+   ],
+   [
+    "FRL",
+    "Provence-Alpes-Côte d’Azur",
+    "FRAr121",
+    "nombre idéntico"
+   ],
+   [
+    "FRY1",
+    "Guadeloupe",
+    "FRAr125",
+    "nombre idéntico"
+   ],
+   [
+    "FRY2",
+    "Martinique",
+    "FRAr126",
+    "nombre idéntico"
+   ],
+   [
+    "FRY3",
+    "French Guiana",
+    "FRAr127",
+    "alias explícito"
+   ],
+   [
+    "FRY4",
+    "La Réunion",
+    "FRAr128",
+    "alias explícito"
+   ],
+   [
+    "FRY5",
+    "Mayotte",
+    "FRAr129",
+    "nombre idéntico"
+   ],
+   [
+    "UKC",
+    "North East England",
+    "GBRr101",
+    "alias explícito"
+   ],
+   [
+    "UKD",
+    "North West England",
+    "GBRr102",
+    "alias explícito"
+   ],
+   [
+    "UKE",
+    "Yorkshire and The Humber",
+    "GBRr103",
+    "nombre idéntico"
+   ],
+   [
+    "UKF",
+    "East Midlands",
+    "GBRr104",
+    "nombre idéntico"
+   ],
+   [
+    "UKG",
+    "West Midlands",
+    "GBRr105",
+    "nombre idéntico"
+   ],
+   [
+    "UKH",
+    "East of England",
+    "GBRr106",
+    "nombre idéntico"
+   ],
+   [
+    "UKI",
+    "Greater London",
+    "GBRr107",
+    "alias explícito"
+   ],
+   [
+    "UKJ",
+    "South East England",
+    "GBRr108",
+    "alias explícito"
+   ],
+   [
+    "UKK",
+    "South West England",
+    "GBRr109",
+    "alias explícito"
+   ],
+   [
+    "UKL",
+    "Wales",
+    "GBRr110",
+    "nombre idéntico"
+   ],
+   [
+    "UKM",
+    "Scotland",
+    "GBRr111",
+    "nombre idéntico"
+   ],
+   [
+    "UKN",
+    "Northern Ireland",
+    "GBRr112",
+    "nombre idéntico"
+   ],
+   [
+    "EL30",
+    "Attica",
+    "GRCr101",
+    "alias explícito"
+   ],
+   [
+    "EL41",
+    "North Aegean",
+    "GRCr102",
+    "alias explícito"
+   ],
+   [
+    "EL42",
+    "South Aegean",
+    "GRCr103",
+    "alias explícito"
+   ],
+   [
+    "EL43",
+    "Crete",
+    "GRCr104",
+    "alias explícito"
+   ],
+   [
+    "EL51",
+    "Eastern Macedonia, Thrace",
+    "GRCr105",
+    "alias explícito"
+   ],
+   [
+    "EL52",
+    "Central Macedonia",
+    "GRCr106",
+    "alias explícito"
+   ],
+   [
+    "EL53",
+    "Western Macedonia",
+    "GRCr107",
+    "alias explícito"
+   ],
+   [
+    "EL54",
+    "Epirus",
+    "GRCr108",
+    "alias explícito"
+   ],
+   [
+    "EL61",
+    "Thessaly",
+    "GRCr109",
+    "alias explícito"
+   ],
+   [
+    "EL62",
+    "Ionian Islands",
+    "GRCr110",
+    "alias explícito"
+   ],
+   [
+    "EL63",
+    "Western Greece",
+    "GRCr111",
+    "alias explícito"
+   ],
+   [
+    "EL64",
+    "Central Greece",
+    "GRCr112",
+    "alias explícito"
+   ],
+   [
+    "EL65",
+    "Peloponnese",
+    "GRCr113",
+    "alias explícito"
+   ],
+   [
+    "HR05",
+    "City of Zagreb",
+    "HRVr101",
+    "nombre idéntico"
+   ],
+   [
+    "HU21",
+    "Central Transdanubia",
+    "HUNr102",
+    "alias explícito"
+   ],
+   [
+    "HU22",
+    "Western Transdanubia",
+    "HUNr103",
+    "alias explícito"
+   ],
+   [
+    "HU23",
+    "Southern Transdanubia",
+    "HUNr104",
+    "alias explícito"
+   ],
+   [
+    "HU31",
+    "Northern Hungary",
+    "HUNr105",
+    "alias explícito"
+   ],
+   [
+    "HU32",
+    "Northern Great Plain",
+    "HUNr106",
+    "alias explícito"
+   ],
+   [
+    "HU33",
+    "Southern Great Plain",
+    "HUNr107",
+    "alias explícito"
+   ],
+   [
+    "ITC1",
+    "Piedmont",
+    "ITAr101",
+    "alias explícito"
+   ],
+   [
+    "ITC2",
+    "Aosta Valley",
+    "ITAr102",
+    "alias explícito"
+   ],
+   [
+    "ITC3",
+    "Liguria",
+    "ITAr103",
+    "nombre idéntico"
+   ],
+   [
+    "ITC4",
+    "Lombardy",
+    "ITAr104",
+    "alias explícito"
+   ],
+   [
+    "ITF1",
+    "Abruzzo",
+    "ITAr105",
+    "nombre idéntico"
+   ],
+   [
+    "ITF2",
+    "Molise",
+    "ITAr106",
+    "nombre idéntico"
+   ],
+   [
+    "ITF3",
+    "Campania",
+    "ITAr107",
+    "nombre idéntico"
+   ],
+   [
+    "ITF4",
+    "Apulia",
+    "ITAr108",
+    "alias explícito"
+   ],
+   [
+    "ITF5",
+    "Basilicata",
+    "ITAr109",
+    "nombre idéntico"
+   ],
+   [
+    "ITF6",
+    "Calabria",
+    "ITAr110",
+    "nombre idéntico"
+   ],
+   [
+    "ITG1",
+    "Sicily",
+    "ITAr111",
+    "alias explícito"
+   ],
+   [
+    "ITG2",
+    "Sardinia",
+    "ITAr112",
+    "alias explícito"
+   ],
+   [
+    "ITH1",
+    "Autonomous prov. Bolzano",
+    "ITAr113",
+    "alias explícito"
+   ],
+   [
+    "ITH2",
+    "Autonomous prov. Trento",
+    "ITAr114",
+    "alias explícito"
+   ],
+   [
+    "ITH3",
+    "Veneto",
+    "ITAr115",
+    "nombre idéntico"
+   ],
+   [
+    "ITH4",
+    "Friuli-Venezia Giulia",
+    "ITAr116",
+    "nombre idéntico"
+   ],
+   [
+    "ITH5",
+    "Emilia-Romagna",
+    "ITAr117",
+    "nombre idéntico"
+   ],
+   [
+    "ITI1",
+    "Tuscany",
+    "ITAr118",
+    "alias explícito"
+   ],
+   [
+    "ITI2",
+    "Umbria",
+    "ITAr119",
+    "nombre idéntico"
+   ],
+   [
+    "ITI3",
+    "Marche",
+    "ITAr120",
+    "nombre idéntico"
+   ],
+   [
+    "ITI4",
+    "Lazio",
+    "ITAr121",
+    "nombre idéntico"
+   ],
+   [
+    "JPA",
+    "Hokkaido",
+    "JPNr101",
+    "nombre idéntico"
+   ],
+   [
+    "JPB",
+    "Tohoku",
+    "JPNr102",
+    "nombre idéntico"
+   ],
+   [
+    "JPC",
+    "Northern-Kanto, Koshin",
+    "JPNr103",
+    "nombre idéntico"
+   ],
+   [
+    "JPD",
+    "Southern-Kanto",
+    "JPNr104",
+    "nombre idéntico"
+   ],
+   [
+    "JPE",
+    "Hokuriku",
+    "JPNr105",
+    "nombre idéntico"
+   ],
+   [
+    "JPF",
+    "Toukai",
+    "JPNr106",
+    "nombre idéntico"
+   ],
+   [
+    "JPG",
+    "Kansai region",
+    "JPNr107",
+    "nombre idéntico"
+   ],
+   [
+    "JPH",
+    "Chugoku",
+    "JPNr108",
+    "nombre idéntico"
+   ],
+   [
+    "JPI",
+    "Shikoku",
+    "JPNr109",
+    "nombre idéntico"
+   ],
+   [
+    "JPJ",
+    "Kyushu, Okinawa",
+    "JPNr110",
+    "alias explícito"
+   ],
+   [
+    "KR01",
+    "Capital Region",
+    "KORr101",
+    "nombre idéntico"
+   ],
+   [
+    "KR02",
+    "Gyeongnam",
+    "KORr102",
+    "alias explícito"
+   ],
+   [
+    "KR03",
+    "Gyeongbuk",
+    "KORr103",
+    "alias explícito"
+   ],
+   [
+    "KR04",
+    "Jeolla Region",
+    "KORr104",
+    "nombre idéntico"
+   ],
+   [
+    "KR05",
+    "Chungcheong",
+    "KORr105",
+    "alias explícito"
+   ],
+   [
+    "KR06",
+    "Gangwon",
+    "KORr106",
+    "alias explícito"
+   ],
+   [
+    "KR07",
+    "Jeju",
+    "KORr107",
+    "nombre idéntico"
+   ],
+   [
+    "LI00",
+    "Liechtenstein",
+    "LIEt",
+    "TL2 = país (polígono nacional)"
+   ],
+   [
+    "LU00",
+    "Luxembourg",
+    "LUXt",
+    "TL2 = país (polígono nacional)"
+   ],
+   [
+    "ME01",
+    "Aguascalientes",
+    "MEXr101",
+    "nombre idéntico"
+   ],
+   [
+    "ME02",
+    "Baja California",
+    "MEXr102",
+    "nombre idéntico"
+   ],
+   [
+    "ME03",
+    "Baja California Sur",
+    "MEXr103",
+    "nombre idéntico"
+   ],
+   [
+    "ME04",
+    "Campeche",
+    "MEXr104",
+    "nombre idéntico"
+   ],
+   [
+    "ME05",
+    "Coahuila",
+    "MEXr105",
+    "nombre idéntico"
+   ],
+   [
+    "ME06",
+    "Colima",
+    "MEXr106",
+    "nombre idéntico"
+   ],
+   [
+    "ME07",
+    "Chiapas",
+    "MEXr107",
+    "nombre idéntico"
+   ],
+   [
+    "ME08",
+    "Chihuahua",
+    "MEXr108",
+    "nombre idéntico"
+   ],
+   [
+    "ME09",
+    "México D.C.",
+    "MEXr109",
+    "alias explícito"
+   ],
+   [
+    "ME10",
+    "Durango",
+    "MEXr110",
+    "nombre idéntico"
+   ],
+   [
+    "ME11",
+    "Guanajuato",
+    "MEXr111",
+    "nombre idéntico"
+   ],
+   [
+    "ME12",
+    "Guerrero",
+    "MEXr112",
+    "nombre idéntico"
+   ],
+   [
+    "ME13",
+    "Hidalgo",
+    "MEXr113",
+    "nombre idéntico"
+   ],
+   [
+    "ME14",
+    "Jalisco",
+    "MEXr114",
+    "nombre idéntico"
+   ],
+   [
+    "ME15",
+    "Mexico",
+    "MEXr115",
+    "nombre idéntico"
+   ],
+   [
+    "ME16",
+    "Michoacan",
+    "MEXr116",
+    "alias explícito"
+   ],
+   [
+    "ME17",
+    "Morelos",
+    "MEXr117",
+    "nombre idéntico"
+   ],
+   [
+    "ME18",
+    "Nayarit",
+    "MEXr118",
+    "nombre idéntico"
+   ],
+   [
+    "ME19",
+    "Nuevo Leon",
+    "MEXr119",
+    "nombre idéntico"
+   ],
+   [
+    "ME20",
+    "Oaxaca",
+    "MEXr120",
+    "nombre idéntico"
+   ],
+   [
+    "ME21",
+    "Puebla",
+    "MEXr121",
+    "nombre idéntico"
+   ],
+   [
+    "ME22",
+    "Queretaro",
+    "MEXr122",
+    "nombre idéntico"
+   ],
+   [
+    "ME23",
+    "Quintana Roo",
+    "MEXr123",
+    "nombre idéntico"
+   ],
+   [
+    "ME24",
+    "San Luis Potosi",
+    "MEXr124",
+    "nombre idéntico"
+   ],
+   [
+    "ME25",
+    "Sinaloa",
+    "MEXr125",
+    "nombre idéntico"
+   ],
+   [
+    "ME26",
+    "Sonora",
+    "MEXr126",
+    "nombre idéntico"
+   ],
+   [
+    "ME27",
+    "Tabasco",
+    "MEXr127",
+    "nombre idéntico"
+   ],
+   [
+    "ME28",
+    "Tamaulipas",
+    "MEXr128",
+    "nombre idéntico"
+   ],
+   [
+    "ME29",
+    "Tlaxcala",
+    "MEXr129",
+    "nombre idéntico"
+   ],
+   [
+    "ME30",
+    "Veracruz",
+    "MEXr130",
+    "nombre idéntico"
+   ],
+   [
+    "ME31",
+    "Yucatan",
+    "MEXr131",
+    "nombre idéntico"
+   ],
+   [
+    "ME32",
+    "Zacatecas",
+    "MEXr132",
+    "nombre idéntico"
+   ],
+   [
+    "NL11",
+    "Groningen",
+    "NLDr101",
+    "nombre idéntico"
+   ],
+   [
+    "NL12",
+    "Friesland",
+    "NLDr102",
+    "nombre idéntico"
+   ],
+   [
+    "NL13",
+    "Drenthe",
+    "NLDr103",
+    "nombre idéntico"
+   ],
+   [
+    "NL21",
+    "Overijssel",
+    "NLDr104",
+    "nombre idéntico"
+   ],
+   [
+    "NL22",
+    "Gelderland",
+    "NLDr105",
+    "nombre idéntico"
+   ],
+   [
+    "NL23",
+    "Flevoland",
+    "NLDr106",
+    "nombre idéntico"
+   ],
+   [
+    "NL32",
+    "North Holland",
+    "NLDr108",
+    "alias explícito"
+   ],
+   [
+    "NL34",
+    "Zeeland",
+    "NLDr110",
+    "nombre idéntico"
+   ],
+   [
+    "NL35",
+    "Utrecht",
+    "NLDr107",
+    "nombre idéntico"
+   ],
+   [
+    "NL36",
+    "South Holland",
+    "NLDr109",
+    "alias explícito"
+   ],
+   [
+    "NL41",
+    "North Brabant",
+    "NLDr111",
+    "alias explícito"
+   ],
+   [
+    "NL42",
+    "Limburg",
+    "NLDr112",
+    "nombre idéntico"
+   ],
+   [
+    "NO02",
+    "Innlandet",
+    "NORr102",
+    "alias explícito"
+   ],
+   [
+    "NO06",
+    "Trøndelag",
+    "NORr106",
+    "alias explícito"
+   ],
+   [
+    "NO07",
+    "Northern Norway",
+    "NORr107",
+    "alias explícito"
+   ],
+   [
+    "NZ11",
+    "Northland",
+    "NZLr101",
+    "nombre idéntico"
+   ],
+   [
+    "NZ12",
+    "Auckland",
+    "NZLr102",
+    "nombre idéntico"
+   ],
+   [
+    "NZ13",
+    "Waikato",
+    "NZLr103",
+    "nombre idéntico"
+   ],
+   [
+    "NZ14",
+    "Bay of Plenty",
+    "NZLr104",
+    "nombre idéntico"
+   ],
+   [
+    "NZ17",
+    "Taranaki",
+    "NZLr107",
+    "nombre idéntico"
+   ],
+   [
+    "NZ18",
+    "Manawatu-Wanganui",
+    "NZLr108",
+    "nombre idéntico"
+   ],
+   [
+    "NZ19",
+    "Wellington",
+    "NZLr109",
+    "nombre idéntico"
+   ],
+   [
+    "NZ23",
+    "Canterbury",
+    "NZLr113",
+    "nombre idéntico"
+   ],
+   [
+    "NZ24",
+    "Otago",
+    "NZLr114",
+    "nombre idéntico"
+   ],
+   [
+    "NZ25",
+    "Southland",
+    "NZLr115",
+    "nombre idéntico"
+   ],
+   [
+    "PL21",
+    "Lesser Poland",
+    "POLr103",
+    "alias explícito"
+   ],
+   [
+    "PL22",
+    "Silesia",
+    "POLr104",
+    "alias explícito"
+   ],
+   [
+    "PL41",
+    "Greater Poland",
+    "POLr109",
+    "alias explícito"
+   ],
+   [
+    "PL42",
+    "West Pomerania",
+    "POLr110",
+    "alias explícito"
+   ],
+   [
+    "PL43",
+    "Lublin",
+    "POLr111",
+    "alias explícito"
+   ],
+   [
+    "PL51",
+    "Lower Silesia",
+    "POLr112",
+    "alias explícito"
+   ],
+   [
+    "PL52",
+    "Opole region",
+    "POLr113",
+    "alias explícito"
+   ],
+   [
+    "PL61",
+    "Kuyavia-Pomerania",
+    "POLr114",
+    "alias explícito"
+   ],
+   [
+    "PL62",
+    "Warmia-Masuria",
+    "POLr115",
+    "alias explícito"
+   ],
+   [
+    "PL63",
+    "Pomerania",
+    "POLr116",
+    "alias explícito"
+   ],
+   [
+    "PL71",
+    "Łódź",
+    "POLr101",
+    "alias explícito"
+   ],
+   [
+    "PL72",
+    "Świętokrzyskie",
+    "POLr107",
+    "nombre idéntico"
+   ],
+   [
+    "PL81",
+    "Lubusz",
+    "POLr105",
+    "alias explícito"
+   ],
+   [
+    "PL82",
+    "Podkarpacia",
+    "POLr106",
+    "alias explícito"
+   ],
+   [
+    "PL84",
+    "Podlachia",
+    "POLr108",
+    "alias explícito"
+   ],
+   [
+    "PT11",
+    "North",
+    "PRTr101",
+    "alias explícito"
+   ],
+   [
+    "PT15",
+    "Algarve",
+    "PRTr102",
+    "nombre idéntico"
+   ],
+   [
+    "PT20",
+    "Autonomous Region of the Azores",
+    "PRTr106",
+    "alias explícito"
+   ],
+   [
+    "PT30",
+    "Autonomous Region of Madeira",
+    "PRTr107",
+    "alias explícito"
+   ],
+   [
+    "RO11",
+    "North West",
+    "ROUr106",
+    "alias explícito"
+   ],
+   [
+    "RO12",
+    "Center",
+    "ROUr107",
+    "alias explícito"
+   ],
+   [
+    "RO21",
+    "North East",
+    "ROUr101",
+    "alias explícito"
+   ],
+   [
+    "RO22",
+    "South East",
+    "ROUr102",
+    "alias explícito"
+   ],
+   [
+    "RO31",
+    "South - Muntenia",
+    "ROUr103",
+    "alias explícito"
+   ],
+   [
+    "RO32",
+    "Bucharest - Ilfov",
+    "ROUr108",
+    "alias explícito"
+   ],
+   [
+    "RO41",
+    "South West Oltenia",
+    "ROUr104",
+    "alias explícito"
+   ],
+   [
+    "RO42",
+    "West",
+    "ROUr105",
+    "alias explícito"
+   ],
+   [
+    "RS11",
+    "Belgrade region",
+    "SRBr101",
+    "alias explícito"
+   ],
+   [
+    "RS12",
+    "Region of Vojvodina",
+    "SRBr102",
+    "alias explícito"
+   ],
+   [
+    "RS21",
+    "The region of Šumadija and Western Serbia",
+    "SRBr103",
+    "alias explícito"
+   ],
+   [
+    "RS22",
+    "Region of Southern and Eastern Serbia",
+    "SRBr104",
+    "alias explícito"
+   ],
+   [
+    "SK01",
+    "Bratislava Region",
+    "SVKr101",
+    "alias explícito"
+   ],
+   [
+    "SK02",
+    "West Slovakia",
+    "SVKr102",
+    "alias explícito"
+   ],
+   [
+    "SK03",
+    "Central Slovakia",
+    "SVKr103",
+    "alias explícito"
+   ],
+   [
+    "SK04",
+    "East Slovakia",
+    "SVKr104",
+    "alias explícito"
+   ],
+   [
+    "SE11",
+    "Stockholm",
+    "SWEr101",
+    "nombre idéntico"
+   ],
+   [
+    "SE12",
+    "Eastern Central Sweden",
+    "SWEr102",
+    "alias explícito"
+   ],
+   [
+    "SE21",
+    "Småland with Islands",
+    "SWEr103",
+    "alias explícito"
+   ],
+   [
+    "SE22",
+    "South Sweden",
+    "SWEr104",
+    "alias explícito"
+   ],
+   [
+    "SE23",
+    "West Sweden",
+    "SWEr105",
+    "alias explícito"
+   ],
+   [
+    "SE31",
+    "Northern Central Sweden",
+    "SWEr106",
+    "alias explícito"
+   ],
+   [
+    "SE32",
+    "Central Norrland",
+    "SWEr107",
+    "alias explícito"
+   ],
+   [
+    "SE33",
+    "Upper Norrland",
+    "SWEr108",
+    "alias explícito"
+   ],
+   [
+    "TR10",
+    "Istanbul",
+    "TURr101",
+    "nombre idéntico"
+   ],
+   [
+    "US01",
+    "Alabama",
+    "USAr101",
+    "nombre idéntico"
+   ],
+   [
+    "US02",
+    "Alaska",
+    "USAr102",
+    "nombre idéntico"
+   ],
+   [
+    "US04",
+    "Arizona",
+    "USAr103",
+    "nombre idéntico"
+   ],
+   [
+    "US05",
+    "Arkansas",
+    "USAr104",
+    "nombre idéntico"
+   ],
+   [
+    "US06",
+    "California",
+    "USAr105",
+    "nombre idéntico"
+   ],
+   [
+    "US08",
+    "Colorado",
+    "USAr106",
+    "nombre idéntico"
+   ],
+   [
+    "US09",
+    "Connecticut",
+    "USAr107",
+    "nombre idéntico"
+   ],
+   [
+    "US10",
+    "Delaware",
+    "USAr108",
+    "nombre idéntico"
+   ],
+   [
+    "US11",
+    "District of Columbia",
+    "USAr109",
+    "nombre idéntico"
+   ],
+   [
+    "US12",
+    "Florida",
+    "USAr110",
+    "nombre idéntico"
+   ],
+   [
+    "US13",
+    "Georgia",
+    "USAr111",
+    "nombre idéntico"
+   ],
+   [
+    "US15",
+    "Hawaii",
+    "USAr112",
+    "nombre idéntico"
+   ],
+   [
+    "US16",
+    "Idaho",
+    "USAr113",
+    "nombre idéntico"
+   ],
+   [
+    "US17",
+    "Illinois",
+    "USAr114",
+    "nombre idéntico"
+   ],
+   [
+    "US18",
+    "Indiana",
+    "USAr115",
+    "nombre idéntico"
+   ],
+   [
+    "US19",
+    "Iowa",
+    "USAr116",
+    "nombre idéntico"
+   ],
+   [
+    "US20",
+    "Kansas",
+    "USAr117",
+    "nombre idéntico"
+   ],
+   [
+    "US21",
+    "Kentucky",
+    "USAr118",
+    "nombre idéntico"
+   ],
+   [
+    "US22",
+    "Louisiana",
+    "USAr119",
+    "nombre idéntico"
+   ],
+   [
+    "US23",
+    "Maine",
+    "USAr120",
+    "nombre idéntico"
+   ],
+   [
+    "US24",
+    "Maryland",
+    "USAr121",
+    "nombre idéntico"
+   ],
+   [
+    "US25",
+    "Massachusetts",
+    "USAr122",
+    "nombre idéntico"
+   ],
+   [
+    "US26",
+    "Michigan",
+    "USAr123",
+    "nombre idéntico"
+   ],
+   [
+    "US27",
+    "Minnesota",
+    "USAr124",
+    "nombre idéntico"
+   ],
+   [
+    "US28",
+    "Mississippi",
+    "USAr125",
+    "nombre idéntico"
+   ],
+   [
+    "US29",
+    "Missouri",
+    "USAr126",
+    "nombre idéntico"
+   ],
+   [
+    "US30",
+    "Montana",
+    "USAr127",
+    "nombre idéntico"
+   ],
+   [
+    "US31",
+    "Nebraska",
+    "USAr128",
+    "nombre idéntico"
+   ],
+   [
+    "US32",
+    "Nevada",
+    "USAr129",
+    "nombre idéntico"
+   ],
+   [
+    "US33",
+    "New Hampshire",
+    "USAr130",
+    "nombre idéntico"
+   ],
+   [
+    "US34",
+    "New Jersey",
+    "USAr131",
+    "nombre idéntico"
+   ],
+   [
+    "US35",
+    "New Mexico",
+    "USAr132",
+    "nombre idéntico"
+   ],
+   [
+    "US36",
+    "New York",
+    "USAr133",
+    "nombre idéntico"
+   ],
+   [
+    "US37",
+    "North Carolina",
+    "USAr134",
+    "nombre idéntico"
+   ],
+   [
+    "US38",
+    "North Dakota",
+    "USAr135",
+    "nombre idéntico"
+   ],
+   [
+    "US39",
+    "Ohio",
+    "USAr136",
+    "nombre idéntico"
+   ],
+   [
+    "US40",
+    "Oklahoma",
+    "USAr137",
+    "nombre idéntico"
+   ],
+   [
+    "US41",
+    "Oregon",
+    "USAr138",
+    "nombre idéntico"
+   ],
+   [
+    "US42",
+    "Pennsylvania",
+    "USAr139",
+    "nombre idéntico"
+   ],
+   [
+    "US44",
+    "Rhode Island",
+    "USAr140",
+    "nombre idéntico"
+   ],
+   [
+    "US45",
+    "South Carolina",
+    "USAr141",
+    "nombre idéntico"
+   ],
+   [
+    "US46",
+    "South Dakota",
+    "USAr142",
+    "nombre idéntico"
+   ],
+   [
+    "US47",
+    "Tennessee",
+    "USAr143",
+    "nombre idéntico"
+   ],
+   [
+    "US48",
+    "Texas",
+    "USAr144",
+    "nombre idéntico"
+   ],
+   [
+    "US49",
+    "Utah",
+    "USAr145",
+    "nombre idéntico"
+   ],
+   [
+    "US50",
+    "Vermont",
+    "USAr146",
+    "nombre idéntico"
+   ],
+   [
+    "US51",
+    "Virginia",
+    "USAr147",
+    "nombre idéntico"
+   ],
+   [
+    "US53",
+    "Washington",
+    "USAr148",
+    "nombre idéntico"
+   ],
+   [
+    "US54",
+    "West Virginia",
+    "USAr149",
+    "nombre idéntico"
+   ],
+   [
+    "US55",
+    "Wisconsin",
+    "USAr150",
+    "nombre idéntico"
+   ],
+   [
+    "US56",
+    "Wyoming",
+    "USAr151",
+    "nombre idéntico"
+   ],
+   [
+    "ZA01",
+    "Eastern Cape",
+    "ZAFr102",
+    "nombre idéntico"
+   ],
+   [
+    "ZA02",
+    "Free State",
+    "ZAFr104",
+    "nombre idéntico"
+   ],
+   [
+    "ZA03",
+    "Gauteng",
+    "ZAFr107",
+    "nombre idéntico"
+   ],
+   [
+    "ZA04",
+    "KwaZulu-Natal",
+    "ZAFr105",
+    "nombre idéntico"
+   ],
+   [
+    "ZA05",
+    "Limpopo",
+    "ZAFr109",
+    "alias explícito"
+   ],
+   [
+    "ZA06",
+    "Mpumalanga",
+    "ZAFr108",
+    "nombre idéntico"
+   ],
+   [
+    "ZA07",
+    "Northern Cape",
+    "ZAFr103",
+    "nombre idéntico"
+   ],
+   [
+    "ZA08",
+    "North West",
+    "ZAFr106",
+    "nombre idéntico"
+   ],
+   [
+    "ZA09",
+    "Western Cape",
+    "ZAFr101",
+    "nombre idéntico"
+   ]
+  ],
+  "sin_correspondencia": [
+   [
+    "BE1",
+    "Brussels Capital Region",
+    null
+   ],
+   [
+    "BE2",
+    "Flemish Region",
+    null
+   ],
+   [
+    "BE3",
+    "Walloon Region",
+    null
+   ],
+   [
+    "CA11",
+    "Prince Edward Island",
+    null
+   ],
+   [
+    "CA60",
+    "Yukon",
+    null
+   ],
+   [
+    "CA61",
+    "Northwest Territories",
+    null
+   ],
+   [
+    "CA62",
+    "Nunavut",
+    null
+   ],
+   [
+    "CL01",
+    "Tarapaca",
+    "excluida: GDL Tarapacá incluye Arica y Parinacota (región creada en 2007)"
+   ],
+   [
+    "CL08",
+    "BioBio",
+    "excluida: GDL Biobío incluye Ñuble (región creada en 2018); la TL2 actual no"
+   ],
+   [
+    "CL10",
+    "Los Lagos",
+    "excluida: GDL Los Lagos incluye Los Ríos (región creada en 2007)"
+   ],
+   [
+    "CL14",
+    "Los Ríos",
+    null
+   ],
+   [
+    "CL15",
+    "Arica y Parinacota",
+    null
+   ],
+   [
+    "CL16",
+    "Ñuble",
+    null
+   ],
+   [
+    "CR01",
+    "Central",
+    null
+   ],
+   [
+    "CR02",
+    "Chorotega",
+    null
+   ],
+   [
+    "CR03",
+    "Central Pacific",
+    null
+   ],
+   [
+    "CR04",
+    "Brunca",
+    null
+   ],
+   [
+    "CR05",
+    "Huetar Caribbean",
+    null
+   ],
+   [
+    "CR06",
+    "North Huetar",
+    null
+   ],
+   [
+    "EE00",
+    "Estonia",
+    null
+   ],
+   [
+    "FRC",
+    "Bourgogne-Franche-Comté",
+    null
+   ],
+   [
+    "FRD",
+    "Normandy",
+    null
+   ],
+   [
+    "FRE",
+    "Hauts-de-France",
+    null
+   ],
+   [
+    "FRF",
+    "Grand Est",
+    null
+   ],
+   [
+    "FRI",
+    "Nouvelle-Aquitaine",
+    null
+   ],
+   [
+    "FRJ",
+    "Occitanie",
+    null
+   ],
+   [
+    "FRK",
+    "Auvergne-Rhône-Alpes",
+    null
+   ],
+   [
+    "HR02",
+    "Pannonian Croatia",
+    null
+   ],
+   [
+    "HR03",
+    "Adriatic Croatia",
+    null
+   ],
+   [
+    "HR06",
+    "Northern Croatia",
+    null
+   ],
+   [
+    "HU11",
+    "Budapest",
+    null
+   ],
+   [
+    "HU12",
+    "Pest",
+    null
+   ],
+   [
+    "IE04",
+    "Northern and Western",
+    null
+   ],
+   [
+    "IE05",
+    "Southern",
+    null
+   ],
+   [
+    "IE06",
+    "Eastern and Midland",
+    null
+   ],
+   [
+    "IL01",
+    "Jerusalem District",
+    null
+   ],
+   [
+    "IL02",
+    "Northern District",
+    null
+   ],
+   [
+    "IL03",
+    "Haifa District",
+    null
+   ],
+   [
+    "IL04",
+    "Central District",
+    null
+   ],
+   [
+    "IL05",
+    "Tel Aviv District",
+    null
+   ],
+   [
+    "IL06",
+    "Southern District",
+    null
+   ],
+   [
+    "LT01",
+    "Capital Region",
+    null
+   ],
+   [
+    "LT02",
+    "Central and Western Lithuania Region",
+    null
+   ],
+   [
+    "LV00",
+    "Latvia",
+    null
+   ],
+   [
+    "MK00",
+    "North Macedonia",
+    null
+   ],
+   [
+    "MT00",
+    "Malta",
+    null
+   ],
+   [
+    "NO08",
+    "Oslo and Viken",
+    null
+   ],
+   [
+    "NO09",
+    "Agder and Sør-Østlandet",
+    null
+   ],
+   [
+    "NO0A",
+    "Western Norway",
+    null
+   ],
+   [
+    "NO0B",
+    "Jan Mayen and Svalbard",
+    null
+   ],
+   [
+    "NZ15",
+    "Gisborne",
+    "excluida: la OCDE no publica Hawke's Bay (NZ16): la serie de Gisborne agrupa probablemente ambas regiones (HLFS)"
+   ],
+   [
+    "NZ21",
+    "Tasman-Nelson-Marlborough",
+    null
+   ],
+   [
+    "PL91",
+    "Warsaw Capital Region",
+    null
+   ],
+   [
+    "PL92",
+    "Mazovia Region",
+    null
+   ],
+   [
+    "PT19",
+    "Centre",
+    null
+   ],
+   [
+    "PT1A",
+    "Greater Lisbon",
+    null
+   ],
+   [
+    "PT1B",
+    "Setúbal Peninsula",
+    null
+   ],
+   [
+    "PT1C",
+    "Alentejo",
+    "excluida: Alentejo cambió de límites en NUTS 2024 (sin Lezíria do Tejo); GDL usa NUTS 2013"
+   ],
+   [
+    "PT1D",
+    "West and Tagus Valley",
+    null
+   ],
+   [
+    "RU01",
+    "Belgorod Oblast",
+    null
+   ],
+   [
+    "RU02",
+    "Bryansk Oblast",
+    null
+   ],
+   [
+    "RU03",
+    "Vladimir Oblast",
+    null
+   ],
+   [
+    "RU04",
+    "Voronezh Oblast",
+    null
+   ],
+   [
+    "RU05",
+    "Ivanovo Oblast",
+    null
+   ],
+   [
+    "RU06",
+    "Kaluga Oblast",
+    null
+   ],
+   [
+    "RU07",
+    "Kostroma Oblast",
+    null
+   ],
+   [
+    "RU08",
+    "Kursk Oblast",
+    null
+   ],
+   [
+    "RU09",
+    "Lipetsk Oblast",
+    null
+   ],
+   [
+    "RU10",
+    "Moscow Oblast",
+    null
+   ],
+   [
+    "RU11",
+    "Oryol Oblast",
+    null
+   ],
+   [
+    "RU12",
+    "Ryazan Oblast",
+    null
+   ],
+   [
+    "RU13",
+    "Smolensk Oblast",
+    null
+   ],
+   [
+    "RU14",
+    "Tambov Oblast",
+    null
+   ],
+   [
+    "RU15",
+    "Tver Oblast",
+    null
+   ],
+   [
+    "RU16",
+    "Tula Oblast",
+    null
+   ],
+   [
+    "RU17",
+    "Yaroslavl Oblast",
+    null
+   ],
+   [
+    "RU18",
+    "City of Moscow",
+    null
+   ],
+   [
+    "RU19",
+    "Republic of Karelia",
+    null
+   ],
+   [
+    "RU20",
+    "Komi republic",
+    null
+   ],
+   [
+    "RU21",
+    "Arkhangelsk Oblast",
+    null
+   ],
+   [
+    "RU22",
+    "Nenets Autonomous Okrug",
+    null
+   ],
+   [
+    "RU23",
+    "Vologda Oblast",
+    null
+   ],
+   [
+    "RU24",
+    "Kaliningrad Oblast",
+    null
+   ],
+   [
+    "RU25",
+    "Leningrad Oblast",
+    null
+   ],
+   [
+    "RU26",
+    "Murmansk Oblast",
+    null
+   ],
+   [
+    "RU27",
+    "Novgorod Oblast",
+    null
+   ],
+   [
+    "RU28",
+    "Pskov Oblast",
+    null
+   ],
+   [
+    "RU29",
+    "Federal City of Saint Petersburg",
+    null
+   ],
+   [
+    "RU30",
+    "Republic of Adygea",
+    null
+   ],
+   [
+    "RU31",
+    "Republic of Kalmykia",
+    null
+   ],
+   [
+    "RU32",
+    "Krasnodar Krai",
+    null
+   ],
+   [
+    "RU33",
+    "Astrakhan Oblast",
+    null
+   ],
+   [
+    "RU34",
+    "Volgograd Oblast",
+    null
+   ],
+   [
+    "RU35",
+    "Rostov Oblast",
+    null
+   ],
+   [
+    "RU36",
+    "Republic of Dagestan",
+    null
+   ],
+   [
+    "RU37",
+    "Republic of Ingushetia",
+    null
+   ],
+   [
+    "RU38",
+    "Kabardino-Balkar Republic",
+    null
+   ],
+   [
+    "RU39",
+    "Karachay-Cherkhess Republic",
+    null
+   ],
+   [
+    "RU40",
+    "Republic of North Ossetia-Alania",
+    null
+   ],
+   [
+    "RU41",
+    "Chechen Republic",
+    null
+   ],
+   [
+    "RU42",
+    "Stavropol Krai",
+    null
+   ],
+   [
+    "RU43",
+    "Republic of Bashkorstostan",
+    null
+   ],
+   [
+    "RU44",
+    "Mari El Republic",
+    null
+   ],
+   [
+    "RU45",
+    "Republic of Mordovia",
+    null
+   ],
+   [
+    "RU46",
+    "Republic of Tatarstan",
+    null
+   ],
+   [
+    "RU47",
+    "Udmurt Republic",
+    null
+   ],
+   [
+    "RU48",
+    "Chuvash Republic",
+    null
+   ],
+   [
+    "RU49",
+    "Perm Krai",
+    null
+   ],
+   [
+    "RU50",
+    "Kirov Oblast",
+    null
+   ],
+   [
+    "RU51",
+    "Nizhny Novgorod Oblast",
+    null
+   ],
+   [
+    "RU52",
+    "Orenburg Oblast",
+    null
+   ],
+   [
+    "RU53",
+    "Penza Oblast",
+    null
+   ],
+   [
+    "RU54",
+    "Samara Oblast",
+    null
+   ],
+   [
+    "RU55",
+    "Saratov Oblast",
+    null
+   ],
+   [
+    "RU56",
+    "Ulianov Oblast",
+    null
+   ],
+   [
+    "RU57",
+    "Kurgan Oblast",
+    null
+   ],
+   [
+    "RU58",
+    "Sverdlovsk Oblast",
+    null
+   ],
+   [
+    "RU59",
+    "Tyumen Oblast",
+    null
+   ],
+   [
+    "RU60",
+    "Khanty-Mansi Autonomous Okrug - Yugra",
+    null
+   ],
+   [
+    "RU61",
+    "Yamalo-Nenets Autonomous Okrug",
+    null
+   ],
+   [
+    "RU62",
+    "Chelyabinsk Oblast",
+    null
+   ],
+   [
+    "RU63",
+    "Republic of Altai",
+    null
+   ],
+   [
+    "RU64",
+    "Buryat Republic",
+    null
+   ],
+   [
+    "RU65",
+    "Tyva Republic",
+    null
+   ],
+   [
+    "RU66",
+    "Republic of Khakassia",
+    null
+   ],
+   [
+    "RU67",
+    "Altai Krai",
+    null
+   ],
+   [
+    "RU68",
+    "Zabaykalsky Krai",
+    null
+   ],
+   [
+    "RU69",
+    "Krasnoyarsk Krai",
+    null
+   ],
+   [
+    "RU70",
+    "Irkutsk Oblast",
+    null
+   ],
+   [
+    "RU71",
+    "Kemerovo oblast",
+    null
+   ],
+   [
+    "RU72",
+    "Novosibirsk Oblast",
+    null
+   ],
+   [
+    "RU73",
+    "Omsk Oblast",
+    null
+   ],
+   [
+    "RU74",
+    "Tomsk Oblast",
+    null
+   ],
+   [
+    "RU75",
+    "Sakha Republic (Yakutia)",
+    null
+   ],
+   [
+    "RU76",
+    "Kamchatka Krai",
+    null
+   ],
+   [
+    "RU77",
+    "Primorsky Krai",
+    null
+   ],
+   [
+    "RU78",
+    "Khabarovsk Krai",
+    null
+   ],
+   [
+    "RU79",
+    "Amur Oblast",
+    null
+   ],
+   [
+    "RU80",
+    "Magadan Oblast",
+    null
+   ],
+   [
+    "RU81",
+    "Sakhalin Oblast",
+    null
+   ],
+   [
+    "RU82",
+    "Jewish Autonomous Oblast",
+    null
+   ],
+   [
+    "RU83",
+    "Chukotka Autonomous Okrug",
+    null
+   ],
+   [
+    "SI03",
+    "Eastern Slovenia",
+    null
+   ],
+   [
+    "SI04",
+    "Western Slovenia",
+    null
+   ],
+   [
+    "TR21",
+    "Western Marmara - North",
+    null
+   ],
+   [
+    "TR22",
+    "Western Marmara - South",
+    null
+   ],
+   [
+    "TR31",
+    "Izmir",
+    null
+   ],
+   [
+    "TR32",
+    "Aegean - South",
+    null
+   ],
+   [
+    "TR33",
+    "Aegean - North",
+    null
+   ],
+   [
+    "TR41",
+    "Eastern Marmara - South",
+    null
+   ],
+   [
+    "TR42",
+    "Eastern Marmara - North",
+    null
+   ],
+   [
+    "TR51",
+    "Ankara",
+    null
+   ],
+   [
+    "TR52",
+    "Western Anatolia - South",
+    null
+   ],
+   [
+    "TR61",
+    "Mediterranean region - West",
+    null
+   ],
+   [
+    "TR62",
+    "Mediterranean region - Middle",
+    null
+   ],
+   [
+    "TR63",
+    "Mediterranean region - East",
+    null
+   ],
+   [
+    "TR71",
+    "Central Anatolia - Middle",
+    null
+   ],
+   [
+    "TR72",
+    "Central Anatolia - East",
+    null
+   ],
+   [
+    "TR81",
+    "Western Black Sea - West",
+    null
+   ],
+   [
+    "TR82",
+    "Western Black Sea - Middle",
+    null
+   ],
+   [
+    "TR83",
+    "Western Black Sea - East",
+    null
+   ],
+   [
+    "TR90",
+    "Eastern Black Sea",
+    null
+   ],
+   [
+    "TRA1",
+    "Northeast Anatolia - West",
+    null
+   ],
+   [
+    "TRA2",
+    "Northeast Anatolia - East",
+    null
+   ],
+   [
+    "TRB1",
+    "Central East Anatolia - West",
+    null
+   ],
+   [
+    "TRB2",
+    "Central East Anatolia - East",
+    null
+   ],
+   [
+    "TRC1",
+    "Southeast Anatolia - West",
+    null
+   ],
+   [
+    "TRC2",
+    "Southeast Anatolia - Middle",
+    null
+   ],
+   [
+    "TRC3",
+    "Southeast Anatolia - East",
+    null
+   ]
+  ]
+ },
+ "rellenos_geometria": [
+  {
+   "id": "NPLr101",
+   "fuente": "geoBoundaries NPL ADM1 (CC BY 3.0 IGO)",
+   "nota": "provincia Biratnagar"
+  },
+  {
+   "id": "NPLr102",
+   "fuente": "geoBoundaries NPL ADM1 (CC BY 3.0 IGO)",
+   "nota": "provincia Janakpur"
+  },
+  {
+   "id": "NPLr103",
+   "fuente": "geoBoundaries NPL ADM1 (CC BY 3.0 IGO)",
+   "nota": "provincia Bagmati"
+  },
+  {
+   "id": "NPLr104",
+   "fuente": "geoBoundaries NPL ADM1 (CC BY 3.0 IGO)",
+   "nota": "provincia Gandaki"
+  },
+  {
+   "id": "NPLr105",
+   "fuente": "geoBoundaries NPL ADM1 (CC BY 3.0 IGO)",
+   "nota": "provincia Lumbini"
+  },
+  {
+   "id": "NPLr106",
+   "fuente": "geoBoundaries NPL ADM1 (CC BY 3.0 IGO)",
+   "nota": "provincia Karnali"
+  },
+  {
+   "id": "NPLr107",
+   "fuente": "geoBoundaries NPL ADM1 (CC BY 3.0 IGO)",
+   "nota": "provincia Sudurpaschim"
+  },
+  {
+   "id": "PSEr101",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Jenin"
+  },
+  {
+   "id": "PSEr102",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Tubas"
+  },
+  {
+   "id": "PSEr103",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Tulkarm"
+  },
+  {
+   "id": "PSEr104",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Nablus"
+  },
+  {
+   "id": "PSEr105",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Qalqiliya"
+  },
+  {
+   "id": "PSEr106",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Salfit"
+  },
+  {
+   "id": "PSEr107",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Ramallah & Al Bireh"
+  },
+  {
+   "id": "PSEr108",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Jericho & Al Aghwar"
+  },
+  {
+   "id": "PSEr109",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Jerusalem"
+  },
+  {
+   "id": "PSEr110",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Bethlehem"
+  },
+  {
+   "id": "PSEr111",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Hebron"
+  },
+  {
+   "id": "PSEr112",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación North Gaza"
+  },
+  {
+   "id": "PSEr113",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Gaza"
+  },
+  {
+   "id": "PSEr114",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Deir Al Balah"
+  },
+  {
+   "id": "PSEr115",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Khan Yunis"
+  },
+  {
+   "id": "PSEr116",
+   "fuente": "geoBoundaries PSE ADM2 (CC BY 4.0)",
+   "nota": "gobernación Rafah"
+  },
+  {
+   "id": "BELr105",
+   "fuente": "Natural Earth admin-1 10m",
+   "nota": "provincia de Brabante Flamenco (GeoHub la incluía en BELr104) (recortado de BELr108, BELr109, BELr107, BELr101, BELr103, BELr104, BELr102)"
+  },
+  {
+   "id": "ITAr113",
+   "fuente": "Natural Earth admin-1 10m",
+   "nota": "provincia de Bolzano (GeoHub la incluía en ITAr114, Trento) (recortado de ITAr104, ITAr115, ITAr114, CHEr105, AUTr108, AUTr107)"
+  },
+  {
+   "id": "ESPr117",
+   "fuente": "Natural Earth admin-1 10m",
+   "nota": "ciudad autónoma de Ceuta (recortado de MARr101)"
+  },
+  {
+   "id": "ESPr118",
+   "fuente": "Natural Earth admin-1 10m",
+   "nota": "ciudad autónoma de Melilla (recortado de MARr104)"
+  },
+  {
+   "id": "FRAr125",
+   "fuente": "Natural Earth admin-1 10m",
+   "nota": "Guadalupe"
+  },
+  {
+   "id": "FRAr126",
+   "fuente": "Natural Earth admin-1 10m",
+   "nota": "Martinica"
+  },
+  {
+   "id": "LVAr102",
+   "fuente": "GeoHub LVAr101 menos Natural Earth LV-RIX",
+   "nota": "Pierīga = polígono 'Riga region' de GeoHub menos la ciudad de Riga"
+  },
+  {
+   "id": "LVAr101",
+   "fuente": "GeoHub ∩ Natural Earth LV-RIX",
+   "nota": "Riga ciudad"
+  },
+  {
+   "id": "MDVt",
+   "fuente": "Natural Earth admin-0 10m",
+   "nota": "contorno nacional (valor nacional)"
+  },
+  {
+   "id": "SYCt",
+   "fuente": "Natural Earth admin-0 10m",
+   "nota": "contorno nacional (valor nacional)"
+  },
+  {
+   "id": "TUVt",
+   "fuente": "Natural Earth admin-0 10m",
+   "nota": "contorno nacional (valor nacional)"
+  }
+ ],
+ "control_rotulos": {
+  "metodo": "Para cada región GDL cuyo nombre (o las provincias que lista) coincide con unidades admin-1 de Natural Earth se mide qué parte de esas unidades cubre el polígono con su código. Si cubre < 30 % y otro polígono del país cubre >= 60 %, se propone reasignar; solo se aplican ciclos cerrados.",
+  "verificadas": 1227,
+  "no_verificables": 550,
+  "reasignadas": [
+   [
+    "BOLr101",
+    "BOLr103",
+    "Cochabamba"
+   ],
+   [
+    "BOLr103",
+    "BOLr101",
+    "Chuquisaca"
+   ],
+   [
+    "ERIr104",
+    "ERIr103",
+    "Semenawi Keih Bahri"
+   ],
+   [
+    "ERIr102",
+    "ERIr104",
+    "Anseba"
+   ],
+   [
+    "ERIr106",
+    "ERIr102",
+    "Maekel"
+   ],
+   [
+    "ERIr103",
+    "ERIr106",
+    "Debub"
+   ],
+   [
+    "GRCr102",
+    "GRCr103",
+    "Notio Aigaio"
+   ],
+   [
+    "GRCr103",
+    "GRCr102",
+    "Voreio Aigaio"
+   ],
+   [
+    "GUYr104",
+    "GUYr106",
+    "East Berbice-Corentyne"
+   ],
+   [
+    "GUYr110",
+    "GUYr109",
+    "Upper Takutu-Upper Essequibo"
+   ],
+   [
+    "GUYr109",
+    "GUYr110",
+    "Upper Demerara-Berbice"
+   ],
+   [
+    "GUYr107",
+    "GUYr102",
+    "Pomeroon-Supenaam"
+   ],
+   [
+    "GUYr105",
+    "GUYr103",
+    "Essequibo Islands-West Demerara"
+   ],
+   [
+    "GUYr103",
+    "GUYr104",
+    "Demerara-Mahaica"
+   ],
+   [
+    "GUYr106",
+    "GUYr105",
+    "Mahaica-Berbice"
+   ],
+   [
+    "GUYr102",
+    "GUYr107",
+    "Cuyuni-Mazaruni"
+   ],
+   [
+    "MEXr108",
+    "MEXr106",
+    "Colima"
+   ],
+   [
+    "MEXr106",
+    "MEXr108",
+    "Chihuahua"
+   ]
+  ],
+  "dudosas": [
+   [
+    "BGDr203",
+    " Chittagong",
+    0.14
+   ],
+   [
+    "BGDr205",
+    " Khagrachhari, Rangamati (Chattagram)",
+    0.27
+   ],
+   [
+    "BGDr208",
+    " Dhaka",
+    0.05
+   ],
+   [
+    "BIHr101",
+    "Western Bosnia",
+    "propuesta sin ciclo cerrado"
+   ],
+   [
+    "CAFr106",
+    "Bangui",
+    "propuesta sin ciclo cerrado"
+   ],
+   [
+    "COGr211",
+    " Brazzaville",
+    "propuesta sin ciclo cerrado"
+   ],
+   [
+    "GMBr101",
+    "Banjul",
+    "propuesta sin ciclo cerrado"
+   ],
+   [
+    "INDr135",
+    "Lakshadweep",
+    0.28
+   ],
+   [
+    "SYRr101",
+    "Damascus",
+    "propuesta sin ciclo cerrado"
+   ]
+  ]
+ },
+ "regiones_gdl_sin_poligono": [
+  "GABr110",
+  "IDNr119",
+  "KIRr101",
+  "KIRr102",
+  "KIRr103",
+  "KIRr104",
+  "KIRr105",
+  "LCAr101",
+  "LCAr102",
+  "MDVr101",
+  "MDVr102",
+  "MDVr103",
+  "MDVr104",
+  "MDVr105",
+  "MDVr106",
+  "SYCr101",
+  "SYCr102",
+  "SYCr103",
+  "SYCr104",
+  "SYCr105",
+  "TONr101",
+  "TONr102",
+  "TONr103",
+  "TONr104",
+  "TONr105",
+  "TUVr101",
+  "TUVr102",
+  "TUVr103",
+  "VUTr107",
+  "VUTr108",
+  "WSMr101",
+  "WSMr102",
+  "WSMr103",
+  "WSMr104"
+ ],
+ "poligonos_sin_dato_gdl": [
+  [
+   "NZLr116",
+   "Auckland Islands (sin dato GDL)"
+  ],
+  [
+   "MUSr104",
+   "Mauricio: región MUSr104 (sin dato GDL)"
+  ],
+  [
+   "MWIr114",
+   "Likoma (sin dato GDL)"
+  ],
+  [
+   "AUSr109",
+   "Australia: región AUSr109 (sin dato GDL)"
+  ],
+  [
+   "PRKt",
+   "Corea del Norte"
+  ],
+  [
+   "SJMt",
+   "SJM"
+  ],
+  [
+   "SMRt",
+   "San Marino"
+  ],
+  [
+   "VATt",
+   "Ciudad del Vaticano"
+  ],
+  [
+   "MCOt",
+   "Mónaco"
+  ],
+  [
+   "GEOr101",
+   "Abkhazia (sin dato GDL)"
+  ],
+  [
+   "AZEr111",
+   "Lankaran (sin dato GDL)"
+  ],
+  [
+   "CPVr106",
+   "Boa Vista (sin dato GDL)"
+  ],
+  [
+   "TCAr101",
+   "Salt Cay (sin dato GDL)"
+  ],
+  [
+   "TCAr102",
+   "Islas Turcas y Caicos: región TCAr102 (sin dato GDL)"
+  ],
+  [
+   "TCAr103",
+   "Providenciales and West Caicos (sin dato GDL)"
+  ],
+  [
+   "GIBt",
+   "Gibraltar"
+  ],
+  [
+   "JEYt",
+   "Jersey"
+  ],
+  [
+   "IMNt",
+   "Isla de Man"
+  ],
+  [
+   "GRLt",
+   "Groenlandia"
+  ],
+  [
+   "PYFt",
+   "Polinesia Francesa"
+  ],
+  [
+   "ECUr104",
+   "Galápagos (sin dato GDL)"
+  ],
+  [
+   "CIVr111",
+   "Savanes"
+  ],
+  [
+   "CIVr113",
+   "Woroba"
+  ],
+  [
+   "CIVr114",
+   "Zanzan"
+  ],
+  [
+   "CIVr112",
+   "Vallee du Bandama"
+  ]
+ ],
+ "paises": {
+  "AFG": {
+   "n": "Afganistán",
+   "regiones": 8,
+   "nacional": false
+  },
+  "AGO": {
+   "n": "Angola",
+   "regiones": 18,
+   "nacional": false
+  },
+  "ALB": {
+   "n": "Albania",
+   "regiones": 12,
+   "nacional": false
+  },
+  "AND": {
+   "n": "Andorra",
+   "regiones": 0,
+   "nacional": true
+  },
+  "ARE": {
+   "n": "Emiratos Árabes Unidos",
+   "regiones": 0,
+   "nacional": true
+  },
+  "ARG": {
+   "n": "Argentina",
+   "regiones": 6,
+   "nacional": false
+  },
+  "ARM": {
+   "n": "Armenia",
+   "regiones": 11,
+   "nacional": false
+  },
+  "ATG": {
+   "n": "Antigua y Barbuda",
+   "regiones": 0,
+   "nacional": true
+  },
+  "AUS": {
+   "n": "Australia",
+   "regiones": 9,
+   "nacional": false
+  },
+  "AUT": {
+   "n": "Austria",
+   "regiones": 9,
+   "nacional": false
+  },
+  "AZE": {
+   "n": "Azerbaiyán",
+   "regiones": 11,
+   "nacional": false
+  },
+  "BDI": {
+   "n": "Burundi",
+   "regiones": 5,
+   "nacional": false
+  },
+  "BEL": {
+   "n": "Bélgica",
+   "regiones": 11,
+   "nacional": false
+  },
+  "BEN": {
+   "n": "Benín",
+   "regiones": 6,
+   "nacional": false
+  },
+  "BFA": {
+   "n": "Burkina Faso",
+   "regiones": 13,
+   "nacional": false
+  },
+  "BGD": {
+   "n": "Bangladés",
+   "regiones": 23,
+   "nacional": false
+  },
+  "BGR": {
+   "n": "Bulgaria",
+   "regiones": 6,
+   "nacional": false
+  },
+  "BHR": {
+   "n": "Baréin",
+   "regiones": 0,
+   "nacional": true
+  },
+  "BHS": {
+   "n": "Bahamas",
+   "regiones": 0,
+   "nacional": true
+  },
+  "BIH": {
+   "n": "Bosnia y Herzegovina",
+   "regiones": 5,
+   "nacional": false
+  },
+  "BLR": {
+   "n": "Bielorrusia",
+   "regiones": 6,
+   "nacional": false
+  },
+  "BLZ": {
+   "n": "Belice",
+   "regiones": 4,
+   "nacional": false
+  },
+  "BOL": {
+   "n": "Bolivia",
+   "regiones": 9,
+   "nacional": false
+  },
+  "BRA": {
+   "n": "Brasil",
+   "regiones": 27,
+   "nacional": false
+  },
+  "BRB": {
+   "n": "Barbados",
+   "regiones": 4,
+   "nacional": false
+  },
+  "BRN": {
+   "n": "Brunéi",
+   "regiones": 0,
+   "nacional": true
+  },
+  "BTN": {
+   "n": "Bután",
+   "regiones": 20,
+   "nacional": false
+  },
+  "BWA": {
+   "n": "Botsuana",
+   "regiones": 10,
+   "nacional": false
+  },
+  "CAF": {
+   "n": "República Centroafricana",
+   "regiones": 6,
+   "nacional": false
+  },
+  "CAN": {
+   "n": "Canadá",
+   "regiones": 10,
+   "nacional": false
+  },
+  "CHE": {
+   "n": "Suiza",
+   "regiones": 7,
+   "nacional": false
+  },
+  "CHL": {
+   "n": "Chile",
+   "regiones": 13,
+   "nacional": false
+  },
+  "CHN": {
+   "n": "China",
+   "regiones": 33,
+   "nacional": false
+  },
+  "CIV": {
+   "n": "Costa de Marfil",
+   "regiones": 14,
+   "nacional": false
+  },
+  "CMR": {
+   "n": "Camerún",
+   "regiones": 10,
+   "nacional": false
+  },
+  "COD": {
+   "n": "República Democrática del Congo",
+   "regiones": 11,
+   "nacional": false
+  },
+  "COG": {
+   "n": "República del Congo",
+   "regiones": 12,
+   "nacional": false
+  },
+  "COL": {
+   "n": "Colombia",
+   "regiones": 33,
+   "nacional": false
+  },
+  "COM": {
+   "n": "Comoras",
+   "regiones": 3,
+   "nacional": false
+  },
+  "CPV": {
+   "n": "Cabo Verde",
+   "regiones": 6,
+   "nacional": false
+  },
+  "CRI": {
+   "n": "Costa Rica",
+   "regiones": 7,
+   "nacional": false
+  },
+  "CUB": {
+   "n": "Cuba",
+   "regiones": 15,
+   "nacional": false
+  },
+  "CYP": {
+   "n": "Chipre",
+   "regiones": 0,
+   "nacional": true
+  },
+  "CZE": {
+   "n": "República Checa",
+   "regiones": 8,
+   "nacional": false
+  },
+  "DEU": {
+   "n": "Alemania",
+   "regiones": 16,
+   "nacional": false
+  },
+  "DJI": {
+   "n": "Yibuti",
+   "regiones": 2,
+   "nacional": false
+  },
+  "DMA": {
+   "n": "Dominica",
+   "regiones": 0,
+   "nacional": true
+  },
+  "DNK": {
+   "n": "Dinamarca",
+   "regiones": 5,
+   "nacional": false
+  },
+  "DOM": {
+   "n": "República Dominicana",
+   "regiones": 9,
+   "nacional": false
+  },
+  "DZA": {
+   "n": "Argelia",
+   "regiones": 7,
+   "nacional": false
+  },
+  "ECU": {
+   "n": "Ecuador",
+   "regiones": 4,
+   "nacional": false
+  },
+  "EGY": {
+   "n": "Egipto",
+   "regiones": 22,
+   "nacional": false
+  },
+  "ERI": {
+   "n": "Eritrea",
+   "regiones": 6,
+   "nacional": false
+  },
+  "ESP": {
+   "n": "España",
+   "regiones": 19,
+   "nacional": false
+  },
+  "EST": {
+   "n": "Estonia",
+   "regiones": 5,
+   "nacional": false
+  },
+  "ETH": {
+   "n": "Etiopía",
+   "regiones": 11,
+   "nacional": false
+  },
+  "FIN": {
+   "n": "Finlandia",
+   "regiones": 5,
+   "nacional": false
+  },
+  "FJI": {
+   "n": "Fiyi",
+   "regiones": 10,
+   "nacional": false
+  },
+  "FRA": {
+   "n": "Francia",
+   "regiones": 27,
+   "nacional": false
+  },
+  "FSM": {
+   "n": "Estados Federados de Micronesia",
+   "regiones": 0,
+   "nacional": true
+  },
+  "GAB": {
+   "n": "Gabón",
+   "regiones": 9,
+   "nacional": false
+  },
+  "GBR": {
+   "n": "Reino Unido",
+   "regiones": 12,
+   "nacional": false
+  },
+  "GEO": {
+   "n": "Georgia",
+   "regiones": 11,
+   "nacional": false
+  },
+  "GHA": {
+   "n": "Ghana",
+   "regiones": 10,
+   "nacional": false
+  },
+  "GIB": {
+   "n": "Gibraltar",
+   "regiones": 0,
+   "nacional": true
+  },
+  "GIN": {
+   "n": "Guinea",
+   "regiones": 8,
+   "nacional": false
+  },
+  "GMB": {
+   "n": "Gambia",
+   "regiones": 8,
+   "nacional": false
+  },
+  "GNB": {
+   "n": "Guinea-Bisáu",
+   "regiones": 9,
+   "nacional": false
+  },
+  "GNQ": {
+   "n": "Guinea Ecuatorial",
+   "regiones": 5,
+   "nacional": false
+  },
+  "GRC": {
+   "n": "Grecia",
+   "regiones": 13,
+   "nacional": false
+  },
+  "GRD": {
+   "n": "Granada",
+   "regiones": 0,
+   "nacional": true
+  },
+  "GRL": {
+   "n": "Groenlandia",
+   "regiones": 0,
+   "nacional": true
+  },
+  "GTM": {
+   "n": "Guatemala",
+   "regiones": 8,
+   "nacional": false
+  },
+  "GUY": {
+   "n": "Guyana",
+   "regiones": 10,
+   "nacional": false
+  },
+  "HND": {
+   "n": "Honduras",
+   "regiones": 18,
+   "nacional": false
+  },
+  "HRV": {
+   "n": "Croacia",
+   "regiones": 21,
+   "nacional": false
+  },
+  "HTI": {
+   "n": "Haití",
+   "regiones": 9,
+   "nacional": false
+  },
+  "HUN": {
+   "n": "Hungría",
+   "regiones": 7,
+   "nacional": false
+  },
+  "IDN": {
+   "n": "Indonesia",
+   "regiones": 29,
+   "nacional": false
+  },
+  "IMN": {
+   "n": "Isla de Man",
+   "regiones": 0,
+   "nacional": true
+  },
+  "IND": {
+   "n": "India",
+   "regiones": 36,
+   "nacional": false
+  },
+  "IRL": {
+   "n": "Irlanda",
+   "regiones": 8,
+   "nacional": false
+  },
+  "IRN": {
+   "n": "Irán",
+   "regiones": 30,
+   "nacional": false
+  },
+  "IRQ": {
+   "n": "Irak",
+   "regiones": 18,
+   "nacional": false
+  },
+  "ISL": {
+   "n": "Islandia",
+   "regiones": 0,
+   "nacional": true
+  },
+  "ISR": {
+   "n": "Israel",
+   "regiones": 0,
+   "nacional": true
+  },
+  "ITA": {
+   "n": "Italia",
+   "regiones": 21,
+   "nacional": false
+  },
+  "JAM": {
+   "n": "Jamaica",
+   "regiones": 6,
+   "nacional": false
+  },
+  "JEY": {
+   "n": "Jersey",
+   "regiones": 0,
+   "nacional": true
+  },
+  "JOR": {
+   "n": "Jordania",
+   "regiones": 12,
+   "nacional": false
+  },
+  "JPN": {
+   "n": "Japón",
+   "regiones": 10,
+   "nacional": false
+  },
+  "KAZ": {
+   "n": "Kazajistán",
+   "regiones": 6,
+   "nacional": false
+  },
+  "KEN": {
+   "n": "Kenia",
+   "regiones": 8,
+   "nacional": false
+  },
+  "KGZ": {
+   "n": "Kirguistán",
+   "regiones": 8,
+   "nacional": false
+  },
+  "KHM": {
+   "n": "Camboya",
+   "regiones": 17,
+   "nacional": false
+  },
+  "KIR": {
+   "n": "Kiribati",
+   "regiones": 0,
+   "nacional": true
+  },
+  "KNA": {
+   "n": "San Cristóbal y Nieves",
+   "regiones": 0,
+   "nacional": true
+  },
+  "KOR": {
+   "n": "Corea del Sur",
+   "regiones": 7,
+   "nacional": false
+  },
+  "KWT": {
+   "n": "Kuwait",
+   "regiones": 3,
+   "nacional": false
+  },
+  "LAO": {
+   "n": "Laos",
+   "regiones": 17,
+   "nacional": false
+  },
+  "LBN": {
+   "n": "Líbano",
+   "regiones": 5,
+   "nacional": false
+  },
+  "LBR": {
+   "n": "Liberia",
+   "regiones": 15,
+   "nacional": false
+  },
+  "LBY": {
+   "n": "Libia",
+   "regiones": 3,
+   "nacional": false
+  },
+  "LCA": {
+   "n": "Santa Lucía",
+   "regiones": 0,
+   "nacional": true
+  },
+  "LIE": {
+   "n": "Liechtenstein",
+   "regiones": 0,
+   "nacional": true
+  },
+  "LKA": {
+   "n": "Sri Lanka",
+   "regiones": 0,
+   "nacional": true
+  },
+  "LSO": {
+   "n": "Lesoto",
+   "regiones": 10,
+   "nacional": false
+  },
+  "LTU": {
+   "n": "Lituania",
+   "regiones": 10,
+   "nacional": false
+  },
+  "LUX": {
+   "n": "Luxemburgo",
+   "regiones": 0,
+   "nacional": true
+  },
+  "LVA": {
+   "n": "Letonia",
+   "regiones": 6,
+   "nacional": false
+  },
+  "MAR": {
+   "n": "Marruecos",
+   "regiones": 7,
+   "nacional": false
+  },
+  "MCO": {
+   "n": "Mónaco",
+   "regiones": 0,
+   "nacional": true
+  },
+  "MDA": {
+   "n": "Moldavia",
+   "regiones": 4,
+   "nacional": false
+  },
+  "MDG": {
+   "n": "Madagascar",
+   "regiones": 22,
+   "nacional": false
+  },
+  "MDV": {
+   "n": "Maldivas",
+   "regiones": 0,
+   "nacional": true
+  },
+  "MEX": {
+   "n": "México",
+   "regiones": 32,
+   "nacional": false
+  },
+  "MKD": {
+   "n": "Macedonia del Norte",
+   "regiones": 8,
+   "nacional": false
+  },
+  "MLI": {
+   "n": "Malí",
+   "regiones": 8,
+   "nacional": false
+  },
+  "MMR": {
+   "n": "Birmania",
+   "regiones": 14,
+   "nacional": false
+  },
+  "MNE": {
+   "n": "Montenegro",
+   "regiones": 3,
+   "nacional": false
+  },
+  "MNG": {
+   "n": "Mongolia",
+   "regiones": 5,
+   "nacional": false
+  },
+  "MOZ": {
+   "n": "Mozambique",
+   "regiones": 11,
+   "nacional": false
+  },
+  "MRT": {
+   "n": "Mauritania",
+   "regiones": 12,
+   "nacional": false
+  },
+  "MUS": {
+   "n": "Mauricio",
+   "regiones": 4,
+   "nacional": false
+  },
+  "MWI": {
+   "n": "Malaui",
+   "regiones": 14,
+   "nacional": false
+  },
+  "MYS": {
+   "n": "Malasia",
+   "regiones": 15,
+   "nacional": false
+  },
+  "NAM": {
+   "n": "Namibia",
+   "regiones": 13,
+   "nacional": false
+  },
+  "NER": {
+   "n": "Níger",
+   "regiones": 7,
+   "nacional": false
+  },
+  "NGA": {
+   "n": "Nigeria",
+   "regiones": 37,
+   "nacional": false
+  },
+  "NIC": {
+   "n": "Nicaragua",
+   "regiones": 3,
+   "nacional": false
+  },
+  "NLD": {
+   "n": "Países Bajos",
+   "regiones": 12,
+   "nacional": false
+  },
+  "NOR": {
+   "n": "Noruega",
+   "regiones": 7,
+   "nacional": false
+  },
+  "NPL": {
+   "n": "Nepal",
+   "regiones": 7,
+   "nacional": false
+  },
+  "NZL": {
+   "n": "Nueva Zelanda",
+   "regiones": 16,
+   "nacional": false
+  },
+  "OMN": {
+   "n": "Omán",
+   "regiones": 0,
+   "nacional": true
+  },
+  "PAK": {
+   "n": "Pakistán",
+   "regiones": 8,
+   "nacional": false
+  },
+  "PAN": {
+   "n": "Panamá",
+   "regiones": 12,
+   "nacional": false
+  },
+  "PER": {
+   "n": "Perú",
+   "regiones": 6,
+   "nacional": false
+  },
+  "PHL": {
+   "n": "Filipinas",
+   "regiones": 17,
+   "nacional": false
+  },
+  "PNG": {
+   "n": "Papúa Nueva Guinea",
+   "regiones": 22,
+   "nacional": false
+  },
+  "POL": {
+   "n": "Polonia",
+   "regiones": 16,
+   "nacional": false
+  },
+  "PRK": {
+   "n": "Corea del Norte",
+   "regiones": 0,
+   "nacional": true
+  },
+  "PRT": {
+   "n": "Portugal",
+   "regiones": 7,
+   "nacional": false
+  },
+  "PRY": {
+   "n": "Paraguay",
+   "regiones": 5,
+   "nacional": false
+  },
+  "PSE": {
+   "n": "Palestina",
+   "regiones": 16,
+   "nacional": false
+  },
+  "PYF": {
+   "n": "Polinesia Francesa",
+   "regiones": 0,
+   "nacional": true
+  },
+  "QAT": {
+   "n": "Catar",
+   "regiones": 0,
+   "nacional": true
+  },
+  "ROU": {
+   "n": "Rumania",
+   "regiones": 8,
+   "nacional": false
+  },
+  "RUS": {
+   "n": "Rusia",
+   "regiones": 8,
+   "nacional": false
+  },
+  "RWA": {
+   "n": "Ruanda",
+   "regiones": 5,
+   "nacional": false
+  },
+  "SAU": {
+   "n": "Arabia Saudita",
+   "regiones": 5,
+   "nacional": false
+  },
+  "SDN": {
+   "n": "Sudán",
+   "regiones": 15,
+   "nacional": false
+  },
+  "SEN": {
+   "n": "Senegal",
+   "regiones": 10,
+   "nacional": false
+  },
+  "SGP": {
+   "n": "Singapur",
+   "regiones": 0,
+   "nacional": true
+  },
+  "SJM": {
+   "n": "SJM",
+   "regiones": 0,
+   "nacional": true
+  },
+  "SLB": {
+   "n": "Islas Salomón",
+   "regiones": 0,
+   "nacional": true
+  },
+  "SLE": {
+   "n": "Sierra Leona",
+   "regiones": 14,
+   "nacional": false
+  },
+  "SLV": {
+   "n": "El Salvador",
+   "regiones": 4,
+   "nacional": false
+  },
+  "SMR": {
+   "n": "San Marino",
+   "regiones": 0,
+   "nacional": true
+  },
+  "SOM": {
+   "n": "Somalia",
+   "regiones": 18,
+   "nacional": false
+  },
+  "SRB": {
+   "n": "Serbia",
+   "regiones": 4,
+   "nacional": false
+  },
+  "SSD": {
+   "n": "Sudán del Sur",
+   "regiones": 10,
+   "nacional": false
+  },
+  "STP": {
+   "n": "Santo Tomé y Príncipe",
+   "regiones": 4,
+   "nacional": false
+  },
+  "SUR": {
+   "n": "Surinam",
+   "regiones": 5,
+   "nacional": false
+  },
+  "SVK": {
+   "n": "Eslovaquia",
+   "regiones": 4,
+   "nacional": false
+  },
+  "SVN": {
+   "n": "Eslovenia",
+   "regiones": 12,
+   "nacional": false
+  },
+  "SWE": {
+   "n": "Suecia",
+   "regiones": 8,
+   "nacional": false
+  },
+  "SWZ": {
+   "n": "Suazilandia",
+   "regiones": 4,
+   "nacional": false
+  },
+  "SYC": {
+   "n": "Seychelles",
+   "regiones": 0,
+   "nacional": true
+  },
+  "SYR": {
+   "n": "Siria",
+   "regiones": 14,
+   "nacional": false
+  },
+  "TCA": {
+   "n": "Islas Turcas y Caicos",
+   "regiones": 3,
+   "nacional": false
+  },
+  "TCD": {
+   "n": "Chad",
+   "regiones": 8,
+   "nacional": false
+  },
+  "TGO": {
+   "n": "Togo",
+   "regiones": 6,
+   "nacional": false
+  },
+  "THA": {
+   "n": "Tailandia",
+   "regiones": 5,
+   "nacional": false
+  },
+  "TJK": {
+   "n": "Tayikistán",
+   "regiones": 5,
+   "nacional": false
+  },
+  "TKM": {
+   "n": "Turkmenistán",
+   "regiones": 6,
+   "nacional": false
+  },
+  "TLS": {
+   "n": "Timor Oriental",
+   "regiones": 13,
+   "nacional": false
+  },
+  "TON": {
+   "n": "Tonga",
+   "regiones": 0,
+   "nacional": true
+  },
+  "TTO": {
+   "n": "Trinidad y Tobago",
+   "regiones": 5,
+   "nacional": false
+  },
+  "TUN": {
+   "n": "Túnez",
+   "regiones": 7,
+   "nacional": false
+  },
+  "TUR": {
+   "n": "Turquía",
+   "regiones": 12,
+   "nacional": false
+  },
+  "TUV": {
+   "n": "Tuvalu",
+   "regiones": 0,
+   "nacional": true
+  },
+  "TZA": {
+   "n": "Tanzania",
+   "regiones": 25,
+   "nacional": false
+  },
+  "UGA": {
+   "n": "Uganda",
+   "regiones": 9,
+   "nacional": false
+  },
+  "UKR": {
+   "n": "Ucrania",
+   "regiones": 5,
+   "nacional": false
+  },
+  "URY": {
+   "n": "Uruguay",
+   "regiones": 7,
+   "nacional": false
+  },
+  "USA": {
+   "n": "Estados Unidos",
+   "regiones": 51,
+   "nacional": false
+  },
+  "UZB": {
+   "n": "Uzbekistán",
+   "regiones": 6,
+   "nacional": false
+  },
+  "VAT": {
+   "n": "Ciudad del Vaticano",
+   "regiones": 0,
+   "nacional": true
+  },
+  "VCT": {
+   "n": "San Vicente y las Granadinas",
+   "regiones": 0,
+   "nacional": true
+  },
+  "VEN": {
+   "n": "Venezuela",
+   "regiones": 24,
+   "nacional": false
+  },
+  "VNM": {
+   "n": "Vietnam",
+   "regiones": 6,
+   "nacional": false
+  },
+  "VUT": {
+   "n": "Vanuatu",
+   "regiones": 6,
+   "nacional": false
+  },
+  "WSM": {
+   "n": "Samoa",
+   "regiones": 0,
+   "nacional": true
+  },
+  "XKO": {
+   "n": "Kosovo",
+   "regiones": 7,
+   "nacional": false
+  },
+  "YEM": {
+   "n": "Yemen",
+   "regiones": 8,
+   "nacional": false
+  },
+  "ZAF": {
+   "n": "Sudáfrica",
+   "regiones": 9,
+   "nacional": false
+  },
+  "ZMB": {
+   "n": "Zambia",
+   "regiones": 9,
+   "nacional": false
+  },
+  "ZWE": {
+   "n": "Zimbabue",
+   "regiones": 10,
+   "nacional": false
+  }
+ },
+ "validaciones": [
+  {
+   "cifra": "GDL shdi 2023 Bogotá, D.C.",
+   "paquete": 0.836,
+   "referencia": 0.836,
+   "fuente_referencia": "globaldatalab.org, tabla pública shdi",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL shdi 2023 Chocó",
+   "paquete": 0.716,
+   "referencia": 0.716,
+   "fuente_referencia": "globaldatalab.org, tabla pública shdi",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL shdi 2023 Colombia",
+   "paquete": 0.788,
+   "referencia": 0.788,
+   "fuente_referencia": "globaldatalab.org, tabla pública shdi",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL msch 2023 Bogotá, D.C.",
+   "paquete": 10.961,
+   "referencia": 10.96,
+   "fuente_referencia": "globaldatalab.org, tabla pública msch",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL msch 2023 Chocó",
+   "paquete": 7.433,
+   "referencia": 7.433,
+   "fuente_referencia": "globaldatalab.org, tabla pública msch",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL msch 2023 Colombia",
+   "paquete": 9.032,
+   "referencia": 9.032,
+   "fuente_referencia": "globaldatalab.org, tabla pública msch",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL nacional shdi 2023 frente a PNUD hdi_2023 (todos los países)",
+   "paquete": "187 de 187 países coinciden (tolerancia 0.0015)",
+   "referencia": "Colombia: GDL 0.788, PNUD 0.788",
+   "fuente_referencia": "PNUD, HDR 2025 Composite indices complete time series",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL nacional msch 2023 frente a PNUD mys_2023 (todos los países)",
+   "paquete": "187 de 187 países coinciden (tolerancia 0.01)",
+   "referencia": "Colombia: GDL 9.032, PNUD 9.032",
+   "fuente_referencia": "PNUD, HDR 2025 Composite indices complete time series",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL nacional esch 2023 frente a PNUD eys_2023 acotado en 18 (todos los países)",
+   "paquete": "187 de 187 países coinciden (tolerancia 0.01)",
+   "referencia": "Colombia: GDL 14.286, PNUD 14.286",
+   "fuente_referencia": "PNUD, HDR 2025 Composite indices complete time series",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL nacional lifexp 2023 frente a PNUD le_2023 (todos los países)",
+   "paquete": "187 de 187 países coinciden (tolerancia 0.01)",
+   "referencia": "Colombia: GDL 77.725, PNUD 77.725",
+   "fuente_referencia": "PNUD, HDR 2025 Composite indices complete time series",
+   "coincide": true
+  },
+  {
+   "cifra": "GDL nacional ingreso 2023 frente a PNUD gnipc_2023 (todos los países)",
+   "paquete": "187 de 187 países coinciden (tolerancia 0.01)",
+   "referencia": "Colombia: GDL 18657.435, PNUD 18665.950",
+   "fuente_referencia": "PNUD, HDR 2025 Composite indices complete time series",
+   "coincide": true
+  },
+  {
+   "cifra": "OCDE TL2 DE2 % terciaria 25–64, 2023 (Bayern)",
+   "paquete": 35.3,
+   "referencia": 35.3,
+   "fuente_referencia": "Eurostat edat_lfse_04",
+   "coincide": true
+  },
+  {
+   "cifra": "OCDE TL2 ES30 % terciaria 25–64, 2023 (Comunidad de Madrid)",
+   "paquete": 50.5,
+   "referencia": 50.5,
+   "fuente_referencia": "Eurostat edat_lfse_04",
+   "coincide": true
+  },
+  {
+   "cifra": "OCDE TL2 FR1 % terciaria 25–64, 2023 (Ile de France)",
+   "paquete": 56.5,
+   "referencia": 56.5,
+   "fuente_referencia": "Eurostat edat_lfse_04",
+   "coincide": true
+  },
+  {
+   "cifra": "OCDE TL2 ITH1 % terciaria 25–64, 2023 (Provincia Autonoma di Bolzano/Bozen)",
+   "paquete": 18.9,
+   "referencia": 18.9,
+   "fuente_referencia": "Eurostat edat_lfse_04",
+   "coincide": true
+  },
+  {
+   "cifra": "OCDE regional, total COL % terciaria 25–64, 2023",
+   "paquete": 29.0,
+   "referencia": 28.9,
+   "fuente_referencia": "OCDE, Education at a Glance (DF_LSO_NEAC_DISTR_EA)",
+   "coincide": true
+  },
+  {
+   "cifra": "OCDE regional, total MEX % terciaria 25–64, 2023",
+   "paquete": 20.8,
+   "referencia": 21.0,
+   "fuente_referencia": "OCDE, Education at a Glance (DF_LSO_NEAC_DISTR_EA)",
+   "coincide": true
+  },
+  {
+   "cifra": "OCDE regional, total USA % terciaria 25–64, 2023",
+   "paquete": 47.1,
+   "referencia": 50.7,
+   "fuente_referencia": "OCDE, Education at a Glance (DF_LSO_NEAC_DISTR_EA)",
+   "coincide": false,
+   "nota": "la base regional y Education at a Glance no usan la misma fuente/armonización para este país; comparar sus niveles con cautela"
+  },
+  {
+   "cifra": "OCDE TL2: suma de CINE 0–2 + 3–4 + 5–8 (25–64 años) por región-año",
+   "paquete": "98.9% de 10517 región-años entre 98,5 y 101,5",
+   "referencia": "100 %",
+   "fuente_referencia": "coherencia interna",
+   "coincide": true
+  }
+ ],
+ "generado": "2026-11-29",
+ "script": "scripts/11_mundo_regiones.py"
+}

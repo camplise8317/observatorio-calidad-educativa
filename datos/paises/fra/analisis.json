@@ -1,0 +1,867 @@
+[
+ {
+  "tipo": "lineas",
+  "titulo": "Matemáticas al entrar al collège según el nivel social del collège",
+  "subtitulo": "Puntaje medio en la evaluación nacional de 6e (escala de 2017: media 250, DE 50) por cuartil de alumnos según el IPS de su collège, rentrées 2017–2025. Último año: n = 799.485 alumnos en 6.948 collèges con IPS publicado (99,8 % de los evaluados).",
+  "fuente": "DEPP: evaluaciones de 6e por establecimiento e IPS de los collèges (2016-2021, 2022 y desde 2023)",
+  "series": [
+   {
+    "nombre": "Cuartil 1 (IPS más bajo)",
+    "puntos": [
+     [
+      2017,
+      229.5
+     ],
+     [
+      2018,
+      228.9
+     ],
+     [
+      2019,
+      227.0
+     ],
+     [
+      2020,
+      227.4
+     ],
+     [
+      2021,
+      230.0
+     ],
+     [
+      2022,
+      230.8
+     ],
+     [
+      2023,
+      231.2
+     ],
+     [
+      2024,
+      231.4
+     ],
+     [
+      2025,
+      230.8
+     ]
+    ]
+   },
+   {
+    "nombre": "Cuartil 2",
+    "puntos": [
+     [
+      2017,
+      247.2
+     ],
+     [
+      2018,
+      245.9
+     ],
+     [
+      2019,
+      244.7
+     ],
+     [
+      2020,
+      248.8
+     ],
+     [
+      2021,
+      249.4
+     ],
+     [
+      2022,
+      248.9
+     ],
+     [
+      2023,
+      249.2
+     ],
+     [
+      2024,
+      249.3
+     ],
+     [
+      2025,
+      248.8
+     ]
+    ]
+   },
+   {
+    "nombre": "Cuartil 3",
+    "puntos": [
+     [
+      2017,
+      255.4
+     ],
+     [
+      2018,
+      254.1
+     ],
+     [
+      2019,
+      254.3
+     ],
+     [
+      2020,
+      258.9
+     ],
+     [
+      2021,
+      259.5
+     ],
+     [
+      2022,
+      258.3
+     ],
+     [
+      2023,
+      259.2
+     ],
+     [
+      2024,
+      258.6
+     ],
+     [
+      2025,
+      258.7
+     ]
+    ]
+   },
+   {
+    "nombre": "Cuartil 4 (IPS más alto)",
+    "puntos": [
+     [
+      2017,
+      268.2
+     ],
+     [
+      2018,
+      268.2
+     ],
+     [
+      2019,
+      269.0
+     ],
+     [
+      2020,
+      275.4
+     ],
+     [
+      2021,
+      276.6
+     ],
+     [
+      2022,
+      275.7
+     ],
+     [
+      2023,
+      276.7
+     ],
+     [
+      2024,
+      276.7
+     ],
+     [
+      2025,
+      276.5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "tipo": "barras",
+  "titulo": "Éxito en el brevet 2025 según el nivel social del collège",
+  "subtitulo": "Tasa de éxito en la serie general por decil de candidatos según el IPS de su collège (rentrée 2024-2025; decil 1 = IPS más bajo). n = 746.667 candidatos en 6.816 collèges con ≥ 20 candidatos, públicos y privados bajo contrato.",
+  "fuente": "DEPP: IVAC (sesión 2025) e IPS de los collèges",
+  "divergente": false,
+  "unidad": "%",
+  "datos": [
+   {
+    "nombre": "Decil 1",
+    "valor": 74.7,
+    "nota": "n = 74.694 candidatos, 696 collèges; IPS 56–84"
+   },
+   {
+    "nombre": "Decil 2",
+    "valor": 78.9,
+    "nota": "n = 74.577 candidatos, 749 collèges; IPS 84–92"
+   },
+   {
+    "nombre": "Decil 3",
+    "valor": 82.7,
+    "nota": "n = 74.767 candidatos, 795 collèges; IPS 92–97"
+   },
+   {
+    "nombre": "Decil 4",
+    "valor": 85.2,
+    "nota": "n = 74.696 candidatos, 792 collèges; IPS 97–102"
+   },
+   {
+    "nombre": "Decil 5",
+    "valor": 87.1,
+    "nota": "n = 74.618 candidatos, 761 collèges; IPS 102–106"
+   },
+   {
+    "nombre": "Decil 6",
+    "valor": 88.7,
+    "nota": "n = 74.650 candidatos, 691 collèges; IPS 106–110"
+   },
+   {
+    "nombre": "Decil 7",
+    "valor": 90.1,
+    "nota": "n = 74.653 candidatos, 653 collèges; IPS 110–115"
+   },
+   {
+    "nombre": "Decil 8",
+    "valor": 91.9,
+    "nota": "n = 74.733 candidatos, 611 collèges; IPS 115–122"
+   },
+   {
+    "nombre": "Decil 9",
+    "valor": 93.9,
+    "nota": "n = 74.576 candidatos, 570 collèges; IPS 122–132"
+   },
+   {
+    "nombre": "Decil 10",
+    "valor": 97.4,
+    "nota": "n = 74.703 candidatos, 498 collèges; IPS 132–162"
+   }
+  ]
+ },
+ {
+  "tipo": "barras",
+  "titulo": "Éxito en el bac general y tecnológico 2025 según el nivel social del lycée",
+  "subtitulo": "Tasa de éxito de los alumnos de lycées GT por decil de candidatos según el IPS de la vía GT de su lycée (rentrée 2024-2025). n = 509.855 candidatos en 2.337 lycées públicos y privados bajo contrato; excluye candidatos individuales.",
+  "fuente": "DEPP: IVAL lycées GT (sesión 2025) e IPS de los lycées",
+  "divergente": false,
+  "unidad": "%",
+  "datos": [
+   {
+    "nombre": "Decil 1",
+    "valor": 89.2,
+    "nota": "n = 51.067 candidatos, 219 lycées; IPS 63–98"
+   },
+   {
+    "nombre": "Decil 2",
+    "valor": 92.7,
+    "nota": "n = 50.872 candidatos, 216 lycées; IPS 98–104"
+   },
+   {
+    "nombre": "Decil 3",
+    "valor": 93.8,
+    "nota": "n = 50.980 candidatos, 221 lycées; IPS 104–108"
+   },
+   {
+    "nombre": "Decil 4",
+    "valor": 95.1,
+    "nota": "n = 51.159 candidatos, 232 lycées; IPS 108–112"
+   },
+   {
+    "nombre": "Decil 5",
+    "valor": 95.9,
+    "nota": "n = 50.774 candidatos, 223 lycées; IPS 112–115"
+   },
+   {
+    "nombre": "Decil 6",
+    "valor": 96.2,
+    "nota": "n = 51.134 candidatos, 240 lycées; IPS 115–119"
+   },
+   {
+    "nombre": "Decil 7",
+    "valor": 96.6,
+    "nota": "n = 51.081 candidatos, 244 lycées; IPS 119–124"
+   },
+   {
+    "nombre": "Decil 8",
+    "valor": 97.4,
+    "nota": "n = 50.859 candidatos, 247 lycées; IPS 124–130"
+   },
+   {
+    "nombre": "Decil 9",
+    "valor": 98.3,
+    "nota": "n = 51.036 candidatos, 246 lycées; IPS 130–138"
+   },
+   {
+    "nombre": "Decil 10",
+    "valor": 99.4,
+    "nota": "n = 50.893 candidatos, 249 lycées; IPS 138–162"
+   }
+  ]
+ },
+ {
+  "tipo": "lineas",
+  "titulo": "Éxito en el bac general y tecnológico: lycées públicos y privados",
+  "subtitulo": "Tasa de éxito de los alumnos de lycées GT, sesiones 2012–2025. 2025: n = 403.555 candidatos en el público y 107.343 en el privado bajo contrato.",
+  "fuente": "DEPP: IVAL lycées GT",
+  "series": [
+   {
+    "nombre": "Público",
+    "puntos": [
+     [
+      2012,
+      87.4
+     ],
+     [
+      2013,
+      90.1
+     ],
+     [
+      2014,
+      90.6
+     ],
+     [
+      2015,
+      91.0
+     ],
+     [
+      2016,
+      90.8
+     ],
+     [
+      2017,
+      90.0
+     ],
+     [
+      2018,
+      89.7
+     ],
+     [
+      2019,
+      89.6
+     ],
+     [
+      2020,
+      96.7
+     ],
+     [
+      2021,
+      96.2
+     ],
+     [
+      2022,
+      93.8
+     ],
+     [
+      2023,
+      93.7
+     ],
+     [
+      2024,
+      93.9
+     ],
+     [
+      2025,
+      94.5
+     ]
+    ]
+   },
+   {
+    "nombre": "Privado bajo contrato",
+    "puntos": [
+     [
+      2012,
+      95.0
+     ],
+     [
+      2013,
+      96.3
+     ],
+     [
+      2014,
+      96.8
+     ],
+     [
+      2015,
+      96.9
+     ],
+     [
+      2016,
+      97.1
+     ],
+     [
+      2017,
+      96.9
+     ],
+     [
+      2018,
+      97.2
+     ],
+     [
+      2019,
+      97.2
+     ],
+     [
+      2020,
+      99.5
+     ],
+     [
+      2021,
+      99.5
+     ],
+     [
+      2022,
+      98.7
+     ],
+     [
+      2023,
+      98.9
+     ],
+     [
+      2024,
+      98.9
+     ],
+     [
+      2025,
+      99.1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "tipo": "lineas",
+  "titulo": "Brevet: nota media en las pruebas escritas, collèges públicos y privados",
+  "subtitulo": "Nota media (sobre 20) de la serie general, media de collèges ponderada por candidatos, sesiones 2022–2025. 2025: n = 583.175 candidatos en el público y 163.492 en el privado bajo contrato.",
+  "fuente": "DEPP: IVAC",
+  "series": [
+   {
+    "nombre": "Público",
+    "puntos": [
+     [
+      2022,
+      10.03
+     ],
+     [
+      2023,
+      10.93
+     ],
+     [
+      2024,
+      10.48
+     ],
+     [
+      2025,
+      10.41
+     ]
+    ]
+   },
+   {
+    "nombre": "Privado bajo contrato",
+    "puntos": [
+     [
+      2022,
+      12.3
+     ],
+     [
+      2023,
+      13.17
+     ],
+     [
+      2024,
+      12.91
+     ],
+     [
+      2025,
+      12.76
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "tipo": "barras",
+  "titulo": "¿Cuánto de la ventaja del privado en el brevet 2025 se explica por su alumnado?",
+  "subtitulo": "Diferencia privado bajo contrato − público en la nota escrita media (sobre 20), serie general. «A igual IPS»: coeficiente del sector en una regresión ponderada de la nota del collège sobre su IPS (y su cuadrado). «Valor agregado»: diferencia de la VA calculada por la DEPP con datos individuales. n = 746.667 candidatos en 6.816 collèges.",
+  "fuente": "DEPP: IVAC (sesión 2025) e IPS de los collèges (rentrée 2024)",
+  "divergente": true,
+  "unidad": "puntos (sobre 20)",
+  "datos": [
+   {
+    "nombre": "Diferencia bruta",
+    "valor": 2.34
+   },
+   {
+    "nombre": "A igual IPS del collège",
+    "valor": 0.7
+   },
+   {
+    "nombre": "En valor agregado (DEPP)",
+    "valor": 0.53,
+    "nota": "6.203 collèges con VA calculada (≥ 40 candidatos)"
+   }
+  ]
+ },
+ {
+  "tipo": "barras",
+  "titulo": "Académies: matemáticas al entrar al collège (2025)",
+  "subtitulo": "Puntaje medio en la evaluación nacional de matemáticas de 6e (escala de 2017: media 250, DE 50), rentrée 2025, por académie (circunscripción educativa). n = 800.835 alumnos en 6.998 collèges públicos y privados bajo contrato.",
+  "fuente": "DEPP: evaluaciones de 6e por establecimiento",
+  "divergente": false,
+  "unidad": "puntos",
+  "datos": [
+   {
+    "nombre": "Paris",
+    "valor": 277.0,
+    "nota": "n = 18.518 alumnos"
+   },
+   {
+    "nombre": "Toulouse",
+    "valor": 261.6,
+    "nota": "n = 34.340 alumnos"
+   },
+   {
+    "nombre": "Rennes",
+    "valor": 260.6,
+    "nota": "n = 38.529 alumnos"
+   },
+   {
+    "nombre": "Grenoble",
+    "valor": 260.3,
+    "nota": "n = 41.543 alumnos"
+   },
+   {
+    "nombre": "Bordeaux",
+    "valor": 259.3,
+    "nota": "n = 38.317 alumnos"
+   },
+   {
+    "nombre": "Lyon",
+    "valor": 258.7,
+    "nota": "n = 42.329 alumnos"
+   },
+   {
+    "nombre": "Nantes",
+    "valor": 258.5,
+    "nota": "n = 46.919 alumnos"
+   },
+   {
+    "nombre": "Versailles",
+    "valor": 258.3,
+    "nota": "n = 75.885 alumnos"
+   },
+   {
+    "nombre": "Besançon",
+    "valor": 258.0,
+    "nota": "n = 13.697 alumnos"
+   },
+   {
+    "nombre": "Clermont-Ferrand",
+    "valor": 257.8,
+    "nota": "n = 14.231 alumnos"
+   },
+   {
+    "nombre": "Strasbourg",
+    "valor": 256.0,
+    "nota": "n = 21.686 alumnos"
+   },
+   {
+    "nombre": "Nice",
+    "valor": 255.8,
+    "nota": "n = 24.692 alumnos"
+   },
+   {
+    "nombre": "Corse",
+    "valor": 255.8,
+    "nota": "n = 3.093 alumnos"
+   },
+   {
+    "nombre": "Nancy-Metz",
+    "valor": 255.7,
+    "nota": "n = 25.745 alumnos"
+   },
+   {
+    "nombre": "Limoges",
+    "valor": 254.5,
+    "nota": "n = 7.068 alumnos"
+   },
+   {
+    "nombre": "Poitiers",
+    "valor": 254.0,
+    "nota": "n = 18.923 alumnos"
+   },
+   {
+    "nombre": "Dijon",
+    "valor": 252.8,
+    "nota": "n = 17.418 alumnos"
+   },
+   {
+    "nombre": "Montpellier",
+    "valor": 251.6,
+    "nota": "n = 31.424 alumnos"
+   },
+   {
+    "nombre": "Aix-Marseille",
+    "valor": 251.4,
+    "nota": "n = 35.656 alumnos"
+   },
+   {
+    "nombre": "Reims",
+    "valor": 251.0,
+    "nota": "n = 14.718 alumnos"
+   },
+   {
+    "nombre": "Orléans-Tours",
+    "valor": 250.8,
+    "nota": "n = 29.728 alumnos"
+   },
+   {
+    "nombre": "Lille",
+    "valor": 249.9,
+    "nota": "n = 50.989 alumnos"
+   },
+   {
+    "nombre": "Normandie",
+    "valor": 249.1,
+    "nota": "n = 38.631 alumnos"
+   },
+   {
+    "nombre": "Amiens",
+    "valor": 247.0,
+    "nota": "n = 23.456 alumnos"
+   },
+   {
+    "nombre": "Créteil",
+    "valor": 244.5,
+    "nota": "n = 58.750 alumnos"
+   },
+   {
+    "nombre": "La Réunion",
+    "valor": 233.8,
+    "nota": "n = 14.002 alumnos"
+   },
+   {
+    "nombre": "Martinique",
+    "valor": 233.4,
+    "nota": "n = 3.980 alumnos"
+   },
+   {
+    "nombre": "Guadeloupe",
+    "valor": 230.6,
+    "nota": "n = 5.049 alumnos"
+   },
+   {
+    "nombre": "Guyane",
+    "valor": 199.7,
+    "nota": "n = 4.505 alumnos"
+   },
+   {
+    "nombre": "Mayotte",
+    "valor": 183.0,
+    "nota": "n = 7.014 alumnos"
+   }
+  ]
+ },
+ {
+  "tipo": "barras",
+  "titulo": "Académies: valor agregado de los collèges en el brevet 2025",
+  "subtitulo": "Media ponderada por candidatos del valor agregado de la nota escrita (observada − esperada dada la composición del alumnado), serie general. n = 712.381 candidatos en 6.203 collèges con ≥ 40 candidatos.",
+  "fuente": "DEPP: IVAC (sesión 2025)",
+  "divergente": true,
+  "unidad": "puntos (sobre 20)",
+  "datos": [
+   {
+    "nombre": "Strasbourg",
+    "valor": 0.38,
+    "nota": "n = 20.324 candidatos"
+   },
+   {
+    "nombre": "Nantes",
+    "valor": 0.33,
+    "nota": "n = 41.929 candidatos"
+   },
+   {
+    "nombre": "Amiens",
+    "valor": 0.32,
+    "nota": "n = 21.331 candidatos"
+   },
+   {
+    "nombre": "Lille",
+    "valor": 0.32,
+    "nota": "n = 45.227 candidatos"
+   },
+   {
+    "nombre": "La Réunion",
+    "valor": 0.16,
+    "nota": "n = 11.433 candidatos"
+   },
+   {
+    "nombre": "Lyon",
+    "valor": 0.14,
+    "nota": "n = 36.784 candidatos"
+   },
+   {
+    "nombre": "Besançon",
+    "valor": 0.12,
+    "nota": "n = 12.081 candidatos"
+   },
+   {
+    "nombre": "Corse",
+    "valor": 0.11,
+    "nota": "n = 2.694 candidatos"
+   },
+   {
+    "nombre": "Guyane",
+    "valor": 0.11,
+    "nota": "n = 2.062 candidatos"
+   },
+   {
+    "nombre": "Rennes",
+    "valor": 0.1,
+    "nota": "n = 33.599 candidatos"
+   },
+   {
+    "nombre": "Aix-Marseille",
+    "valor": 0.09,
+    "nota": "n = 31.661 candidatos"
+   },
+   {
+    "nombre": "Poitiers",
+    "valor": 0.07,
+    "nota": "n = 16.869 candidatos"
+   },
+   {
+    "nombre": "Toulouse",
+    "valor": 0.05,
+    "nota": "n = 29.489 candidatos"
+   },
+   {
+    "nombre": "Normandie",
+    "valor": 0.05,
+    "nota": "n = 34.638 candidatos"
+   },
+   {
+    "nombre": "Créteil",
+    "valor": 0.04,
+    "nota": "n = 54.416 candidatos"
+   },
+   {
+    "nombre": "Clermont-Ferrand",
+    "valor": -0.06,
+    "nota": "n = 11.321 candidatos"
+   },
+   {
+    "nombre": "Montpellier",
+    "valor": -0.07,
+    "nota": "n = 27.520 candidatos"
+   },
+   {
+    "nombre": "Nancy-Metz",
+    "valor": -0.09,
+    "nota": "n = 22.382 candidatos"
+   },
+   {
+    "nombre": "Dijon",
+    "valor": -0.14,
+    "nota": "n = 14.837 candidatos"
+   },
+   {
+    "nombre": "Limoges",
+    "valor": -0.17,
+    "nota": "n = 5.818 candidatos"
+   },
+   {
+    "nombre": "Bordeaux",
+    "valor": -0.2,
+    "nota": "n = 34.542 candidatos"
+   },
+   {
+    "nombre": "Paris",
+    "valor": -0.21,
+    "nota": "n = 18.225 candidatos"
+   },
+   {
+    "nombre": "Grenoble",
+    "valor": -0.26,
+    "nota": "n = 38.577 candidatos"
+   },
+   {
+    "nombre": "Orléans-Tours",
+    "valor": -0.31,
+    "nota": "n = 26.429 candidatos"
+   },
+   {
+    "nombre": "Nice",
+    "valor": -0.39,
+    "nota": "n = 23.369 candidatos"
+   },
+   {
+    "nombre": "Reims",
+    "valor": -0.4,
+    "nota": "n = 13.110 candidatos"
+   },
+   {
+    "nombre": "Versailles",
+    "valor": -0.46,
+    "nota": "n = 73.425 candidatos"
+   },
+   {
+    "nombre": "Guadeloupe",
+    "valor": -0.46,
+    "nota": "n = 4.791 candidatos"
+   },
+   {
+    "nombre": "Martinique",
+    "valor": -0.47,
+    "nota": "n = 3.498 candidatos"
+   }
+  ]
+ },
+ {
+  "tipo": "barras",
+  "titulo": "Éxito en el bac 2025 según el origen social del candidato",
+  "subtitulo": "Tasa de éxito (todas las vías, sesiones de junio y septiembre, todos los candidatos) según la categoría socioprofesional del responsable. Dato individual: n = 682.001 admitidos.",
+  "fuente": "DEPP: éxito en el bac según el origen social",
+  "divergente": false,
+  "unidad": "%",
+  "datos": [
+   {
+    "nombre": "Directivos y profesiones intelectuales superiores",
+    "valor": 97.1,
+    "nota": "≈ 159.743 presentes"
+   },
+   {
+    "nombre": "Agricultores",
+    "valor": 96.3,
+    "nota": "≈ 5.148 presentes"
+   },
+   {
+    "nombre": "Profesiones intermedias",
+    "valor": 94.5,
+    "nota": "≈ 118.605 presentes"
+   },
+   {
+    "nombre": "Artesanos, comerciantes y empresarios",
+    "valor": 93.3,
+    "nota": "≈ 46.337 presentes"
+   },
+   {
+    "nombre": "Empleados",
+    "valor": 91.5,
+    "nota": "≈ 178.920 presentes"
+   },
+   {
+    "nombre": "Jubilados",
+    "valor": 89.3,
+    "nota": "≈ 6.789 presentes"
+   },
+   {
+    "nombre": "Sin información",
+    "valor": 87.8,
+    "nota": "≈ 73.186 presentes"
+   },
+   {
+    "nombre": "Obreros",
+    "valor": 87.5,
+    "nota": "≈ 64.752 presentes"
+   },
+   {
+    "nombre": "Otros sin actividad profesional",
+    "valor": 83.5,
+    "nota": "≈ 90.933 presentes"
+   }
+  ]
+ }
+]
