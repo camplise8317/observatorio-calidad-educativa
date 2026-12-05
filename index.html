@@ -63,7 +63,8 @@ main{flex:1;min-height:0;overflow:auto}
 .vista.activa{display:block}
 #v-mapa.activa{display:grid;grid-template-rows:auto 1fr;height:100%}
 .filtros{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:9px 18px;background:var(--surface-1);border-bottom:1px solid var(--border)}
-.filtros label{display:flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:13px}
+.filtros label{display:flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:13px;max-width:100%;min-width:0}
+.filtros label>select{min-width:0;flex:0 1 auto}
 .filtros select,.filtros input,.buscar input{background:var(--surface-1);border:1px solid var(--border);border-radius:6px;padding:5px 8px;max-width:100%}
 #f-ind{max-width:340px}
 .seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;padding:2px;background:var(--page)}
@@ -186,6 +187,7 @@ button.chip{cursor:pointer}
     <a href="#secretarias">Secretarías</a>
     <a href="#explorar">Explorador</a>
     <a href="#mundo">Mundo</a>
+    <a href="#latam">América Latina</a>
     <a href="#paises">Otros países</a>
     <a href="#investigar">Investigación</a>
     <a href="#datos">Datos y fuentes</a>
@@ -220,6 +222,7 @@ button.chip{cursor:pointer}
   <section id="v-secretarias" class="vista"><div class="contenido" id="c-secretarias"></div></section>
   <section id="v-explorar" class="vista"><div class="contenido" id="c-explorar"></div></section>
   <section id="v-mundo" class="vista"><div class="contenido" id="c-mundo"></div></section>
+  <section id="v-latam" class="vista"><div class="contenido" id="c-latam"></div></section>
   <section id="v-paises" class="vista"><div class="contenido" id="c-paises"></div></section>
   <section id="v-investigar" class="vista"><div class="contenido" id="c-investigar"></div></section>
   <section id="v-datos" class="vista"><div class="contenido" id="c-datos"></div></section>

@@ -8,6 +8,8 @@ internacionales: **https://camplise8317.github.io/observatorio-calidad-educativa
   relaciones y análisis espacial.
 - **Mundo**: PISA 2000–2025 (2015–2025 calculado con los microdatos públicos de la OCDE), indicadores del Banco Mundial
   y la UNESCO, e IDH subnacional de 1.824 regiones.
+- **América Latina**: los 20 países con los datos abiertos del Banco Mundial (Indicadores del Desarrollo Mundial,
+  Índice de Capital Humano, EdStats), más PISA y ERCE: aprendizaje, acceso, trayectorias, docentes, gasto y contexto.
 - **Otros países**: Argentina (provincias), Brasil (municipios), Chile (comunas), México (estados), Perú (regiones) y
   Francia (départements), con las mismas métricas de equidad.
 - **Evaluaciones regionales y nacionales**: ERCE/TERCE (UNESCO-LLECE), Saber 3.º, 5.º y 9.º, Aprender, Saeb, Simce,

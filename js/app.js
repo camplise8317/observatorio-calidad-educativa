@@ -73,8 +73,8 @@ const FUENTE_NAC = "Fuente: ICFES, cuadros de salida oficiales Saber 11 2025 (ca
 
 // ============================================================ estado y navegación
 const estado = { vista: "mapa", nivel: "municipio", ind: "s11_promedio", anio: null, sel: null, explorar: { x: "ipm_2018", y: "s11_promedio", color: "pdet", dep: "" }, etcAnio: null,
-  mundo: { ind: null, anio: null, comp: "CHL", area: "MAT", rind: null, ranio: null }, pais: { c: "chl", ind: null, anio: null, x: null } };
-const VISTAS = ["mapa", "nacional", "brechas", "secretarias", "explorar", "mundo", "paises", "investigar", "datos"];
+  mundo: { ind: null, anio: null, comp: "CHL", area: "MAT", rind: null, ranio: null }, latam: { ind: null, anio: "u", pais: "COL" }, pais: { c: "chl", ind: null, anio: null, x: null } };
+const VISTAS = ["mapa", "nacional", "brechas", "secretarias", "explorar", "mundo", "latam", "paises", "investigar", "datos"];
 const renderizadas = {};
 
 function leerHash() {
@@ -93,6 +93,7 @@ function leerHash() {
     }
   }
   if (estado.vista === "paises" && p.get("c")) estado.pais.c = p.get("c");
+  if (estado.vista === "latam") { if (p.get("pais")) estado.latam.pais = p.get("pais").toUpperCase(); if (p.get("ind")) { estado.latam.ind = p.get("ind"); estado.latam.anio = "u"; } }
   if (estado.vista === "explorar") {
     if (p.get("x") && IND[p.get("x")]) estado.explorar.x = p.get("x");
     if (p.get("y") && IND[p.get("y")]) estado.explorar.y = p.get("y");
@@ -1191,6 +1192,108 @@ async function vistaMundo() {
   }
 }
 
+// ============================================================ AMÉRICA LATINA (datos/latam/: Banco Mundial, PISA y ERCE; scripts/12)
+const LATAM_CLAVE = ["SE.LPV.PRIM", "pisa_mat", "SE.SEC.CMPT.LO.ZS", "SE.SEC.UNER.LO.ZS", "SE.TER.ENRR", "SE.XPD.TOTL.GD.ZS", "SL.UEM.NEET.ZS", "HD.HCI.OVRL"];
+async function vistaLatam() {
+  const c = $("#c-latam"), E = estado.latam;
+  if (!c.childElementCount) c.replaceChildren(el("p", { class: "cargando", text: "Cargando datos de América Latina…" }));
+  const [inds, vals, meta, geo] = await Promise.all([cargar("latam/indicadores.json"), cargar("latam/valores.json"), cargar("latam/meta.json"), cargar("mundo/geo.json")]);
+  if (estado.vista !== "latam") return;
+  if (!inds?.length || !vals || !meta) { c.replaceChildren(el("p", { class: "nota", text: "Los datos de América Latina aún no se han generado (scripts/12_bm_latam.py)." })); return; }
+  const T = G.tokens(), PAI = meta.paises, AG = meta.agregados || {};
+  const IDX = Object.fromEntries(inds.map((x) => [x.id, x])), vis = inds.filter((x) => !x.variante);
+  if (!IDX[E.ind] || IDX[E.ind].variante) E.ind = IDX["SE.LPV.PRIM"] ? "SE.LPV.PRIM" : vis[0].id;
+  if (!PAI[E.pais]) E.pais = "COL";
+  const nom = (k) => PAI[k] || AG[k] || k;
+  const porNombre = Object.keys(PAI).sort((a, b) => PAI[a].localeCompare(PAI[b], "es"));
+  // valores de un indicador: último dato de cada unidad (desde 2015, o 5 años antes del último año de la serie) o un año fijo
+  const datos = (id, anio) => {
+    const S = vals[id] || {}, out = {};
+    const ans = Object.keys(S).map(Number).sort((a, b) => a - b);
+    if (anio !== "u") { Object.entries(S[anio] || {}).forEach(([k, x]) => (out[k] = { v: x, a: +anio })); return out; }
+    const desde = Math.min(2015, (ans.at(-1) ?? 2015) - 5);
+    ans.filter((a) => a >= desde).forEach((a) => Object.entries(S[a]).forEach(([k, x]) => (out[k] = { v: x, a })));
+    return out;
+  };
+  const puesto = (m, d, k) => {
+    if (!m.mejor || !d[k]) return null;
+    const xs = Object.keys(PAI).filter((p) => d[p]).sort((a, b) => (m.mejor === "alto" ? d[b].v - d[a].v : d[a].v - d[b].v));
+    return [xs.indexOf(k) + 1, xs.length];
+  };
+  cabecera(c, "América Latina", "Educación en los 20 países de América Latina con los datos abiertos del Banco Mundial (Indicadores del Desarrollo Mundial, Índice de Capital Humano y EdStats), junto con PISA y ERCE calculados por el observatorio. Por defecto se usa el último dato de cada país desde 2015 y se muestra su año: los países no reportan todos los años.");
+  // ---------- panorama del país
+  const selP = el("select", { onchange: (ev) => { E.pais = ev.target.value; vistaLatam(); } }, ...porNombre.map((k) => el("option", { value: k, text: PAI[k] })));
+  selP.value = E.pais;
+  c.append(el("div", { class: "filtros caja" }, el("label", {}, "País ", selP)), el("h4", { class: "sec", text: `Panorama de ${nom(E.pais)}` }));
+  const tiles = el("div", { class: "tiles" });
+  LATAM_CLAVE.filter((id) => IDX[id]).forEach((id) => {
+    const m = IDX[id], d = datos(id, "u"), x = d[E.pais], p = puesto(m, d, E.pais), reg = d.LCN || d.REG;
+    const t = G.tile({ etiqueta: m.nombre, valor: x ? fmtM(m, x.v) : "sin dato",
+      nota: x ? `${x.a}${p ? ` · puesto ${p[0]} de ${p[1]}` : ""}${reg ? ` · región: ${fmtM(m, reg.v)}` : ""}` : "sin dato reciente" });
+    t.style.cursor = "pointer"; t.title = "Ver este indicador en detalle";
+    t.onclick = () => { E.ind = id; E.anio = "u"; E.bajar = true; vistaLatam(); };
+    tiles.append(t);
+  });
+  c.append(tiles, el("p", { class: "nota", text: "Puesto entre los países de la región con dato (1 = mejor); región = promedio de América Latina y el Caribe del Banco Mundial o, en ERCE, de los países participantes. Toque un recuadro para ver el indicador." }));
+  // ---------- explorador por indicador
+  const m = IDX[E.ind];
+  if (E.anio !== "u" && !m.anios.includes(+E.anio)) E.anio = "u";
+  const selA = el("select", { onchange: (ev) => { E.anio = ev.target.value === "u" ? "u" : +ev.target.value; vistaLatam(); } },
+    el("option", { value: "u", text: "Último dato de cada país" }), ...[...m.anios].reverse().map((a) => el("option", { value: a, text: a })));
+  selA.value = String(E.anio);
+  const hInd = el("h4", { class: "sec", text: "Indicadores por país" });
+  c.append(hInd, el("div", { class: "filtros caja" },
+    el("label", {}, "Indicador ", selectorIndicadores(vis, E.ind, (v) => { E.ind = v; E.anio = "u"; vistaLatam(); })), el("label", {}, "Año ", selA)));
+  const d = datos(m.id, E.anio), conDato = porNombre.filter((k) => d[k]);
+  const anioTxt = E.anio === "u" ? "último dato de cada país" : String(E.anio), fuenteTxt = `Fuente: ${m.fuente}.`;
+  const g = el("div", { class: "grid2" });
+  c.append(g);
+  const feats = geo ? topojson.feature(geo, geo.objects.paises).features.filter((f) => PAI[f.properties.id]) : [];
+  if (feats.length)
+    figuraCoropleta(g, { titulo: `${m.nombre} · ${anioTxt}`, subtitulo: `${m.descripcion ? m.descripcion + " " : ""}Unidad: ${m.unidad}. ${conDato.length} de 20 países con dato · toque un país para ver su panorama.`,
+      fuente: fuenteTxt, features: feats, idDe: (f) => f.properties.id, nombres: Object.fromEntries(porNombre.map((k) => [k, d[k] ? `${PAI[k]} (${d[k].a})` : PAI[k]])),
+      valores: Object.fromEntries(conDato.map((k) => [k, d[k].v])), m, unidades: "países", proyeccion: "mercator", altoMax: 520,
+      onClick: (f) => { E.pais = f.properties.id; vistaLatam(); } });
+  const filas = [...conDato.map((k) => ({ id: k, nombre: PAI[k], valor: d[k].v, destacado: k === E.pais, nota: String(d[k].a) })),
+    ...Object.keys(AG).filter((k) => d[k]).map((k) => ({ id: k, nombre: AG[k], valor: d[k].v, destacado: true, nota: `${d[k].a} · agregado` }))];
+  if (filas.length) {
+    const F = G.figura(g, { titulo: `Ranking · ${m.nombre}`, subtitulo: `${anioTxt} · resaltados: ${nom(E.pais)} y los agregados${m.agregacion ? ` (${m.agregacion})` : ""} · el año de cada país está en el tooltip y en la tabla`, fuente: fuenteTxt });
+    G.barras(F, { datos: filas.sort((a, b) => b.valor - a.valor), fmtV: (x) => fmtM(m, x), alFila: 18, anchoEtq: 190, onClick: (x) => { if (PAI[x.id]) { E.pais = x.id; vistaLatam(); } } });
+    F.vistaTabla.replaceChildren(G.tabla([{ nombre: "País o agregado" }, { nombre: "Valor", num: true }, { nombre: "Año" }], filas.map((x) => [x.nombre, fmtM(m, x.valor), x.nota])));
+  }
+  // serie del país frente a los agregados y brecha por sexo
+  const g2 = el("div", { class: "grid2", style: "margin-top:14px" });
+  c.append(g2);
+  const S = vals[m.id] || {};
+  if (m.anios.length > 1) {
+    const ser = [[E.pais, nom(E.pais)], ...["LCN", "REG", "OED"].filter((k) => AG[k] && Object.values(S).some((x) => x[k] != null)).map((k) => [k, AG[k]])].slice(0, 3);  // 3 colores de serie
+    const series = ser.map(([k, n], i) => ({ nombre: n, color: T.serie[i], puntos: m.anios.map((a) => ({ x: a, y: S[a]?.[k] ?? null })).filter((p) => p.y != null) })).filter((s) => s.puntos.length);
+    if (series.length) {
+      const F = G.figura(g2, { titulo: `${m.nombre}: ${nom(E.pais)} y los agregados`, subtitulo: `Serie anual${series[0].nombre !== nom(E.pais) ? ` · ${nom(E.pais)} no tiene dato en esta serie` : ""} · agregados publicados por el Banco Mundial${m.agregacion ? ` (${m.agregacion})` : ""} o, en ERCE, promedio de los países participantes`, fuente: fuenteTxt });
+      G.lineas(F, { series, yFmt: (x) => fmtM(m, x) });
+    }
+  }
+  if (m.sexo) {
+    const dF = datos(m.sexo.F, E.anio), dM = datos(m.sexo.M, E.anio);
+    const filasS = [...porNombre, ...Object.keys(AG)].filter((k) => dF[k] && dM[k] && dF[k].a === dM[k].a)
+      .map((k) => ({ id: k, nombre: nom(k), valor: dF[k].v - dM[k].v, destacado: k === E.pais || !!AG[k], nota: `${dF[k].a} · mujeres ${fmtM(m, dF[k].v)} · hombres ${fmtM(m, dM[k].v)}` }));
+    if (filasS.length) {
+      const F = G.figura(g2, { titulo: `Brecha por sexo · ${m.nombre}`, subtitulo: `Mujeres menos hombres (${m.unidad.startsWith("%") ? "puntos porcentuales" : m.unidad}) · ${anioTxt} · positivo = valor más alto en las mujeres`, fuente: fuenteTxt });
+      G.barras(F, { datos: filasS.sort((a, b) => b.valor - a.valor), divergente: true, fmtV: (x) => conSigno(x, (y) => fmtN(y, Math.max(1, m.decimales))), alFila: 18, anchoEtq: 190 });
+      F.vistaTabla.replaceChildren(G.tabla([{ nombre: "País o agregado" }, { nombre: "Mujeres − hombres", num: true }, { nombre: "Año y valores" }], filasS.map((x) => [x.nombre, conSigno(x.valor, (y) => fmtN(y, Math.max(1, m.decimales))), x.nota])));
+    }
+  }
+  // disponibilidad: países × años
+  const colsA = m.anios.filter((a) => a >= m.anios.at(-1) - 15);
+  if (colsA.length > 1) {
+    const F = G.figura(c, { titulo: `Qué países y años tienen dato · ${m.nombre}`, subtitulo: "Cada celda es un país y un año; gris = sin dato. Pase el cursor por una celda para ver el valor; se rotulan el mínimo y el máximo.", fuente: fuenteTxt, ancho: "ancho" });
+    G.mapaCalor(F, { filas: porNombre.map((k) => PAI[k]), columnas: colsA.map(String), valores: porNombre.map((k) => colsA.map((a) => S[a]?.[k] ?? null)), fmtV: (x) => fmtM(m, x), tituloFilas: "País", tituloColumnas: "Año" });
+    const svgC = F.cuerpo.querySelector("svg"); if (svgC) svgC.style.maxWidth = "720px";  // el gráfico se dibuja a ≤ 640 px: no estirarlo
+  }
+  listaNotas(c, "Notas sobre los datos de América Latina", meta.notas);
+  if (E.bajar) { E.bajar = false; hInd.scrollIntoView({ behavior: "smooth", block: "start" }); }
+}
+
 async function vistaPaises() {
   const c = $("#c-paises"), P = estado.pais;
   if (!c.childElementCount) c.replaceChildren(el("p", { class: "cargando", text: "Cargando…" }));
@@ -1315,6 +1418,7 @@ function vistaDatos() {
   [
     "Colombia: ICFES, MEN, DANE, DNP, ICBF, MinTIC y Unidad para las Víctimas, datos abiertos (datos.gov.co y publicaciones oficiales).",
     "PISA: OCDE, cálculos propios con los microdatos públicos. Indicadores por país: Banco Mundial y UNESCO-UIS (CC BY 4.0). Mapa mundial: Natural Earth (dominio público).",
+    "América Latina: Banco Mundial, Indicadores del Desarrollo Mundial, Índice de Capital Humano y EdStats (CC BY 4.0), con la fuente original de cada serie (casi siempre el Instituto de Estadística de la UNESCO); PISA y ERCE, cálculos propios.",
     "Regiones del mundo: Global Data Lab (IDH subnacional v10.2) y polígonos de la capa del PNUD en GeoHub, de uso no comercial citando la fuente; base regional de educación de la OCDE.",
     "Saber 3.º, 5.º y 9.º: informes nacionales del ICFES (uso académico citando la fuente, sin fines de lucro). ERCE y TERCE: UNESCO-OREALC/LLECE, bases de datos públicas.",
     "Chile: Mineduc, Agencia de Calidad de la Educación, DEMRE, JUNAEB, INE y Ministerio de Desarrollo Social; comunas de geoBoundaries (CC BY 4.0). Brasil: INEP e IBGE. Francia: DEPP-MENJ e INSEE (Licence Ouverte 2.0).",
@@ -1325,6 +1429,6 @@ function vistaDatos() {
   ].forEach((t2) => c.append(el("p", { class: "nota", text: "• " + t2 })));
 }
 
-const RENDER = { nacional: vistaNacional, brechas: vistaBrechas, secretarias: vistaSecretarias, explorar: vistaExplorar, mundo: vistaMundo, paises: vistaPaises, investigar: vistaInvestigar, datos: vistaDatos };
+const RENDER = { nacional: vistaNacional, brechas: vistaBrechas, secretarias: vistaSecretarias, explorar: vistaExplorar, mundo: vistaMundo, latam: vistaLatam, paises: vistaPaises, investigar: vistaInvestigar, datos: vistaDatos };
 leerHash();
 mostrarVista();
