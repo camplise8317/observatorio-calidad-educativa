@@ -9,10 +9,11 @@ internacionales: **https://camplise8317.github.io/observatorio-calidad-educativa
 - **Mundo**: PISA 2000–2025 (2015–2025 calculado con los microdatos públicos de la OCDE), indicadores del Banco Mundial
   y la UNESCO, e IDH subnacional de 1.824 regiones.
 - **América Latina**: los 20 países con los datos abiertos del Banco Mundial (Indicadores del Desarrollo Mundial,
-  Índice de Capital Humano, EdStats), más PISA y ERCE: aprendizaje, acceso, trayectorias, docentes, gasto y contexto.
-- **Otros países**: Argentina (provincias), Brasil (municipios), Chile (comunas), México (estados), Perú (regiones) y
-  Francia (départements), con las mismas métricas de equidad.
-- **Evaluaciones regionales y nacionales**: ERCE/TERCE (UNESCO-LLECE), Saber 3.º, 5.º y 9.º, Aprender, Saeb, Simce,
+  Índice de Capital Humano, EdStats), la UNESCO (brechas por quintil, zona, sexo y nivel socioeconómico) y el BID
+  (PISA para el Desarrollo 2017), más PISA y ERCE: aprendizaje, acceso, trayectorias, docentes, gasto y contexto.
+- **Otros países**: Argentina (provincias), Brasil (municipios), Chile (comunas), México (estados), Perú (regiones),
+  Paraguay (distritos), República Dominicana (municipios) y Francia (départements), con las mismas métricas de equidad.
+- **Evaluaciones regionales y nacionales**: ERCE/TERCE (UNESCO-LLECE), Saber 3.º, 5.º y 9.º, Aprender, Saeb, Simce, SNEPE, Pruebas Nacionales dominicanas,
   PLANEA y ENLA, recalculadas desde las fuentes oficiales.
 
 ## Fuentes y licencias
@@ -25,8 +26,12 @@ internacionales: **https://camplise8317.github.io/observatorio-calidad-educativa
   geoBoundaries (CC BY 4.0). Brasil: INEP, IBGE. Francia: DEPP-MENJ, INSEE (Licence Ouverte 2.0).
 - Saber 3.º, 5.º y 9.º: informes del ICFES (uso académico, sin fines de lucro). ERCE: UNESCO-OREALC/LLECE. Argentina:
   Secretaría de Educación e INDEC. México: INEE, SEP, CONEVAL, INEGI. Perú: UMC-Minedu, INEI; geoBoundaries (CC BY 3.0 IGO).
+  Paraguay: MEC-INEE y MEC (CC BY 4.0), INE. República Dominicana: MINERD y ONE (datos.gob.do, ODbL 1.0: las cifras
+  derivadas se comparten con la misma licencia), INABIE (PDDL), SIUBEN, límites de la ONE vía OCHA (CC BY-IGO).
 - Las cifras de América Latina se contrastaron con el Explorador del Instituto de Evidencia Educativa; lo publicado aquí
   son cálculos propios desde las fuentes oficiales.
+- América Latina: Banco Mundial (CC BY 4.0); UNESCO-UIS, descarga masiva ODS 4 (CC BY-SA 3.0 IGO: las cifras derivadas
+  se comparten con la misma licencia); BID-CIMA (CC BY 4.0).
 - Estados Unidos no se publica: la licencia del Stanford Education Data Archive (SEDA) exige permiso previo.
 
 Las pruebas nacionales de otros países no son comparables con Saber 11; entre países solo se comparan PISA y las

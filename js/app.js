@@ -903,7 +903,7 @@ function vistaInvestigar() {
 // ============================================================ MUNDO Y OTROS PAÍSES (capa internacional; docs/paises/CONTRATO.md)
 const _json = {};
 const cargar = (ruta) => (_json[ruta] ||= fetch(`datos/${ruta}`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
-const PAISES_ESPEJO = [["arg", "Argentina"], ["bra", "Brasil"], ["chl", "Chile"], ["mex", "México"], ["per", "Perú"], ["fra", "Francia"], ["usa", "Estados Unidos"]];
+const PAISES_ESPEJO = [["arg", "Argentina"], ["bra", "Brasil"], ["chl", "Chile"], ["mex", "México"], ["per", "Perú"], ["pry", "Paraguay"], ["dom", "República Dominicana"], ["fra", "Francia"], ["usa", "Estados Unidos"]];
 const METRICAS = {
   brecha_ses_de: ["Brecha socioeconómica", "Diferencia de puntaje entre el quintil socioeconómico más alto y el más bajo, en desviaciones estándar", (v) => fmtN(v, 2) + " DE"],
   r_pobreza_puntaje: ["Pobreza territorial y resultados", "Correlación, entre unidades territoriales, de la pobreza con el puntaje medio", (v) => fmtN(v, 2)],
@@ -1197,10 +1197,13 @@ const LATAM_CLAVE = ["SE.LPV.PRIM", "pisa_mat", "SE.SEC.CMPT.LO.ZS", "SE.SEC.UNE
 async function vistaLatam() {
   const c = $("#c-latam"), E = estado.latam;
   if (!c.childElementCount) c.replaceChildren(el("p", { class: "cargando", text: "Cargando datos de América Latina…" }));
-  const [inds, vals, meta, geo] = await Promise.all([cargar("latam/indicadores.json"), cargar("latam/valores.json"), cargar("latam/meta.json"), cargar("mundo/geo.json")]);
+  const [inds0, vals0, meta, geo, R] = await Promise.all([cargar("latam/indicadores.json"), cargar("latam/valores.json"), cargar("latam/meta.json"), cargar("mundo/geo.json"),
+    cargar("latam/regional.json")]);
   if (estado.vista !== "latam") return;
-  if (!inds?.length || !vals || !meta) { c.replaceChildren(el("p", { class: "nota", text: "Los datos de América Latina aún no se han generado (scripts/12_bm_latam.py)." })); return; }
-  const T = G.tokens(), PAI = meta.paises, AG = meta.agregados || {};
+  if (!inds0?.length || !vals0 || !meta) { c.replaceChildren(el("p", { class: "nota", text: "Los datos de América Latina aún no se han generado (scripts/12_bm_latam.py)." })); return; }
+  // capa regional (scripts/14): indicadores nacionales del UIS que se suman al selector (copias: no tocar los objetos en caché)
+  const inds = [...inds0, ...(R?.nacional?.indicadores || [])], vals = { ...vals0, ...(R?.nacional?.valores || {}) };
+  const T = G.tokens(), PAI = meta.paises, AG = { ...(meta.agregados || {}), ...(R?.agregados || {}) };
   const IDX = Object.fromEntries(inds.map((x) => [x.id, x])), vis = inds.filter((x) => !x.variante);
   if (!IDX[E.ind] || IDX[E.ind].variante) E.ind = IDX["SE.LPV.PRIM"] ? "SE.LPV.PRIM" : vis[0].id;
   if (!PAI[E.pais]) E.pais = "COL";
@@ -1220,7 +1223,7 @@ async function vistaLatam() {
     const xs = Object.keys(PAI).filter((p) => d[p]).sort((a, b) => (m.mejor === "alto" ? d[b].v - d[a].v : d[a].v - d[b].v));
     return [xs.indexOf(k) + 1, xs.length];
   };
-  cabecera(c, "América Latina", "Educación en los 20 países de América Latina con los datos abiertos del Banco Mundial (Indicadores del Desarrollo Mundial, Índice de Capital Humano y EdStats), junto con PISA y ERCE calculados por el observatorio. Por defecto se usa el último dato de cada país desde 2015 y se muestra su año: los países no reportan todos los años.");
+  cabecera(c, "América Latina", "Educación en los 20 países de América Latina con los datos abiertos del Banco Mundial (Indicadores del Desarrollo Mundial, Índice de Capital Humano y EdStats) y del Instituto de Estadística de la UNESCO (UIS: brechas internas, finalización por encuestas, infraestructura escolar), junto con PISA y ERCE calculados por el observatorio y PISA para el Desarrollo 2017 (BID-CIMA). Por defecto se usa el último dato de cada país desde 2015 y se muestra su año: los países no reportan todos los años.");
   // ---------- panorama del país
   const selP = el("select", { onchange: (ev) => { E.pais = ev.target.value; vistaLatam(); } }, ...porNombre.map((k) => el("option", { value: k, text: PAI[k] })));
   selP.value = E.pais;
@@ -1266,10 +1269,11 @@ async function vistaLatam() {
   c.append(g2);
   const S = vals[m.id] || {};
   if (m.anios.length > 1) {
-    const ser = [[E.pais, nom(E.pais)], ...["LCN", "REG", "OED"].filter((k) => AG[k] && Object.values(S).some((x) => x[k] != null)).map((k) => [k, AG[k]])].slice(0, 3);  // 3 colores de serie
+    const ser = [[E.pais, nom(E.pais)], ...["LCN", "ALC", "REG", "OED"].filter((k) => AG[k] && Object.values(S).some((x) => x[k] != null)).map((k) => [k, AG[k]])].slice(0, 3);  // 3 colores de serie
     const series = ser.map(([k, n], i) => ({ nombre: n, color: T.serie[i], puntos: m.anios.map((a) => ({ x: a, y: S[a]?.[k] ?? null })).filter((p) => p.y != null) })).filter((s) => s.puntos.length);
     if (series.length) {
-      const F = G.figura(g2, { titulo: `${m.nombre}: ${nom(E.pais)} y los agregados`, subtitulo: `Serie anual${series[0].nombre !== nom(E.pais) ? ` · ${nom(E.pais)} no tiene dato en esta serie` : ""} · agregados publicados por el Banco Mundial${m.agregacion ? ` (${m.agregacion})` : ""} o, en ERCE, promedio de los países participantes`, fuente: fuenteTxt });
+      const deUIS = m.id.startsWith("UIS.");
+      const F = G.figura(g2, { titulo: `${m.nombre}: ${nom(E.pais)} y los agregados`, subtitulo: `Serie anual${series[0].nombre !== nom(E.pais) ? ` · ${nom(E.pais)} no tiene dato en esta serie` : ""} · ${deUIS ? "agregado regional publicado por el UIS (agrupación ODS, incluye el Caribe)" : `agregados publicados por el Banco Mundial${m.agregacion ? ` (${m.agregacion})` : ""} o, en ERCE, promedio de los países participantes`}`, fuente: fuenteTxt });
       G.lineas(F, { series, yFmt: (x) => fmtM(m, x) });
     }
   }
@@ -1290,8 +1294,161 @@ async function vistaLatam() {
     G.mapaCalor(F, { filas: porNombre.map((k) => PAI[k]), columnas: colsA.map(String), valores: porNombre.map((k) => colsA.map((a) => S[a]?.[k] ?? null)), fmtV: (x) => fmtM(m, x), tituloFilas: "País", tituloColumnas: "Año" });
     const svgC = F.cuerpo.querySelector("svg"); if (svgC) svgC.style.maxWidth = "720px";  // el gráfico se dibuja a ≤ 640 px: no estirarlo
   }
+  // ---------- capa regional: brechas internas (UIS) y PISA para el Desarrollo 2017 (BID-CIMA)
+  if (R) {
+    const ctx = { E, R, T, PAI, nom, porNombre, vals };
+    seccionBrechasLatam(c, ctx);
+    seccionPisaD(c, ctx);
+  }
   listaNotas(c, "Notas sobre los datos de América Latina", meta.notas);
+  if (R) listaNotas(c, "Notas de la capa regional (UIS y BID-CIMA)", R.notas);
   if (E.bajar) { E.bajar = false; hInd.scrollIntoView({ behavior: "smooth", block: "start" }); }
+}
+
+// Brechas dentro de cada país (latam/regional.json → brechas; UIS, CC BY-SA 3.0 IGO)
+function seccionBrechasLatam(c, { E, R, T, PAI, nom, porNombre }) {
+  const B = R.brechas;
+  if (!B?.series?.length) return;
+  const S = (E.br ||= {}), SI = Object.fromEntries(B.series.map((s) => [s.id, s]));
+  if (!SI[S.serie]) S.serie = SI["CR.3"] ? "CR.3" : B.series[0].id;
+  const s = SI[S.serie], V = B.valores[s.id] || {};
+  if (!s.desagregaciones.includes(S.desag)) S.desag = s.desagregaciones.includes("quintil") ? "quintil" : s.desagregaciones[0];
+  const DZ = B.desagregaciones[S.desag], [ga, gb] = DZ.brecha, nG = (g) => (g === "T" ? "Total" : DZ.grupos[g] || g);
+  const aniosPar = Object.keys(V[ga] || {}).filter((a) => Object.keys(V[ga][a]).some((k) => V[gb]?.[a]?.[k] != null)).map(Number).sort((a, b) => a - b);
+  if (S.anio !== "u" && !aniosPar.includes(+S.anio)) S.anio = "u";
+  const desde = Math.min(2015, (aniosPar.at(-1) ?? 2015) - 5);
+  const anioTxt = S.anio === "u" ? `último dato de cada país desde ${desde}` : String(S.anio);
+  const org = (k, a) => B.textos?.[B.origen?.[s.id]?.[k]?.[a]] || "";
+  const baja = (g, k, a) => !!B.baja_confiabilidad?.[s.id]?.[g]?.[k]?.includes(+a);
+  const fV = (v) => fmtM(s, v), fB = (v) => conSigno(v, (y) => fmtN(y, 1)) + " pp";
+  const parDe = (k) => {  // último año (o el elegido) con los dos grupos de la brecha
+    const cands = S.anio === "u" ? aniosPar.filter((a) => a >= desde) : [+S.anio];
+    for (const a of [...cands].reverse()) { const va = V[ga]?.[a]?.[k], vb = V[gb]?.[a]?.[k]; if (va != null && vb != null) return { a, va, vb }; }
+    return null;
+  };
+  const fuenteTxt = `Fuente: UNESCO-UIS, descarga masiva ODS 4 (nov-2026), serie ${s.id} y sus desagregaciones; licencia CC BY-SA 3.0 IGO (las cifras derivadas se comparten con la misma licencia). Cálculo de las brechas: observatorio.`;
+  const selD = el("select", { onchange: (ev) => { S.desag = ev.target.value; S.anio = "u"; vistaLatam(); } }, ...s.desagregaciones.map((k) => el("option", { value: k, text: B.desagregaciones[k].nombre })));
+  selD.value = S.desag;
+  const selA = el("select", { onchange: (ev) => { S.anio = ev.target.value === "u" ? "u" : +ev.target.value; vistaLatam(); } },
+    el("option", { value: "u", text: "Último dato de cada país" }), ...[...aniosPar].reverse().map((a) => el("option", { value: a, text: a })));
+  selA.value = String(S.anio);
+  c.append(el("h4", { class: "sec", text: "Brechas dentro de cada país" }),
+    el("p", { class: "nota", text: "Diferencias entre grupos de un mismo país (quintil de riqueza, zona, sexo, nivel socioeconómico, lengua, origen migrante, discapacidad) en las series del UIS: competencia mínima (ODS 4.1.1), finalización (4.1.2), fuera de la escuela y otras. Las de encuestas de hogares pueden venir de una encuesta distinta cada año: el tooltip y la tabla muestran el año y la fuente de cada dato. Toque una barra para elegir el país." }),
+    el("div", { class: "filtros caja" },
+      el("label", {}, "Serie ", selectorIndicadores(B.series, S.serie, (v) => { S.serie = v; S.anio = "u"; vistaLatam(); })),
+      el("label", {}, "Grupos ", selD), el("label", {}, "Año ", selA)));
+  const g = el("div", { class: "grid2" });
+  c.append(g);
+  // (1) brecha por país, con el país elegido resaltado
+  const filas = porNombre.map((k) => {
+    const p = parDe(k);
+    if (!p) return null;
+    const f = org(k, p.a), bj = baja(ga, k, p.a) || baja(gb, k, p.a);
+    return { id: k, nombre: PAI[k], valor: p.va - p.vb, destacado: k === E.pais, a: p.a, va: p.va, vb: p.vb, f, bj,
+      nota: `${p.a} · ${nG(ga)}: ${fV(p.va)} · ${nG(gb)}: ${fV(p.vb)}${f ? ` · ${f}` : ""}${bj ? " · baja confiabilidad (25–49 observaciones)" : ""}` };
+  }).filter(Boolean).sort((a, b) => b.valor - a.valor);
+  const sinPais = !filas.some((x) => x.id === E.pais);
+  let F = G.figura(g, { titulo: `Brecha ${DZ.brecha_texto} · ${s.nombre}`,
+    subtitulo: `Puntos porcentuales (pp) · ${anioTxt} · ${filas.length} de 20 países con los dos grupos el mismo año · positivo = valor más alto en «${nG(ga)}»${s.mejor === "bajo" ? " (en esta serie, menos es mejor)" : ""} · resaltado: ${nom(E.pais)}${sinPais ? " (sin dato)" : ""} · año y fuente de cada país en el tooltip y en la tabla`, fuente: fuenteTxt });
+  if (filas.length) {
+    G.barras(F, { datos: filas, divergente: true, fmtV: fB, alFila: 18, anchoEtq: 150, onClick: (x) => { E.pais = x.id; vistaLatam(); } });
+    F.vistaTabla.replaceChildren(G.tabla([{ nombre: "País" }, { nombre: "Brecha (pp)", num: true }, { nombre: "Año" }, { nombre: nG(ga), num: true }, { nombre: nG(gb), num: true }, { nombre: "Fuente del dato" }],
+      filas.map((x) => [x.nombre, fB(x.valor), x.a, fV(x.va), fV(x.vb), (x.f || "—") + (x.bj ? " (baja confiabilidad)" : "")])));
+  } else F.cuerpo.append(el("p", { class: "nota", text: "Ningún país tiene los dos grupos en el periodo elegido." }));
+  // (2) el país elegido con todos sus grupos
+  const grupos = ["T", ...Object.keys(DZ.grupos)];
+  const p0 = parDe(E.pais);
+  const anioP = p0?.a ?? (S.anio !== "u" ? +S.anio : Math.max(-Infinity, ...grupos.slice(1).flatMap((gr) => Object.keys(V[gr] || {}).filter((a) => V[gr][a][E.pais] != null).map(Number))));
+  const datosP = isFinite(anioP) ? grupos.filter((gr) => V[gr]?.[anioP]?.[E.pais] != null)
+    .map((gr) => ({ nombre: nG(gr), valor: V[gr][anioP][E.pais], destacado: gr === ga || gr === gb, nota: `${anioP}${baja(gr, E.pais, anioP) ? " · baja confiabilidad (25–49 observaciones)" : ""}` })) : [];
+  const fP = isFinite(anioP) ? org(E.pais, anioP) : "";
+  F = G.figura(g, { titulo: `${nom(E.pais)}: ${s.nombre.toLowerCase()} por ${DZ.nombre.toLowerCase()}${isFinite(anioP) ? ` · ${anioP}` : ""}`,
+    subtitulo: datosP.length ? `${s.unidad} · todos los grupos publicados para ese año; resaltados, los dos de la brecha${fP ? ` · fuente del dato: ${fP}` : ""} · el UIS no publica el tamaño de muestra` : `${nom(E.pais)} no tiene datos de esta serie por ${DZ.nombre.toLowerCase()}; elija otro país en el gráfico de la izquierda o en el selector de arriba.`,
+    fuente: fuenteTxt });
+  if (datosP.length) {
+    G.barras(F, { datos: datosP, fmtV: fV, alFila: 22, anchoEtq: 170 });
+    F.vistaTabla.replaceChildren(G.tabla([{ nombre: "Grupo" }, { nombre: s.unidad.startsWith("%") ? "%" : "Valor", num: true }, { nombre: "Año" }, { nombre: "Fuente del dato" }],
+      datosP.map((x) => [x.nombre, fV(x.valor), x.nota, fP || "—"])));
+  }
+  // (3) evolución en el país elegido: los dos grupos de la brecha y el total (3 colores de serie)
+  const trio = [[ga, T.serie[0]], ["T", T.serie[1]], [gb, T.serie[2]]].filter(([gr]) => V[gr]);
+  const aniosP = [...new Set(trio.flatMap(([gr]) => Object.keys(V[gr]).filter((a) => V[gr][a][E.pais] != null).map(Number)))].sort((a, b) => a - b);
+  if (aniosP.length > 1) {
+    F = G.figura(g, { titulo: `${nom(E.pais)}: evolución por ${DZ.nombre.toLowerCase()} · ${s.nombre}`,
+      subtitulo: `${s.unidad} · ${aniosP[0]}–${aniosP.at(-1)}, ${aniosP.length} años con dato${S.desag === "quintil" ? " · quintil 1 = 20 % más pobre, quintil 5 = 20 % más rico" : ""} · cada año puede venir de una encuesta o prueba distinta (ver la tabla): los saltos pueden reflejar cambios de fuente`, fuente: fuenteTxt });
+    G.lineas(F, { series: trio.map(([gr, col]) => ({ nombre: nG(gr).replace(/ \(.*\)$/, ""), color: col, puntos: aniosP.map((a) => ({ x: a, y: V[gr][a]?.[E.pais] ?? null })).filter((p) => p.y != null) })), yFmt: fV, yCero: true });
+    F.vistaTabla.replaceChildren(G.tabla([{ nombre: "Año" }, ...trio.map(([gr]) => ({ nombre: nG(gr), num: true })), { nombre: "Fuente del dato" }],
+      aniosP.map((a) => [a, ...trio.map(([gr]) => fV(V[gr][a]?.[E.pais] ?? null)), org(E.pais, a) || "—"])));
+  }
+  c.append(el("p", { class: "nota", text: `${s.nombre}: ${s.descripcion}` }));
+}
+
+// PISA para el Desarrollo 2017 (latam/regional.json → pisad; BID-CIMA, CC BY 4.0) y PISA de los mismos países (latam/valores.json)
+function seccionPisaD(c, { E, R, PAI, nom, vals }) {
+  const P = R.pisad;
+  if (!P?.medias?.length) return;
+  const S = (E.pd ||= {});
+  if (!P.areas[S.area]) S.area = "MAT";
+  if (!P.desagregaciones[S.desag]) S.desag = "quintil";
+  const A = S.area, nA = P.areas[A].toLowerCase(), D = P.desagregaciones[S.desag], [ga, gb] = D.brecha;
+  const nP = (k) => PAI[k] || P.agregados?.[k] || k, nG = (g) => P.grupos[g] || g;
+  const med = {}, bajo = {};
+  P.medias.forEach(([k, a, g, m, ee]) => (((med[k] ||= {})[a] ||= {})[g] = { m, ee }));
+  P.bajo_nivel2.forEach(([k, a, g, p, ee]) => (((bajo[k] ||= {})[a] ||= {})[g] = { p, ee }));
+  const enPD = P.paises.includes(E.pais), claves = [...P.paises, ...Object.keys(P.agregados || {})];
+  const dest = (k) => enPD && (k === E.pais || !!P.agregados?.[k]);
+  const fuenteTxt = `Fuente: ${P.fuente}; licencia CC BY 4.0. Validado contra la OCDE (matemáticas: Guatemala 334, Honduras 343, Paraguay 326, Ecuador 377).`;
+  const ee = (x) => (x?.ee != null ? `error estándar ${fmtN(x.ee, 1)}` : "");
+  const selAr = el("select", { onchange: (ev) => { S.area = ev.target.value; vistaLatam(); } }, ...Object.entries(P.areas).map(([k, n]) => el("option", { value: k, text: n })));
+  selAr.value = A;
+  const selG = el("select", { onchange: (ev) => { S.desag = ev.target.value; vistaLatam(); } }, ...Object.entries(P.desagregaciones).map(([k, x]) => el("option", { value: k, text: x.nombre })));
+  selG.value = S.desag;
+  c.append(el("h4", { class: "sec", text: `PISA para el Desarrollo ${P.ciclo}` }),
+    el("p", { class: "nota", text: `Ecuador, Guatemala, Honduras y Paraguay aplicaron en ${P.ciclo} la versión de PISA para países de ingreso medio (estudiantes de 15 años en 7.º grado o más), en la escala de PISA. Panamá solo participó en el componente fuera de la escuela, que no es comparable y no se incluye.` }),
+    el("div", { class: "filtros caja" }, el("label", {}, "Área ", selAr), el("label", {}, "Grupos ", selG)));
+  const g = el("div", { class: "grid2" });
+  c.append(g);
+  const resaltado = enPD ? `resaltados: ${nom(E.pais)} y el promedio simple de los cuatro países` : `${nom(E.pais)} no participó en PISA-D`;
+  // (1) medias y (2) % bajo el nivel 2
+  const fil1 = claves.filter((k) => med[k]?.[A]?.T).map((k) => ({ id: k, nombre: nP(k), valor: med[k][A].T.m, destacado: dest(k), nota: [ee(med[k][A].T), bajo[k]?.[A]?.T ? `bajo el nivel 2: ${fmtN(bajo[k][A].T.p, 1)} %` : ""].filter(Boolean).join(" · ") }))
+    .sort((a, b) => b.valor - a.valor);
+  let F = G.figura(g, { titulo: `Puntaje medio en ${nA} · PISA-D ${P.ciclo}`, subtitulo: `Escala PISA (media OCDE ≈ 500) · ${P.paises.length} países · ${resaltado} · CIMA no publica el n de estudiantes`, fuente: fuenteTxt });
+  G.barras(F, { datos: fil1, fmtV: (x) => fmtN(x, 0), anchoEtq: 190, onClick: (x) => { if (PAI[x.id]) { E.pais = x.id; vistaLatam(); } } });
+  F.vistaTabla.replaceChildren(G.tabla([{ nombre: "País" }, { nombre: "Puntaje", num: true }, { nombre: "Error estándar", num: true }, { nombre: "% bajo el nivel 2", num: true }],
+    fil1.map((x) => [x.nombre, fmtN(x.valor, 1), fmtN(med[x.id][A].T.ee, 1), fmtN(bajo[x.id]?.[A]?.T?.p, 1)])));
+  const fil2 = claves.filter((k) => bajo[k]?.[A]?.T).map((k) => ({ id: k, nombre: nP(k), valor: bajo[k][A].T.p, destacado: dest(k), nota: ee(bajo[k][A].T) })).sort((a, b) => b.valor - a.valor);
+  F = G.figura(g, { titulo: `Bajo el nivel 2 en ${nA} · PISA-D ${P.ciclo}`, subtitulo: `% de estudiantes que no alcanzan el nivel mínimo de competencia de PISA (ODS 4.1.1) · ${resaltado}`, fuente: fuenteTxt });
+  G.barras(F, { datos: fil2, fmtV: (x) => fmtN(x, 1) + " %", anchoEtq: 190, onClick: (x) => { if (PAI[x.id]) { E.pais = x.id; vistaLatam(); } } });
+  F.vistaTabla.replaceChildren(G.tabla([{ nombre: "País" }, { nombre: "% bajo el nivel 2", num: true }, { nombre: "Error estándar", num: true }], fil2.map((x) => [x.nombre, fmtN(x.valor, 1), fmtN(bajo[x.id][A].T.ee, 1)])));
+  // (3) brecha por grupo y (4) todos los grupos de cada país
+  const fil3 = P.paises.filter((k) => med[k]?.[A]?.[ga] && med[k]?.[A]?.[gb]).map((k) => {
+    const a = med[k][A][ga], b = med[k][A][gb];
+    return { id: k, nombre: nP(k), valor: a.m - b.m, destacado: k === E.pais, nota: `${nG(ga)}: ${fmtN(a.m)} · ${nG(gb)}: ${fmtN(b.m)}`, a, b };
+  }).sort((x, y) => y.valor - x.valor);
+  if (fil3.length) {
+    F = G.figura(g, { titulo: `Brecha ${D.brecha_texto} · ${nA} · PISA-D ${P.ciclo}`, subtitulo: `Puntos de la escala PISA · positivo = puntaje más alto en «${nG(ga)}» · ${fil3.length} países${enPD ? ` · resaltado: ${nom(E.pais)}` : ""}`, fuente: fuenteTxt });
+    G.barras(F, { datos: fil3, divergente: true, fmtV: (x) => conSigno(x, (y) => fmtN(y)) + " pts", anchoEtq: 150, onClick: (x) => { E.pais = x.id; vistaLatam(); } });
+    F.vistaTabla.replaceChildren(G.tabla([{ nombre: "País" }, { nombre: "Brecha (puntos)", num: true }, { nombre: nG(ga), num: true }, { nombre: nG(gb), num: true }, { nombre: `% bajo el nivel 2 · ${nG(ga)}`, num: true }, { nombre: `% bajo el nivel 2 · ${nG(gb)}`, num: true }],
+      fil3.map((x) => [x.nombre, conSigno(x.valor, (y) => fmtN(y, 1)), fmtN(x.a.m, 1), fmtN(x.b.m, 1), fmtN(bajo[x.id]?.[A]?.[ga]?.p, 1), fmtN(bajo[x.id]?.[A]?.[gb]?.p, 1)])));
+  }
+  const gruposD = Object.keys(P.grupos).filter((gr) => gr !== "T" && P.paises.some((k) => med[k]?.[A]?.[gr]) && (S.desag === "quintil" ? /^Q/.test(gr) : D.brecha.includes(gr)));
+  if (gruposD.length > 1) {
+    F = G.figura(g, { titulo: `Puntaje en ${nA} por ${D.nombre.toLowerCase()} · PISA-D ${P.ciclo}`, subtitulo: "Cada celda es un país y un grupo; pase el cursor para ver el puntaje · se rotulan el mínimo y el máximo", fuente: fuenteTxt });
+    const qn = S.desag === "quintil";  // columnas cortas (Q1…Q5) para que quepan en móvil
+    G.mapaCalor(F, { filas: P.paises.map(nP), columnas: gruposD.map((gr) => (qn ? gr : nG(gr))), valores: P.paises.map((k) => gruposD.map((gr) => med[k]?.[A]?.[gr]?.m ?? null)), fmtV: (x) => fmtN(x, 0), tituloFilas: "País", tituloColumnas: qn ? "Quintil socioeconómico (Q1 = más bajo)" : D.nombre });
+    const svgC = F.cuerpo.querySelector("svg"); if (svgC) svgC.style.maxWidth = "720px";
+  }
+  // (5) PISA-D 2017 junto a PISA de los mismos países (y Panamá), con la advertencia de comparabilidad
+  const filasC = [...P.paises, ...(PAI.PAN ? ["PAN"] : [])];
+  const pv = vals[`pisa_${A.toLowerCase()}`] || {};
+  const ciclosC = [...new Set([P.ciclo, ...Object.keys(pv).map(Number).filter((a) => filasC.some((k) => pv[a]?.[k] != null))])].sort((a, b) => a - b);
+  const valorC = (k, a) => (a === P.ciclo ? med[k]?.[A]?.T?.m ?? null : pv[a]?.[k] ?? null);
+  F = G.figura(g, { titulo: `PISA-D ${P.ciclo} y PISA de los mismos países · ${nA}`,
+    subtitulo: `Puntaje medio por ciclo (escala PISA) · gris = no participó · la misma escala no garantiza comparabilidad plena: PISA-D fue en papel y con ítems más fáciles, PISA 2022–2025 en computador, y la cobertura de los jóvenes de 15 años en 7.º grado o más cambia entre ciclos · Panamá: PISA, sin PISA-D escolar`,
+    fuente: `Fuente: PISA-D ${P.ciclo}: ${P.fuente} (CC BY 4.0). PISA: OCDE, cálculo del observatorio (latam/valores.json).` });
+  G.mapaCalor(F, { filas: filasC.map(nP), columnas: ciclosC.map(String), valores: filasC.map((k) => ciclosC.map((a) => valorC(k, a))), fmtV: (x) => fmtN(x, 0), tituloFilas: "País", tituloColumnas: `Ciclo (${P.ciclo} = PISA-D; los demás, PISA)` });
+  const svgC = F.cuerpo.querySelector("svg"); if (svgC) svgC.style.maxWidth = "720px";
+  listaNotas(c, "Notas de PISA para el Desarrollo", P.notas);
 }
 
 async function vistaPaises() {
@@ -1418,11 +1575,11 @@ function vistaDatos() {
   [
     "Colombia: ICFES, MEN, DANE, DNP, ICBF, MinTIC y Unidad para las Víctimas, datos abiertos (datos.gov.co y publicaciones oficiales).",
     "PISA: OCDE, cálculos propios con los microdatos públicos. Indicadores por país: Banco Mundial y UNESCO-UIS (CC BY 4.0). Mapa mundial: Natural Earth (dominio público).",
-    "América Latina: Banco Mundial, Indicadores del Desarrollo Mundial, Índice de Capital Humano y EdStats (CC BY 4.0), con la fuente original de cada serie (casi siempre el Instituto de Estadística de la UNESCO); PISA y ERCE, cálculos propios.",
+    "América Latina: Banco Mundial, Indicadores del Desarrollo Mundial, Índice de Capital Humano y EdStats (CC BY 4.0), con la fuente original de cada serie (casi siempre el Instituto de Estadística de la UNESCO); PISA y ERCE, cálculos propios. Brechas e indicadores del UIS (descarga masiva ODS 4): CC BY-SA 3.0 IGO, las cifras derivadas se comparten con la misma licencia. PISA para el Desarrollo 2017: BID-CIMA (CC BY 4.0).",
     "Regiones del mundo: Global Data Lab (IDH subnacional v10.2) y polígonos de la capa del PNUD en GeoHub, de uso no comercial citando la fuente; base regional de educación de la OCDE.",
     "Saber 3.º, 5.º y 9.º: informes nacionales del ICFES (uso académico citando la fuente, sin fines de lucro). ERCE y TERCE: UNESCO-OREALC/LLECE, bases de datos públicas.",
     "Chile: Mineduc, Agencia de Calidad de la Educación, DEMRE, JUNAEB, INE y Ministerio de Desarrollo Social; comunas de geoBoundaries (CC BY 4.0). Brasil: INEP e IBGE. Francia: DEPP-MENJ e INSEE (Licence Ouverte 2.0).",
-    "Argentina: Secretaría de Educación (Aprender, Relevamiento Anual), INDEC; provincias de Natural Earth. México: INEE y SEP (PLANEA), CONEVAL, INEGI. Perú: UMC-Minedu (ENLA/ECE), INEI; regiones de geoBoundaries (CC BY 3.0 IGO). Algunos archivos oficiales se tomaron de copias íntegras del Internet Archive porque los sitios originales ya no están disponibles.",
+    "Argentina: Secretaría de Educación (Aprender, Relevamiento Anual), INDEC; provincias de Natural Earth. México: INEE y SEP (PLANEA), CONEVAL, INEGI. Perú: UMC-Minedu (ENLA/ECE), INEI; regiones de geoBoundaries (CC BY 3.0 IGO). Paraguay: MEC-INEE (SNEPE) y MEC (CC BY 4.0), INE (Licencia de Uso de la Información Pública del Estado Paraguayo). República Dominicana: MINERD y ONE en datos.gob.do (ODbL 1.0: las cifras derivadas se comparten con la misma licencia), INABIE (PDDL), SIUBEN (registro social, con atribución), límites de la ONE vía OCHA (CC BY-IGO). Algunos archivos oficiales se tomaron de copias íntegras del Internet Archive porque los sitios originales ya no están disponibles.",
     "Las cifras de las pruebas de América Latina se contrastaron con el Explorador del Instituto de Evidencia Educativa (evidenciaeducativa.org); los valores publicados aquí son cálculos propios desde las fuentes oficiales.",
     "Estados Unidos no se publica en este sitio: la licencia del Stanford Education Data Archive (SEDA) exige permiso previo.",
     "Sitio sin fines comerciales, para investigación y consulta pública.",
