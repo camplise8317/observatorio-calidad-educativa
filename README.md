@@ -8,7 +8,10 @@ internacionales: **https://camplise8317.github.io/observatorio-calidad-educativa
   relaciones y análisis espacial.
 - **Mundo**: PISA 2000–2025 (2015–2025 calculado con los microdatos públicos de la OCDE), indicadores del Banco Mundial
   y la UNESCO, e IDH subnacional de 1.824 regiones.
-- **Otros países**: Chile (comunas), Brasil (municipios) y Francia (départements), con las mismas métricas de equidad.
+- **Otros países**: Argentina (provincias), Brasil (municipios), Chile (comunas), México (estados), Perú (regiones) y
+  Francia (départements), con las mismas métricas de equidad.
+- **Evaluaciones regionales y nacionales**: ERCE/TERCE (UNESCO-LLECE), Saber 3.º, 5.º y 9.º, Aprender, Saeb, Simce,
+  PLANEA y ENLA, recalculadas desde las fuentes oficiales.
 
 ## Fuentes y licencias
 
@@ -18,6 +21,10 @@ internacionales: **https://camplise8317.github.io/observatorio-calidad-educativa
   **uso no comercial, citando la fuente**. Base regional de educación de la OCDE.
 - Chile: Mineduc, Agencia de Calidad de la Educación, DEMRE, JUNAEB, INE, Ministerio de Desarrollo Social;
   geoBoundaries (CC BY 4.0). Brasil: INEP, IBGE. Francia: DEPP-MENJ, INSEE (Licence Ouverte 2.0).
+- Saber 3.º, 5.º y 9.º: informes del ICFES (uso académico, sin fines de lucro). ERCE: UNESCO-OREALC/LLECE. Argentina:
+  Secretaría de Educación e INDEC. México: INEE, SEP, CONEVAL, INEGI. Perú: UMC-Minedu, INEI; geoBoundaries (CC BY 3.0 IGO).
+- Las cifras de América Latina se contrastaron con el Explorador del Instituto de Evidencia Educativa; lo publicado aquí
+  son cálculos propios desde las fuentes oficiales.
 - Estados Unidos no se publica: la licencia del Stanford Education Data Archive (SEDA) exige permiso previo.
 
 Las pruebas nacionales de otros países no son comparables con Saber 11; entre países solo se comparan PISA y las

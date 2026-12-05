@@ -632,6 +632,52 @@ function vistaNacional() {
     Object.values(MUN).sort((a, b) => a.depto.localeCompare(b.depto, "es") || a.nombre.localeCompare(b.nombre, "es")).map((m) => [nomMun(m.cod), ...aniosM.map((a) => fmtN(valor("men_cobertura_neta_media", a, m.cod), 1))])));
   F = G.figura(g, { titulo: `Saber 11 por departamento · ${ud} (ordenado)`, subtitulo: "Puntaje global promedio, calendario A, todos los sectores", fuente: FUENTE_NAC, ancho: "ancho" });
   G.barras(F, { datos: depUlt.map((r) => ({ nombre: r[2], valor: r[3] })), anchoEtq: 190 });
+  seccionSaber359(c);
+}
+// Saber 3.º, 5.º y 9.º (paquete saber359.json, script 42): se agrega al final del panorama cuando está disponible
+let _tokNac = 0;
+const GRUPOS359 = { todos: "Todos", oficial: "Oficial", no_oficial: "No oficial", urbano: "Urbano", rural: "Rural", mujer: "Mujeres", hombre: "Hombres", nse_1: "NSE 1 (más bajo)", nse_2: "NSE 2", nse_3: "NSE 3", nse_4: "NSE 4 (más alto)" };
+async function seccionSaber359(c) {
+  const tok = ++_tokNac, S = await cargar("saber359.json");
+  if (tok !== _tokNac || estado.vista !== "nacional" || !S?.nacional?.length) return;
+  const T = G.tokens(), Q = (estado.s359 ||= {});
+  const anios = [...new Set(S.nacional.map((r) => r[0]))].sort((a, b) => a - b);
+  if (!anios.includes(Q.anio)) Q.anio = anios.at(-1);
+  const grados = [...new Set(S.nacional.filter((r) => r[0] === Q.anio).map((r) => r[1]))];
+  if (!grados.includes(Q.grado)) Q.grado = grados[0];
+  const areas = [...new Set(S.nacional.filter((r) => r[0] === Q.anio && r[1] === Q.grado).map((r) => r[2]))];
+  if (!areas.includes(Q.area)) Q.area = areas.includes("MAT") ? "MAT" : areas[0];
+  const nomA = (a) => S.areas?.[a] || a;
+  const rer = () => { const sc = $("#s359"); if (sc) sc.remove(); seccionSaber359(c); };
+  const sec = el("section", { id: "s359" });
+  c.append(sec);
+  sec.append(el("h4", { class: "sec", text: "Saber 3.º, 5.º y 9.º (ICFES)" }),
+    el("p", { class: "nota", text: "Resultados de primaria y secundaria básica. Su escala no es la de Saber 11: compare dentro del mismo grado, área y año." }),
+    el("div", { class: "filtros caja" },
+      el("label", {}, "Año ", (() => { const x = el("select", { onchange: (ev) => { Q.anio = +ev.target.value; rer(); } }, ...[...anios].reverse().map((a) => el("option", { value: a, text: a }))); x.value = Q.anio; return x; })()),
+      el("label", {}, "Grado ", (() => { const x = el("select", { onchange: (ev) => { Q.grado = ev.target.value; rer(); } }, ...grados.map((g2) => el("option", { value: g2, text: `${g2}.º` }))); x.value = Q.grado; return x; })()),
+      el("label", {}, "Área ", (() => { const x = el("select", { onchange: (ev) => { Q.area = ev.target.value; rer(); } }, ...areas.map((a) => el("option", { value: a, text: nomA(a) }))); x.value = Q.area; return x; })())));
+  const g = el("div", { class: "grid2" });
+  sec.append(g);
+  const fuente = S.fuente || "Fuente: ICFES, Saber 3.º, 5.º y 9.º.";
+  const sel = (r) => r[0] === Q.anio && r[1] === Q.grado && r[2] === Q.area;
+  const niv = (S.niveles || []).filter((r) => sel(r) && r[3] === "todos").sort((a, b) => a[4] - b[4]);
+  if (niv.length) {
+    const F = G.figura(g, { titulo: `Niveles de desempeño · ${Q.grado}.º grado, ${nomA(Q.area).toLowerCase()} · ${Q.anio}`, subtitulo: "% de estudiantes en cada nivel (1 = más bajo)", fuente });
+    G.barras(F, { datos: niv.map((r) => ({ nombre: `Nivel ${r[4]}`, valor: r[5] })), fmtV: (x) => fmtCorte(x) + " %", anchoEtq: 90 });
+  }
+  const grp = S.nacional.filter((r) => sel(r)).map(([, , , gr, m, ee, n]) => ({ nombre: GRUPOS359[gr] || gr, valor: m, destacado: gr === "todos", nota: `${n != null ? fmtN(n) + " estudiantes" : ""}${ee != null ? ` · error estándar ${fmtN(ee, 1)}` : ""}` }));
+  if (grp.length) {
+    const F = G.figura(g, { titulo: `Puntaje promedio por grupo · ${Q.grado}.º grado, ${nomA(Q.area).toLowerCase()} · ${Q.anio}`, subtitulo: "Escala de Saber 3.º, 5.º y 9.º · NSE = nivel socioeconómico del ICFES", fuente });
+    G.barras(F, { datos: grp, fmtV: (x) => fmtCorte(x), anchoEtq: 130 });
+  }
+  if (anios.length > 1) {
+    const F = G.figura(g, { titulo: `Puntaje nacional por grado · ${nomA(Q.area).toLowerCase()}`, subtitulo: "Todos los estudiantes evaluados", fuente });
+    const series = [...new Set(S.nacional.filter((r) => r[2] === Q.area && r[3] === "todos").map((r) => r[1]))].slice(0, 3)
+      .map((gr, i) => ({ nombre: `${gr}.º`, color: T.serie[i], puntos: S.nacional.filter((r) => r[1] === gr && r[2] === Q.area && r[3] === "todos").map((r) => ({ x: r[0], y: r[4] })).sort((a, b) => a.x - b.x) }));
+    G.lineas(F, { series, xFmt: (x) => String(x), yFmt: (x) => fmtN(x) });
+  }
+  listaNotas(sec, "Notas de Saber 3.º, 5.º y 9.º", S.notas);
 }
 
 // ============================================================ BRECHAS
@@ -856,7 +902,7 @@ function vistaInvestigar() {
 // ============================================================ MUNDO Y OTROS PAÍSES (capa internacional; docs/paises/CONTRATO.md)
 const _json = {};
 const cargar = (ruta) => (_json[ruta] ||= fetch(`datos/${ruta}`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
-const PAISES_ESPEJO = [["chl", "Chile"], ["bra", "Brasil"], ["fra", "Francia"], ["usa", "Estados Unidos"]];
+const PAISES_ESPEJO = [["arg", "Argentina"], ["bra", "Brasil"], ["chl", "Chile"], ["mex", "México"], ["per", "Perú"], ["fra", "Francia"], ["usa", "Estados Unidos"]];
 const METRICAS = {
   brecha_ses_de: ["Brecha socioeconómica", "Diferencia de puntaje entre el quintil socioeconómico más alto y el más bajo, en desviaciones estándar", (v) => fmtN(v, 2) + " DE"],
   r_pobreza_puntaje: ["Pobreza territorial y resultados", "Correlación, entre unidades territoriales, de la pobreza con el puntaje medio", (v) => fmtN(v, 2)],
@@ -938,10 +984,10 @@ function listaNotas(cont, titulo2, items) {
 async function vistaMundo() {
   const c = $("#c-mundo"), E = estado.mundo;
   if (!c.childElementCount) c.replaceChildren(el("p", { class: "cargando", text: "Cargando datos internacionales…" }));
-  const [geo, inds, vals, pisa, paises, rGeo, rInds, rVals, rMeta, compCol, ...metas] = await Promise.all([
+  const [geo, inds, vals, pisa, paises, rGeo, rInds, rVals, rMeta, compCol, erce, ...metas] = await Promise.all([
     cargar("mundo/geo.json"), cargar("mundo/indicadores.json"), cargar("mundo/valores.json"), cargar("mundo/pisa.json"), cargar("mundo/paises.json"),
     cargar("regiones/geo.json"), cargar("regiones/indicadores.json"), cargar("regiones/valores.json"), cargar("regiones/meta.json"),
-    cargar("colombia_comparables.json"), ...PAISES_ESPEJO.map(([k]) => cargar(`paises/${k}/meta.json`))]);
+    cargar("colombia_comparables.json"), cargar("mundo/erce.json"), ...PAISES_ESPEJO.map(([k]) => cargar(`paises/${k}/meta.json`))]);
   if (estado.vista !== "mundo") return;
   const T = G.tokens(), PA = paises || {};
   const ALIAS = { XKO: "XKX", KSV: "XKX" };  // Kosovo: GDL usa XKO; la capa mundial, XKX
@@ -1005,9 +1051,85 @@ async function vistaMundo() {
     selA.value = ar;
     Fr.fig.querySelector(".fig-cab > div").append(el("label", { class: "nota" }, "Área ", selA));
     G.barras(Fr, { datos: rank.sort((a, b) => b.valor - a.valor), fmtV: (v) => fmtN(v), alFila: 15, anchoEtq: 170 });
+    // por sexo y clima escolar (2022–2025)
+    const g3 = el("div", { class: "grid2", style: "margin-top:14px" });
+    c.append(g3);
+    const sx = pisa.por_sexo || [], cs = d3.max(sx, (r) => r[1]);
+    if (cs) {
+      const v = {}; sx.filter((r) => r[1] === cs && r[2] === ar).forEach(([iso, , , s2, m]) => ((v[iso] ||= {})[s2] = m));
+      const datos = Object.keys(v).filter((k) => (PA[k]?.lac || k === "COL" || k === E.comp) && v[k].F != null && v[k].M != null)
+        .map((k) => ({ nombre: nomP(k), valor: v[k].F - v[k].M, destacado: k === "COL", nota: `mujeres ${fmtN(v[k].F)} · hombres ${fmtN(v[k].M)}` }));
+      const oc = Object.keys(v).filter((k) => PA[k]?.ocde && v[k].F != null && v[k].M != null);
+      if (oc.length) datos.push({ nombre: "Promedio OCDE", valor: d3.mean(oc, (k) => v[k].F - v[k].M), destacado: true, nota: `media simple de ${oc.length} países miembros` });
+      if (datos.length) {
+        const F = G.figura(g3, { titulo: `Brecha por sexo en ${AREAS[ar].toLowerCase()} · PISA ${cs}`, subtitulo: "Puntos de las mujeres menos los de los hombres · América Latina, el país elegido y el promedio OCDE · positivo = ventaja de las mujeres", fuente: pisa.fuente || "Fuente: OCDE, PISA." });
+        G.barras(F, { datos: datos.sort((a, b) => b.valor - a.valor), divergente: true, fmtV: (x) => conSigno(x, (y) => fmtN(y)), anchoEtq: 150 });
+      }
+    }
+    const ctx = pisa.contexto || [], cc = d3.max(ctx, (r) => r[1]);
+    if (cc) {
+      const ids = [...new Set(ctx.filter((r) => r[1] === cc).map((r) => r[2]))];
+      if (!ids.includes(E.ctx)) E.ctx = ids[0];
+      const nom = (id) => pisa.contexto_nombres?.[id] || id;
+      const filas = ctx.filter((r) => r[1] === cc && r[2] === E.ctx && (PA[r[0]]?.lac || r[0] === "COL" || r[0] === E.comp || r[0] === "OCDE" || r[0] === "LAC"))
+        .map(([iso, , , pct, ee]) => ({ nombre: iso === "OCDE" ? "Promedio OCDE" : iso === "LAC" ? "Promedio América Latina" : nomP(iso), valor: pct, destacado: iso === "COL" || iso === "OCDE" || iso === "LAC", nota: ee != null ? `error estándar ${fmtN(ee, 1)}` : "" }));
+      if (filas.length) {
+        const F = G.figura(g3, { titulo: `Clima escolar · PISA ${cc}`, subtitulo: `% de estudiantes de 15 años: ${nom(E.ctx).toLowerCase()}`, fuente: pisa.fuente || "Fuente: OCDE, PISA." });
+        const selC = el("select", { onchange: (ev) => { E.ctx = ev.target.value; vistaMundo(); } }, ...ids.map((id) => el("option", { value: id, text: nom(id) })));
+        selC.value = E.ctx;
+        F.fig.querySelector(".fig-cab > div").append(el("label", { class: "nota" }, "Pregunta ", selC));
+        G.barras(F, { datos: filas.sort((a, b) => b.valor - a.valor), fmtV: (x) => fmtN(x) + " %", anchoEtq: 150 });
+      }
+    }
     if (pisa.advertencias && Object.keys(pisa.advertencias).length) listaNotas(c, "Advertencias de PISA", Object.entries(pisa.advertencias).map(([k, t]) => `${nomP(k)}: ${t}`));
     listaNotas(c, "Notas metodológicas de PISA", pisa.notas);
   } else c.append(el("p", { class: "nota", text: "Los datos de PISA aún no se han generado (scripts/10_mundo_pisa.py)." }));
+  // ---------- ERCE (UNESCO-LLECE): primaria en América Latina
+  if (erce?.medias?.length) {
+    const EE = (E.erce ||= {});
+    const grados = erce.grados || [...new Set(erce.medias.map((r) => r[2]))];
+    if (!grados.includes(EE.grado)) EE.grado = grados.at(-1);
+    const areasG = [...new Set(erce.medias.filter((r) => r[2] === EE.grado).map((r) => r[3]))];
+    if (!areasG.includes(EE.area)) EE.area = areasG.includes("MAT") ? "MAT" : areasG[0];
+    const ciclosE = [...new Set(erce.medias.map((r) => r[1]))].sort((a, b) => a - b);
+    if (!ciclosE.includes(EE.ciclo)) EE.ciclo = ciclosE.at(-1);
+    const nomA = (a) => erce.areas?.[a] || AREAS[a] || a;
+    const sel = (r) => r[1] === EE.ciclo && r[2] === EE.grado && r[3] === EE.area;
+    c.append(el("h4", { class: "sec", text: "ERCE · primaria en América Latina (UNESCO-LLECE)" }),
+      el("p", { class: "nota", text: "Estudio regional en 3.º y 6.º grado de primaria. Su escala no es la de PISA ni la de Saber: compare solo dentro de ERCE, mismo grado, área y año." }),
+      el("div", { class: "filtros caja" },
+        el("label", {}, "Grado ", (() => { const x = el("select", { onchange: (ev) => { EE.grado = ev.target.value; vistaMundo(); } }, ...grados.map((gr) => el("option", { value: gr, text: `${gr}.º` }))); x.value = EE.grado; return x; })()),
+        el("label", {}, "Área ", (() => { const x = el("select", { onchange: (ev) => { EE.area = ev.target.value; vistaMundo(); } }, ...areasG.map((a) => el("option", { value: a, text: nomA(a) }))); x.value = EE.area; return x; })()),
+        el("label", {}, "Año ", (() => { const x = el("select", { onchange: (ev) => { EE.ciclo = +ev.target.value; vistaMundo(); } }, ...[...ciclosE].reverse().map((a) => el("option", { value: a, text: a }))); x.value = EE.ciclo; return x; })())));
+    const gE = el("div", { class: "grid2" });
+    c.append(gE);
+    const fuenteE = erce.fuente || "Fuente: UNESCO-LLECE, ERCE.";
+    const reg = (erce.promedio_regional || []).find((r) => r[0] === EE.ciclo && r[1] === EE.grado && r[2] === EE.area);
+    const med = erce.medias.filter(sel).map(([iso, , , , m, ee]) => ({ nombre: nomP(iso), valor: m, destacado: iso === "COL", nota: ee != null ? `error estándar ${fmtN(ee, 1)}` : "" }));
+    if (reg) med.push({ nombre: "Promedio regional", valor: reg[3], destacado: true, nota: "promedio publicado por el LLECE" });
+    let F = G.figura(gE, { titulo: `Puntaje medio · ${EE.grado}.º grado, ${nomA(EE.area).toLowerCase()} · ERCE ${EE.ciclo}`, subtitulo: "Escala ERCE (media regional de referencia ≈ 700) · resaltados: Colombia y el promedio regional", fuente: fuenteE });
+    G.barras(F, { datos: med.sort((a, b) => b.valor - a.valor), fmtV: (x) => fmtN(x), anchoEtq: 150 });
+    const bm = (erce.bajo_minimo || []).filter(sel).map(([iso, , , , p, ee]) => ({ nombre: nomP(iso), valor: p, destacado: iso === "COL", nota: ee != null ? `error estándar ${fmtN(ee, 1)}` : "" }));
+    if (bm.length) {
+      F = G.figura(gE, { titulo: `Bajo el nivel mínimo · ${EE.grado}.º grado, ${nomA(EE.area).toLowerCase()} · ERCE ${EE.ciclo}`, subtitulo: "% de estudiantes que no alcanzan el nivel mínimo de competencia (indicador ODS 4.1.1)", fuente: fuenteE });
+      G.barras(F, { datos: bm.sort((a, b) => b.valor - a.valor), fmtV: (x) => fmtN(x) + " %", anchoEtq: 150 });
+    }
+    const br = (erce.brechas || []).filter((r) => sel(r) && /^nse/.test(r[4])).map(([iso, , , , , v, ee]) => ({ nombre: nomP(iso), valor: v, destacado: iso === "COL", nota: ee != null ? `error estándar ${fmtN(ee, 1)}` : "" }));
+    if (br.length) {
+      F = G.figura(gE, { titulo: `Brecha socioeconómica · ${EE.grado}.º grado, ${nomA(EE.area).toLowerCase()} · ERCE ${EE.ciclo}`, subtitulo: "Puntos entre el grupo socioeconómico más alto y el más bajo dentro de cada país", fuente: fuenteE });
+      G.barras(F, { datos: br.sort((a, b) => b.valor - a.valor), fmtV: (x) => fmtN(x) + " pts", anchoEtq: 150 });
+    }
+    if (ciclosE.length > 1) {
+      const [c0, c1] = [ciclosE[0], ciclosE.at(-1)], m0 = {}, m1 = {};
+      erce.medias.filter((r) => r[2] === EE.grado && r[3] === EE.area).forEach(([iso, ci, , , m]) => ((ci === c0 ? m0 : ci === c1 ? m1 : {})[iso] = m));
+      const camb = Object.keys(m1).filter((k) => m0[k] != null).map((k) => ({ nombre: nomP(k), valor: m1[k] - m0[k], destacado: k === "COL", nota: `${fmtN(m0[k])} → ${fmtN(m1[k])}` }));
+      if (camb.length) {
+        F = G.figura(gE, { titulo: `Cambio ${c0}–${c1} · ${EE.grado}.º grado, ${nomA(EE.area).toLowerCase()}`, subtitulo: "Diferencia numérica de puntaje medio; la significancia depende del error de cada ciclo (ver notas del LLECE)", fuente: fuenteE });
+        G.barras(F, { datos: camb.sort((a, b) => b.valor - a.valor), divergente: true, fmtV: (x) => conSigno(x, (y) => fmtN(y)), anchoEtq: 150 });
+      }
+    }
+    listaNotas(c, "Notas de ERCE", erce.notas);
+  }
   // ---------- mapa mundial por indicador
   if (geo && inds?.length && vals) {
     if (!inds.some((m) => m.id === E.ind)) E.ind = (inds.find((m) => /pisa/i.test(m.id) && /mat/i.test(m.id)) || inds[0]).id;
@@ -1194,7 +1316,10 @@ function vistaDatos() {
     "Colombia: ICFES, MEN, DANE, DNP, ICBF, MinTIC y Unidad para las Víctimas, datos abiertos (datos.gov.co y publicaciones oficiales).",
     "PISA: OCDE, cálculos propios con los microdatos públicos. Indicadores por país: Banco Mundial y UNESCO-UIS (CC BY 4.0). Mapa mundial: Natural Earth (dominio público).",
     "Regiones del mundo: Global Data Lab (IDH subnacional v10.2) y polígonos de la capa del PNUD en GeoHub, de uso no comercial citando la fuente; base regional de educación de la OCDE.",
+    "Saber 3.º, 5.º y 9.º: informes nacionales del ICFES (uso académico citando la fuente, sin fines de lucro). ERCE y TERCE: UNESCO-OREALC/LLECE, bases de datos públicas.",
     "Chile: Mineduc, Agencia de Calidad de la Educación, DEMRE, JUNAEB, INE y Ministerio de Desarrollo Social; comunas de geoBoundaries (CC BY 4.0). Brasil: INEP e IBGE. Francia: DEPP-MENJ e INSEE (Licence Ouverte 2.0).",
+    "Argentina: Secretaría de Educación (Aprender, Relevamiento Anual), INDEC; provincias de Natural Earth. México: INEE y SEP (PLANEA), CONEVAL, INEGI. Perú: UMC-Minedu (ENLA/ECE), INEI; regiones de geoBoundaries (CC BY 3.0 IGO). Algunos archivos oficiales se tomaron de copias íntegras del Internet Archive porque los sitios originales ya no están disponibles.",
+    "Las cifras de las pruebas de América Latina se contrastaron con el Explorador del Instituto de Evidencia Educativa (evidenciaeducativa.org); los valores publicados aquí son cálculos propios desde las fuentes oficiales.",
     "Estados Unidos no se publica en este sitio: la licencia del Stanford Education Data Archive (SEDA) exige permiso previo.",
     "Sitio sin fines comerciales, para investigación y consulta pública.",
   ].forEach((t2) => c.append(el("p", { class: "nota", text: "• " + t2 })));
